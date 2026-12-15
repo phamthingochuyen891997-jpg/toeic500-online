@@ -113,7 +113,7 @@ Question: ${d.q}
 Speech-recognition transcript (may contain recognition errors; trust the AUDIO if provided): "${d.transcript || ''}"
 Duration: ${Math.round(d.secs || 0)} seconds.
 Score 5 criteria, each 0, 1 or 2 (total /10): fluency (length & flow), structure (${p3 ? '1–3–1' : p1 ? 'covers name, hometown, job, hobbies, plans' : 'A–R–E'}), vocabulary (range & topic words), grammar (accuracy), pronunciation (clarity, final sounds, word stress – judge from the audio).
-Be encouraging but honest. All explanations in Vietnamese (simple, for A2–B1 learners).
+Split the learner's speech into its sentences (in order) for the "sentences" list, covering everything they said. Be encouraging but honest. All explanations in Vietnamese (simple, for A2–B1 learners).
 Return ONLY JSON:
 {"transcript":"what the learner actually said (from audio)","scores":{"fluency":0,"structure":0,"vocabulary":0,"grammar":0,"pronunciation":0},"total":0,
 "summary_vi":"2–3 câu nhận xét chung",
@@ -121,6 +121,7 @@ Return ONLY JSON:
 "corrections":[{"wrong":"…","right":"…","why_vi":"…"}],
 "tips_vi":["…"],
 "better_words":[{"word":"…","vi":"…"}],
+"sentences":[{"original":"one sentence/phrase exactly as the learner said it","better":"the corrected, more natural B1+ version of that same sentence","note_vi":"ngắn gọn: sửa gì và vì sao (để trống nếu câu đã tốt)"}],
 "improved":"rewrite of the learner's answer at B1+ level keeping their ideas (${p3 ? '250–320' : p1 ? '120–160' : '60–90'} words)"}`;
   const parts = [{ text: prompt }];
   if (d.audio) parts.push({ inline_data: { mime_type: mime, data: d.audio } });

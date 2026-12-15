@@ -181,8 +181,7 @@ async function gradeAns(){const tx=$("#anTx").value.trim(),t=curTask,topic=anTop
  if(!tx){$("#anRes").innerHTML="";$("#anEditBox").open=true;return}
  showResult(localGrade(t,tx,AN.secs,AN.r,topic),t,topic,tx)}
 let LAST=null;
-function showResult(g,t,topic,tx){const total=g.total,pct=total*10,ai=g.mode==="ai";LAST={topic:topic?topic.name:"Part 1",q:t.q,tx:g.transcript||tx,total,scores:g.scores,corr:g.corrections||[]};
- const improved=g.improved||"";
+function showResult(g,t,topic,tx){const total=g.total,pct=total*10,ai=g.mode==="ai";const FB=buildFeedback(g,t,tx);LAST={topic:topic?topic.name:"Part 1",q:t.q,tx:g.transcript||tx,total,scores:g.scores,corr:g.corrections||[]};
  $("#anRes").innerHTML=`<div class="card"><div class="ring" style="--p:${pct};--c:${pct>=80?"var(--ok)":pct>=50?"var(--mid)":"var(--bad)"}"><div><span><b>${total}</b><small>/10</small></span></div></div>
  <div class="fb">${total>=8?"Xuất sắc! 🎉":total>=6?"Khá tốt! Sửa thêm chút nữa 💪":total>=4?"Đạt mức cơ bản – bổ sung ý nhé":"Cố lên! Xem gợi ý bên dưới"}</div>
  ${g.summary_vi?`<p style="font-size:.9rem;text-align:center;margin:.3rem 0">${esc(g.summary_vi)}</p>`:""}
@@ -190,16 +189,18 @@ function showResult(g,t,topic,tx){const total=g.total,pct=total*10,ai=g.mode==="
  <div class="crit">${CRIT.map(([k,l])=>{const p=+(g.scores&&g.scores[k])||0;return `<div class="cr"><div class="h">${l}<span>${p}/2</span></div>${barH(p,2)}${g.notes&&g.notes[k]?`<p>${esc(g.notes[k])}</p>`:""}</div>`}).join("")}</div>
  <div class="src">${ai?"🤖 Chấm bởi AI Gemini (nghe file ghi âm)":"⚙️ Máy chấm theo tiêu chí"+(API?" (AI tạm thời chưa chấm được)":"")}</div></div>
  ${g.transcript&&ai?`<div class="card"><b>📝 AI nghe được em nói</b><p style="font-size:.9rem;margin:.4rem 0 0">${esc(g.transcript)}</p></div>`:""}
+ ${feedbackHTML(FB,ai)}
  ${(g.pronunciation||[]).length?`<div class="card"><b>🗣 Phát âm cần sửa</b>${g.pronunciation.map(p=>`<div class="pron"><b data-sayw="${esc(p.word)}" style="cursor:pointer">🔊 ${esc(p.word)}</b> – ${esc(p.issue_vi)}</div>`).join("")}</div>`:""}
  ${(g.corrections||[]).length?`<div class="card"><b>🛠 Sửa lỗi</b>${g.corrections.map(c=>`<div class="fix"><s>${esc(c.wrong)}</s> → <ins>${esc(c.right)}</ins><small>${esc(c.why_vi)}</small></div>`).join("")}</div>`:""}
  <div class="card"><b>💡 Gợi ý nâng cấp</b>${(g.tips_vi||[]).length?g.tips_vi.map(x=>`<div class="tipc">${esc(x)}</div>`).join(""):`<div class="okc">Bố cục đầy đủ – rất tốt!</div>`}
  ${(g.better_words||[]).length?`<div class="chips" style="margin-top:10px">${g.better_words.map(b=>`<span class="u" data-sayw="${esc(b.word)}">🔊 ${esc(b.word)} – ${esc(b.vi)}</span>`).join("")}</div>`:topic?`<div class="chips" style="margin-top:10px">${(g.used||[]).map(x=>`<span class="u">✓ ${esc(x)}</span>`).join("")}${topic.vocab.map(v=>v[0]).filter(x=>!(g.used||[]).includes(x)).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>
- ${improved?`<div class="card"><b>✨ Bài nói của em – bản nâng cấp B1+</b><p style="font-size:.92rem;margin:.4rem 0">${esc(improved)}</p><div class="lis"><button class="pill" id="anImp">🔊 Nghe bản nâng cấp</button></div></div>`:""}
  <div class="card"><b>📖 Bài mẫu</b><div class="model">${t.m.map((x,i)=>`<p>${t.k==="p2"?`<span class="tag">${"ARE"[i]}</span> `:""}${esc(x)}</p><p class="v">${esc((t.vi||[])[i]||"")}</p>`).join("")}</div><div class="lis"><button class="pill" id="anModel">🔊 Nghe bài mẫu</button></div></div>
  ${ai?"":`<div class="card"><b>🤖 Nhờ AI chữa chi tiết</b><p class="mlbl" style="margin:.3rem 0 0;text-align:left">Đề và bài nói đã soạn sẵn thành câu lệnh – bấm để mở rồi gửi.</p><div class="btnrow"><a class="btn" target="_blank" rel="noopener" href="https://chatgpt.com/?q=${encodeURIComponent(aiPrompt(t,tx))}">ChatGPT</a><a class="btn lt" target="_blank" rel="noopener" href="https://gemini.google.com/app">Gemini</a></div></div>`}
  <div class="card"><b>📤 ${ai?"Bài đã tự gửi về cho cô ✓":"Gửi cô"}</b>${ai?`<p class="mlbl" style="text-align:left;margin:.3rem 0 0">Cô sẽ nghe file ghi âm và nhận xét – xem ở tab 📈 Lịch sử.</p>`:`<div class="btnrow"><button class="btn z" id="anZalo">💬 Gửi kết quả qua Zalo</button></div>`}<div class="btnrow" style="margin-top:8px"><button class="btn lt" id="anDl" ${AN.blob?"":"disabled"}>⬇️ Tải ghi âm</button><button class="btn lt" id="anAgain">↻ Nói lại</button></div></div>`;
  if(AN.blob)$("#anPlay").src=URL.createObjectURL(AN.blob);
- $("#anModel").onclick=()=>{sayList(t.m);logAct("Nghe bài mẫu",topic?topic.name:"Part 1",t.q,null)};if($("#anImp"))$("#anImp").onclick=()=>tts(improved,1);$("#anAgain").onclick=()=>{renderAns();window.scrollTo(0,0)};
+ $("#anModel").onclick=()=>{sayList(t.m);logAct("Nghe bài mẫu",topic?topic.name:"Part 1",t.q,null)};const impAll=[FB.improved,...FB.added].join(" ");if($("#fbSay"))$("#fbSay").onclick=()=>tts(impAll,1);
+ if($("#fbCopy"))$("#fbCopy").onclick=async()=>{await copy(impAll);toast("Đã copy bài đã sửa")};
+ if($("#fbPron"))$("#fbPron").onclick=()=>{const L=impAll.replace(/([.!?])\s+/g,"$1\n").split("\n").filter(x=>x.trim().length>2);logAct("Luyện bài đã sửa",topic?topic.name:"Part 1",t.q,null);openPron(L.map((x,j)=>({s:x,v:"",key:"imp-"+Date.now()+"-"+j,topic:topic?topic.name:"Part 1"})),"✨ Bài của em đã sửa","ans")};$("#anAgain").onclick=()=>{renderAns();window.scrollTo(0,0)};
  $("#anDl").onclick=()=>{if(!AN.blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(AN.blob);a.download=`speaking-${(topic?topic.id:"p1")}-${t.id||t.k}.${AN.blob.type.includes("mp4")?"m4a":"webm"}`;a.click()};
  if($("#anZalo"))$("#anZalo").onclick=async()=>{if(!name())toast("Nhớ vào tab 👤 Gửi cô ghi họ tên nhé");await copy(zaloText([LAST]));toast("Đã copy kết quả – dán vào Zalo cô");setTimeout(()=>window.open(ZALO,"_blank"),700)};
  const key=topic?`${topic.id}-a-${t.id}`:"p1";addXP(total>=6?20:10,key,total,"ans");if(total>(ST.cnt.best||0)){ST.cnt.best=total;LS.s("st",ST);checkBadges()}
@@ -303,7 +304,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!LS.g("noIns
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- boot ---------- */
 if(!SR)$("#noSR").hidden=false;
-(async function(){try{D=await (await fetch("data.json?v=5")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
+(async function(){try{D=await (await fetch("data.json?v=6")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
  renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000)})();
@@ -312,3 +313,39 @@ if(!SR)$("#noSR").hidden=false;
 function setName(n){const old=name();LS.s("name",n);paintStats();if(n&&n!==old)logAct("Đổi tên","",n,null);if($("#nm"))$("#nm").value=n}
 function pickName(){const d=document.createElement("div");d.className="pick";d.innerHTML=`<div class="pbox"><div style="font-size:2.2rem">👋</div><b style="font-size:1.15rem">Em là ai?</b><p class="mlbl" style="margin:.3rem 0 1rem">Chọn tên để cô theo dõi tiến độ của em</p><div class="pgrid">${D.roster.map(n=>`<button class="btn" data-pick="${esc(n)}">${esc(n)}</button>`).join("")}</div><button class="pill gray" style="margin-top:12px" data-pick="">Để sau</button></div>`;document.body.appendChild(d)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;if(b.dataset.pick){setName(b.dataset.pick);toast("Chào "+b.dataset.pick+" 👋");if($("#rost"))renderMe()}const m=document.querySelector(".pick");if(m)m.remove()});
+
+/* ---------- feedback on the learner's own speech + improved version ---------- */
+const UPG=[[/\bvery good\b/gi,"excellent"],[/\bvery bad\b/gi,"terrible"],[/\bvery big\b/gi,"huge"],[/\bvery small\b/gi,"tiny"],[/\bvery happy\b/gi,"delighted"],[/\bvery tired\b/gi,"exhausted"],[/\bvery beautiful\b/gi,"stunning"],[/\bvery interesting\b/gi,"fascinating"],[/\bvery important\b/gi,"essential"],[/\bvery busy\b/gi,"extremely busy"],[/\bvery hot\b/gi,"boiling hot"],[/\bvery cold\b/gi,"freezing"],[/\bvery delicious\b/gi,"delicious"],[/\bvery funny\b/gi,"hilarious"],[/\bvery scared\b/gi,"terrified"],[/\bvery angry\b/gi,"furious"],[/\bvery clean\b/gi,"spotless"],[/\bvery crowded\b/gi,"packed"],[/\bvery cheap\b/gi,"really affordable"],[/\bvery expensive\b/gi,"really costly"],[/\band then\b/gi,"after that"],[/\bso so\b/gi,"not bad"],[/\bgood for health\b/gi,"good for my health"],[/\ba lot of\b/gi,"plenty of"]];
+const UPGVI={"excellent":"dùng 1 từ mạnh thay cho “very good”","terrible":"thay “very bad”","huge":"thay “very big”","tiny":"thay “very small”","delighted":"thay “very happy”","exhausted":"thay “very tired”","stunning":"thay “very beautiful”","fascinating":"thay “very interesting”","essential":"thay “very important”","boiling hot":"thay “very hot”","freezing":"thay “very cold”","hilarious":"thay “very funny”","terrified":"thay “very scared”","furious":"thay “very angry”","spotless":"thay “very clean”","packed":"thay “very crowded”","after that":"nối câu tự nhiên hơn “and then”","plenty of":"đa dạng hơn “a lot of”"};
+function segs(tx){let s=String(tx).replace(/\s+/g," ").trim();if(!s)return[];
+ if(/[.!?]/.test(s.slice(0,-1)))return s.replace(/([.!?])\s+/g,"$1\n").split("\n").filter(Boolean);
+ const W=s.split(" "),out=[];let cur=[];const brk=/^(because|so|but|for|also|then|however|finally|secondly|first|in|today|after|when|i)$/i;
+ W.forEach((w,i)=>{const nx2=(w+" "+(W[i+1]||"")).toLowerCase();if(cur.length>=6&&(/^(for example|for instance|the reason|in conclusion|first of|after that|in my|on the|last weekend|last week|last year|last month|last summer|every day|every weekend|every morning)$/.test(nx2)||/^(yesterday|secondly|finally|however)$/i.test(w)||(cur.length>=12&&brk.test(w))||cur.length>=20)){out.push(cur.join(" "));cur=[]}cur.push(w)});
+ if(cur.length)out.push(cur.join(" "));return out}
+const cap=s=>{s=s.trim();if(!s)return s;s=s.charAt(0).toUpperCase()+s.slice(1);s=s.replace(/\bi\b/g,"I");return /[.!?]$/.test(s)?s:s+"."};
+function fixSeg(o){let s=o,notes=[];G.forEach(([re,fix,why])=>{s=s.replace(re,m=>{const r=fix(m);if(r!==m)notes.push(`“${m}” → “${r}”: ${why}`);return r})});
+ UPG.forEach(([re,r])=>{s=s.replace(re,m=>{notes.push(`“${m}” → “${r}”: ${UPGVI[r]||"từ hay hơn"}`);return r})});
+ s=s.replace(/\b(\w+) \1\b/gi,(m,w)=>{notes.push(`Bỏ từ lặp “${w} ${w}”`);return w});
+ return {original:o,better:cap(s),note_vi:notes.join(" · ")}}
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));const k=w=>w.toLowerCase().replace(/[^a-z0-9']/g,"");
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(A[i])===k(B[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,o=[];while(i<n&&j<m){if(k(A[i])===k(B[j])){o.push(esc(B[j]));i++;j++}else if(L[i+1][j]>=L[i][j+1])o.push(`<del>${esc(A[i++])}</del>`);else o.push(`<ins>${esc(B[j++])}</ins>`)}
+ while(i<n)o.push(`<del>${esc(A[i++])}</del>`);while(j<m)o.push(`<ins>${esc(B[j++])}</ins>`);return o.join(" ")}
+function buildFeedback(g,t,tx){
+ let S=(g.sentences&&g.sentences.length)?g.sentences:segs(g.transcript||tx).map(fixSeg);
+ if(!(g.sentences&&g.sentences.length)){let past=false;S.forEach(x=>{if(/\b(last (week|weekend|month|year|summer|night|holiday|time|trip)|yesterday|ago|went|was|were)\b/i.test(x.better))past=past||/\b(last|yesterday|ago)\b/i.test(x.better);
+  if(past){const b2=x.better.replace(/\b(I|we|they|he|she|my \w+) (go|play|visit|have|eat|buy|see|take|come|do|watch|meet|travel|stay|cook|swim|walk)\b/g,(m,a,v)=>a+" "+(PAST[v]||{stay:"stayed",cook:"cooked",swim:"swam",walk:"walked"}[v]||v));
+   if(b2!==x.better){x.note_vi=(x.note_vi?x.note_vi+" · ":"")+"Đang kể chuyện quá khứ → động từ chia quá khứ";x.better=b2}}})}
+ let improved=g.improved||"",added=[];
+ if(!improved){improved=S.map(x=>x.better).join(" ");const low=" "+improved.toLowerCase()+" ";
+  if(t.k==="p2"){if(!RE_R.test(low)&&t.m[1]){added.push(t.m[1])}if(!RE_E.test(low)&&t.m[2]){added.push(t.m[2])}}
+  else if(t.k==="p3"){P3R.forEach(([l,re],i)=>{if(!re.test(low)&&t.m[i])added.push(t.m[i])})}
+  else if(t.k==="p1"){P1R.forEach(([l,re],i)=>{if(!re.test(low)&&t.m[i])added.push(t.m[i])})}}
+ return {S,improved,added}}
+function feedbackHTML(fb,ai){if(!fb.S.length)return"";
+ const rows=fb.S.map((x,i)=>{const changed=x.better&&x.better.replace(/\W/g,"").toLowerCase()!==String(x.original).replace(/\W/g,"").toLowerCase();
+  return `<div class="fbs"><span class="fbn">${i+1}</span><div style="flex:1"><div class="fbo">${changed?wdiff(String(x.original),x.better):esc(cap(String(x.original)))}</div>${x.note_vi?`<div class="fbx">💡 ${esc(x.note_vi)}</div>`:changed?"":`<div class="fbk">✓ Câu này ổn</div>`}</div></div>`}).join("");
+ const full=esc(fb.improved)+(fb.added.length?" "+fb.added.map(a=>`<mark class="add">${esc(a)}</mark>`).join(" "):"");
+ return `<div class="card"><b>📝 Nhận xét trên bài nói của em</b><p class="mlbl" style="text-align:left;margin:.2rem 0 .4rem"><del>gạch đỏ</del> = bỏ/sai · <ins>xanh</ins> = sửa/thêm${ai?" · 🤖 AI nhận xét":""}</p>${rows}</div>
+ <div class="card"><b>✨ Bài nói của em sau khi sửa</b><p class="mlbl" style="text-align:left;margin:.2rem 0 .5rem">Giữ ý của em, đã sửa lỗi và nâng cấp từ${fb.added.length?" · <mark class='add'>phần tô vàng</mark> là ý cô gợi ý thêm (em thay bằng ý của mình nhé)":""}.</p>
+ <p class="imp">${full}</p><div class="lis"><button class="pill" id="fbSay">🔊 Nghe bản đã sửa</button><button class="pill blue" id="fbPron">🗣 Luyện đọc bản này</button><button class="pill gray" id="fbCopy">📋 Copy</button></div></div>`}

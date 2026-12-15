@@ -99,3 +99,8 @@ input.name{width:100%;border:1.5px solid #EEDCE4;border-radius:14px;padding:.75r
 .src{font-size:.72rem;color:var(--mut);text-align:right;margin-top:6px}
 
 .pick{position:fixed;inset:0;background:rgba(34,18,26,.45);display:grid;place-items:center;z-index:50;padding:20px}.pbox{background:#fff;border-radius:24px;padding:22px;text-align:center;width:100%;max-width:340px}.pgrid{display:grid;gap:10px}
+.fbs{display:flex;gap:10px;padding:.55rem 0;border-bottom:1px dashed #F0E3E9}.fbs:last-child{border:0}
+.fbn{flex:0 0 24px;height:24px;border-radius:8px;background:var(--pkl);color:var(--pk);font-weight:800;font-size:.75rem;display:grid;place-items:center}
+.fbo{font-size:.95rem;line-height:1.7}.fbo del,.mlbl del{color:var(--bad);background:var(--badl);border-radius:4px;padding:0 2px}.fbo ins,.mlbl ins{color:var(--ok);background:var(--okl);text-decoration:none;font-weight:700;border-radius:4px;padding:0 2px}
+.fbx{font-size:.82rem;color:#5d4752;background:#E6EEFF;border-radius:10px;padding:.35rem .6rem;margin-top:4px}.fbk{font-size:.8rem;color:var(--ok);font-weight:700;margin-top:2px}
+.imp{font-size:.98rem;line-height:1.75;margin:.2rem 0}mark.add{background:#FFF2CC;border-radius:4px;padding:0 2px;color:inherit}
