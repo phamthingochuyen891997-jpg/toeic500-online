@@ -39,7 +39,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"'
 let API="",PASS="",ROWS=[],ACTS=[];
 const cls=v=>v>=7?"g":v>=5?"y":"r";
 const when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
-(async()=>{try{const d=await (await fetch("data.json?v=3")).json();API=(d.api||"").trim()}catch(e){}const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
+(async()=>{try{const d=await (await fetch("data.json?v=4")).json();API=(d.api||"").trim()}catch(e){}const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  try{PASS=localStorage.getItem("spk_gvpass")||""}catch(e){} $("#pw").value=PASS;if(!API){$("#msg").textContent="Chưa kết nối máy chủ AI (Apps Script). Gửi link Web App cho Claude để gắn vào app.";$("#go").disabled=true;return}if(PASS)load()})();
 $("#go").onclick=()=>{PASS=$("#pw").value.trim();try{localStorage.setItem("spk_gvpass",PASS)}catch(e){}load()};$("#reload").onclick=load;
 async function load(){$("#msg").textContent="Đang tải…";try{const r=await (await fetch(API+"?action=list&pass="+encodeURIComponent(PASS))).json();if(r.error){$("#msg").textContent=r.error;return}ROWS=r.rows||[];ACTS=r.acts||[];$("#login").hidden=true;$("#dash").hidden=false;render()}catch(e){$("#msg").textContent="Không tải được: "+e}}
