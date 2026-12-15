@@ -1,0 +1,149 @@
+/******************************************************************
+ * SPEAK B1 · Ms. Ngọc Huyền — máy chủ chấm bài bằng Gemini
+ * Dán toàn bộ file này vào Google Apps Script (script.google.com)
+ * Chỉ cần sửa 2 dòng ngay dưới đây, rồi làm theo hướng dẫn.
+ ******************************************************************/
+const GEMINI_KEY   = 'DAN_KHOA_GEMINI_VAO_DAY';   // khoá lấy ở aistudio.google.com/apikey
+const TEACHER_PASS = 'huyen2026';                 // mật khẩu vào trang giáo viên (tự đổi)
+
+// Model sẽ thử lần lượt (Google hay đổi tên model, có sẵn dự phòng)
+const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+
+/* ---------- Chạy 1 lần: tạo Google Sheet + thư mục ghi âm ---------- */
+function setup() {
+  const p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('SHEET_ID')) {
+    const ss = SpreadsheetApp.create('Speak B1 · Kết quả luyện nói');
+    const a = ss.getSheets()[0]; a.setName('Bai noi');
+    a.appendRow(['Thời gian','Mã HS','Họ tên','Chủ đề','Dạng','Câu hỏi','Bài nói (chữ)','Điểm /10','Độ dài','Bố cục','Từ vựng','Ngữ pháp','Phát âm','Nhận xét AI','Chi tiết AI (JSON)','File ghi âm','Nhận xét của cô','ID']);
+    a.setFrozenRows(1);
+    const b = ss.insertSheet('Hoat dong');
+    b.appendRow(['Thời gian','Mã HS','Họ tên','Loại','Chủ đề','Nội dung','Điểm']);
+    b.setFrozenRows(1);
+    p.setProperty('SHEET_ID', ss.getId());
+  }
+  if (!p.getProperty('FOLDER_ID')) {
+    const f = DriveApp.createFolder('Speak B1 · File ghi âm học sinh');
+    p.setProperty('FOLDER_ID', f.getId());
+  }
+  Logger.log('Sheet: https://docs.google.com/spreadsheets/d/' + p.getProperty('SHEET_ID'));
+}
+
+/* ---------- Thử khoá Gemini (bấm Chạy để kiểm tra) ---------- */
+function testGemini() {
+  const r = callGemini([{ text: 'Reply with the JSON {"ok": true}' }]);
+  Logger.log(JSON.stringify(r));
+}
+
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function sheet(name) { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName(name); }
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.action === 'grade') return out(grade(d));
+    if (d.action === 'log') { logActivity(d); return out({ ok: true }); }
+    if (d.action === 'comment') {
+      if (d.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
+      const sh = sheet('Bai noi'), ids = sh.getRange(2, 18, Math.max(1, sh.getLastRow() - 1), 1).getValues();
+      for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(d.id)) { sh.getRange(i + 2, 17).setValue(d.comment); return out({ ok: true }); }
+      return out({ error: 'Không tìm thấy bài' });
+    }
+    return out({ error: 'unknown action' });
+  } catch (err) { return out({ error: String(err) }); }
+}
+
+function doGet(e) {
+  try {
+    const a = e.parameter.action;
+    if (a === 'ping') return out({ ok: true });
+    if (a === 'list') {
+      if (e.parameter.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
+      return out({ rows: readRows('Bai noi', 500), acts: readRows('Hoat dong', 3000) });
+    }
+    if (a === 'mine') {
+      const sid = e.parameter.sid;
+      const rows = readRows('Bai noi', 2000).filter(r => r[1] === sid && r[16]).map(r => ({ id: r[17], q: r[5], score: r[7], comment: r[16], t: r[0] }));
+      return out({ rows });
+    }
+    return out({ error: 'unknown action' });
+  } catch (err) { return out({ error: String(err) }); }
+}
+
+function readRows(name, max) {
+  const sh = sheet(name), n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const start = Math.max(2, sh.getLastRow() - max + 1);
+  return sh.getRange(start, 1, sh.getLastRow() - start + 1, sh.getLastColumn()).getValues()
+    .map(r => r.map(v => v instanceof Date ? v.toISOString() : v)).reverse();
+}
+
+function logActivity(d) {
+  sheet('Hoat dong').appendRow([new Date(), d.sid || '', d.name || '', d.type || '', d.topic || '', String(d.item || '').slice(0, 300), d.score || '']);
+}
+
+/* ---------- Chấm bài ---------- */
+function grade(d) {
+  // 1) lưu file ghi âm
+  let url = '', mime = (d.mime || 'audio/webm').split(';')[0];
+  if (d.audio) {
+    const ext = mime.indexOf('mp4') >= 0 ? 'm4a' : mime.indexOf('ogg') >= 0 ? 'ogg' : 'webm';
+    const blob = Utilities.newBlob(Utilities.base64Decode(d.audio), mime, (d.name || 'hs') + ' - ' + (d.topic || '') + ' - ' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd-MM HHmm') + '.' + ext);
+    const f = DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty('FOLDER_ID')).createFile(blob);
+    try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {}
+    url = f.getUrl();
+  }
+  // 2) gọi Gemini
+  const p3 = d.kind === 'p3', p1 = d.kind === 'p1';
+  const task = p1 ? 'Part 1 – self-introduction, about 2 minutes (name, hometown, job/study, hobbies, future plans).'
+    : p3 ? 'Part 3 – a talk of about 3–4 minutes using the 1–3–1 structure (introduction, three points with reasons/examples, conclusion).'
+    : 'Part 2 – answer one question in about 40–60 seconds using A–R–E (Answer, Reason, Example).';
+  const prompt =
+`You are an experienced B1 English speaking examiner in Vietnam. Grade this learner's spoken answer.
+Task: ${task}
+Question: ${d.q}
+Speech-recognition transcript (may contain recognition errors; trust the AUDIO if provided): "${d.transcript || ''}"
+Duration: ${Math.round(d.secs || 0)} seconds.
+Score 5 criteria, each 0, 1 or 2 (total /10): fluency (length & flow), structure (${p3 ? '1–3–1' : p1 ? 'covers name, hometown, job, hobbies, plans' : 'A–R–E'}), vocabulary (range & topic words), grammar (accuracy), pronunciation (clarity, final sounds, word stress – judge from the audio).
+Be encouraging but honest. All explanations in Vietnamese (simple, for A2–B1 learners).
+Return ONLY JSON:
+{"transcript":"what the learner actually said (from audio)","scores":{"fluency":0,"structure":0,"vocabulary":0,"grammar":0,"pronunciation":0},"total":0,
+"summary_vi":"2–3 câu nhận xét chung",
+"pronunciation":[{"word":"…","issue_vi":"…"}],
+"corrections":[{"wrong":"…","right":"…","why_vi":"…"}],
+"tips_vi":["…"],
+"better_words":[{"word":"…","vi":"…"}],
+"improved":"rewrite of the learner's answer at B1+ level keeping their ideas (${p3 ? '250–320' : p1 ? '120–160' : '60–90'} words)"}`;
+  const parts = [{ text: prompt }];
+  if (d.audio) parts.push({ inline_data: { mime_type: mime, data: d.audio } });
+  const r = callGemini(parts);
+  if (r.error) return { error: r.error, audioUrl: url };
+  const s = r.scores || {}, tot = ['fluency','structure','vocabulary','grammar','pronunciation'].reduce((a, k) => a + (Number(s[k]) || 0), 0);
+  r.total = tot;
+  // 3) lưu vào Sheet
+  const id = Utilities.getUuid().slice(0, 8);
+  sheet('Bai noi').appendRow([new Date(), d.sid || '', d.name || '', d.topic || '', d.kind || '', d.q || '', r.transcript || d.transcript || '', tot,
+    s.fluency, s.structure, s.vocabulary, s.grammar, s.pronunciation, r.summary_vi || '', JSON.stringify(r).slice(0, 45000), url, '', id]);
+  r.audioUrl = url; r.id = id;
+  return r;
+}
+
+function callGemini(parts) {
+  let last = '';
+  for (const m of MODELS) {
+    const res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + GEMINI_KEY, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.3 } })
+    });
+    const code = res.getResponseCode(), body = res.getContentText();
+    if (code === 200) {
+      try {
+        const j = JSON.parse(body), txt = j.candidates[0].content.parts.map(x => x.text || '').join('');
+        return JSON.parse(txt.replace(/^```json|```$/g, '').trim());
+      } catch (x) { last = 'Không đọc được kết quả AI'; continue; }
+    }
+    last = 'Gemini lỗi ' + code + ': ' + body.slice(0, 200);
+    if (code === 400 && body.indexOf('API key') >= 0) break;
+  }
+  return { error: last };
+}
