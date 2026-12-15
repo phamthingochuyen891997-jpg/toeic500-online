@@ -121,7 +121,7 @@ Return ONLY JSON:
 "corrections":[{"wrong":"…","right":"…","why_vi":"…"}],
 "tips_vi":["…"],
 "better_words":[{"word":"…","vi":"…"}],
-"sentences":[{"original":"one sentence/phrase exactly as the learner said it","better":"the corrected, more natural B1+ version of that same sentence","note_vi":"ngắn gọn: sửa gì và vì sao (để trống nếu câu đã tốt)"}],
+"sentences":[{"original":"one sentence/phrase exactly as the learner said it","better":"the corrected, more natural B1+ version of that same sentence","note_vi":"tiếng Việt, mỗi lỗi 1 dòng (ngăn cách bằng \\n), bắt đầu bằng 🔧 nếu là lỗi ngữ pháp/từ, ⬆️ nếu là nâng cấp từ vựng, 🕘 nếu sửa thì; dạng: “sai” → “đúng”: lý do ngắn. Để trống nếu câu đã tốt"}],
 "improved":"rewrite of the learner's answer at B1+ level keeping their ideas (${p3 ? '250–320' : p1 ? '120–160' : '60–90'} words)"}`;
   const parts = [{ text: prompt }];
   if (d.audio) parts.push({ inline_data: { mime_type: mime, data: d.audio } });
