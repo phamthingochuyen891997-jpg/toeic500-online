@@ -1,5 +1,5 @@
-const C="speakb1-v5";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","app.css?v=4","app.js?v=4","data.json?v=4","icon-192.png"])).then(()=>self.skipWaiting()))});
+const C="speakb1-v6";
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","index.html","app.css?v=5","app.js?v=5","data.json?v=5","icon-192.png"])).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&(u.pathname.includes("/audio/")||u.pathname.endsWith(".json")||u.pathname.endsWith(".js")||u.pathname.endsWith(".css")||u.pathname.endsWith("/")||u.pathname.endsWith(".html"))){const cl=r.clone();caches.open(C).then(c=>c.put(e.request,cl))}return r}).catch(()=>caches.match(e.request)))});

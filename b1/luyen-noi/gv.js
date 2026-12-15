@@ -1,12 +1,12 @@
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let API="",PASS="",ROWS=[],ACTS=[],TOPICS=[],DEMO=false,S=[],selSid="";
+let ROSTER=[],API="",PASS="",ROWS=[],ACTS=[],TOPICS=[],DEMO=false,S=[],selSid="";
 const DAY=864e5,dk=d=>{d=new Date(d);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const ago=t=>{if(!t)return"–";const h=(Date.now()-t)/36e5;return h<1?"vừa xong":h<24?Math.floor(h)+" giờ trước":Math.floor(h/24)+" ngày trước"};
 const num=s=>{const m=String(s).match(/[\d.]+/);return m?+m[0]:NaN};
 const cls=v=>v>=7?"s-ok":v>=5?"s-mid":"s-bad";
-(async()=>{try{const d=await (await fetch("data.json?v=4")).json();API=(d.api||"").trim();TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
+(async()=>{try{const d=await (await fetch("data.json?v=5")).json();API=(d.api||"").trim();ROSTER=d.roster||[];TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
  const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(q.get("demo")){DEMO=true;makeDemo();$("#login").hidden=true;$("#dash").hidden=false;$("#demoNote").hidden=false;render();return}
  try{PASS=localStorage.getItem("spk_gvpass")||""}catch(e){}$("#pw").value=PASS;
@@ -17,10 +17,15 @@ $("#reload").onclick=()=>DEMO?render():load();$("#range").onchange=render;$("#mx
 async function load(){$("#msg").textContent="Đang tải…";try{const r=await (await fetch(API+"?action=list&pass="+encodeURIComponent(PASS))).json();if(r.error){$("#msg").textContent=r.error;return}ROWS=r.rows||[];ACTS=r.acts||[];$("#login").hidden=true;$("#dash").hidden=false;render()}catch(e){$("#msg").textContent="Không tải được: "+e}}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.tab)});
 /* per-student model */
-function model(){const by={};const get=(sid,nm)=>{const k=sid||nm||"?";return by[k]=by[k]||{sid:k,name:"",ev:[],subs:[]}};
+const fold=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().trim();
+const rosterOf=nm=>{const f=fold(nm);if(!f)return null;return ROSTER.find(r=>{const g=fold(r);return f===g||f.split(/\s+/).pop()===g})||null};
+function model(){const by={},alias={};
+ [...ACTS.map(a=>[a[1],a[2]]),...ROWS.map(r=>[r[1],r[2]])].forEach(([sid,nm])=>{const r=rosterOf(nm);if(r&&sid)alias[sid]="R:"+r});
+ const get=(sid,nm)=>{const r=rosterOf(nm);const k=r?"R:"+r:(alias[sid]||sid||nm||"?");return by[k]=by[k]||{sid:k,name:r||"",ev:[],subs:[]}};
+ ROSTER.forEach(r=>get("",r));
  ACTS.forEach(a=>{const s=get(a[1],a[2]);if(a[2])s.name=s.name||a[2];s.ev.push({t:+new Date(a[0]),type:a[3],topic:a[4],item:a[5],score:a[6]})});
  ROWS.forEach(r=>{const s=get(r[1],r[2]);if(r[2])s.name=s.name||r[2];s.subs.push(r);const ty=r[4]==="p3"?"Part 3":r[4]==="p1"?"Part 1":"Part 2";if(!s.ev.some(e=>Math.abs(e.t-new Date(r[0]))<3e5&&e.type===ty))s.ev.push({t:+new Date(r[0]),type:ty,topic:String(r[3]).replace("THI THỬ · ",""),item:r[5],score:r[7]+"/10"})});
- return Object.values(by).map(s=>{s.ev.sort((a,b)=>b.t-a.t);s.last=s.ev[0]?s.ev[0].t:0;const n=s.ev.find(e=>e.type==="Đổi tên"&&e.item);if(n)s.name=n.item;return s}).sort((a,b)=>(a.name||"~").localeCompare(b.name||"~","vi"))}
+ return Object.values(by).map(s=>{s.ev.sort((a,b)=>b.t-a.t);s.last=s.ev[0]?s.ev[0].t:0;const n=s.ev.find(e=>e.type==="Đổi tên"&&e.item);if(n&&!s.sid.startsWith("R:"))s.name=n.item;return s}).sort((a,b)=>(a.name||"~").localeCompare(b.name||"~","vi"))}
 function stats(s,days){const since=Date.now()-days*DAY,E=s.ev.filter(e=>e.t>=since),d7=new Set(s.ev.filter(e=>e.t>=Date.now()-7*DAY).map(e=>dk(e.t))).size;
  const pr=E.filter(e=>e.type==="Phát âm").map(e=>num(e.score)).filter(x=>!isNaN(x)),an=E.filter(e=>/^Part/.test(e.type)).map(e=>num(e.score)).filter(x=>!isNaN(x));
  const real=s.ev.filter(e=>e.type!=="Mở app"&&e.type!=="Đổi tên");
@@ -75,7 +80,7 @@ $("#csv").onclick=()=>{const H=OVC.map(c=>c[1]);
  const L=S.map(s=>{const t=s.st;return [s.name||"(chưa ghi tên)",t.status[0],s.last?when(s.last):"",t.d7,t.opens,t.views,t.topics,t.pron,t.prAvg==null?"":t.prAvg,t.voc,t.snd,t.ans,t.anAvg==null?"":t.anAvg.toFixed(1),t.mock]});
  const csv="﻿"+[H,...L].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="theo-doi-speak-b1-"+dk(Date.now())+".csv";a.click()};
 /* demo data */
-function makeDemo(){const N=[["Nguyễn Văn Phúc",.9],["Trần Thị Trang",.6],["Lê Minh Nhân",.25],["Phạm Ngọc Anh",.75],["Võ Thanh Tâm",.05],["Đỗ Hoài Nam",0]];const now=Date.now();let id=0;
+function makeDemo(){const N=[["Phúc",.9],["Trang",.6],["Nhân",.2]];const now=Date.now();let id=0;
  N.forEach(([nm,p],k)=>{const sid="demo"+k;ACTS.push([new Date(now-(p?21:20)*DAY).toISOString(),sid,nm,"Mở app","","",""]);if(!p)return;
   for(let d=20;d>=0;d--){if(Math.random()>p)continue;let t=now-d*DAY-Math.random()*8*36e5;const push=(ty,tp,it,sc)=>{t+=6e4*(1+Math.random()*3);ACTS.push([new Date(Math.min(t,now)).toISOString(),sid,nm,ty,tp,it,sc])};
    push("Mở app","","","");const tp=TOPICS[Math.min(TOPICS.length-1,Math.floor((20-d)*p*.8+Math.random()*2))];push("Xem chủ đề",tp.name,"","");

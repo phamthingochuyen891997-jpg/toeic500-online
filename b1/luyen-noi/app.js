@@ -288,7 +288,7 @@ async function renderHist(){const H=LS.g("hist",[]);$("#hsList").innerHTML=H.len
  try{const r=await (await fetch(API+"?action=mine&sid="+encodeURIComponent(SID))).json();if(r.rows&&r.rows.length)$("#cmts").innerHTML=r.rows.slice(0,10).map(x=>`<div class="cmt"><b>👩‍🏫 Cô nhận xét</b> <small style="color:var(--mut)">· ${esc(String(x.q).slice(0,60))} · ${esc(x.score)}/10</small><p style="margin:.3rem 0 0">${esc(x.comment)}</p></div>`).join("")}catch(e){}}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();return ok}}
 function zaloText(list){const d=new Date(),p=x=>String(x).padStart(2,"0");return `🎙️ LUYỆN NÓI B1 · ${name()||"(chưa ghi tên)"}\n`+list.map(L=>`Chủ đề: ${L.topic}\nĐề: ${L.q}\nĐiểm: ${L.total}/10\nBài nói: ${L.tx}${L.corr.length?"\nLỗi: "+L.corr.map(e=>e.wrong+" → "+e.right).join("; "):""}`).join("\n\n")+`\n(${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()})`}
-function renderMe(){$("#nm").value=name();$("#meNote").innerHTML=API?"🤖 Bài trả lời câu hỏi và thi thử <b>tự gửi về cho cô</b> kèm file ghi âm. Nhận xét của cô hiện ở tab 📈 Lịch sử.":"Kết quả gửi cô qua Zalo <b>0779693605</b>."}
+function renderMe(){$("#nm").value=name();$("#rost").innerHTML=(D.roster||[]).map(n=>`<button class="pill ${n===name()?"blue":""}" data-pick="${esc(n)}">${esc(n)}</button>`).join("");$("#meNote").innerHTML=API?"🤖 Bài trả lời câu hỏi và thi thử <b>tự gửi về cho cô</b> kèm file ghi âm. Nhận xét của cô hiện ở tab 📈 Lịch sử.":"Kết quả gửi cô qua Zalo <b>0779693605</b>."}
 $("#nm").oninput=()=>{LS.s("name",$("#nm").value.trim());paintStats()};$("#nm").onchange=()=>logAct("Đổi tên","",name(),null);
 $("#sendAll").onclick=async()=>{const H=LS.g("hist",[]).filter(h=>new Date(h.t).toDateString()===new Date().toDateString());if(!H.length){toast("Hôm nay em chưa luyện bài nào");return}
  const ans=H.filter(h=>/^Part|Thi/.test(h.type)),pr=H.filter(h=>h.type==="Phát âm"),vo=H.filter(h=>h.type==="Từ vựng"),sd=H.filter(h=>h.type==="Âm khó");
@@ -303,7 +303,12 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!LS.g("noIns
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- boot ---------- */
 if(!SR)$("#noSR").hidden=false;
-(async function(){try{D=await (await fetch("data.json?v=4")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
+(async function(){try{D=await (await fetch("data.json?v=5")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
- renderHome();checkBadges();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000)})();
+ renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000)})();
+
+/* roster name picker */
+function setName(n){const old=name();LS.s("name",n);paintStats();if(n&&n!==old)logAct("Đổi tên","",n,null);if($("#nm"))$("#nm").value=n}
+function pickName(){const d=document.createElement("div");d.className="pick";d.innerHTML=`<div class="pbox"><div style="font-size:2.2rem">👋</div><b style="font-size:1.15rem">Em là ai?</b><p class="mlbl" style="margin:.3rem 0 1rem">Chọn tên để cô theo dõi tiến độ của em</p><div class="pgrid">${D.roster.map(n=>`<button class="btn" data-pick="${esc(n)}">${esc(n)}</button>`).join("")}</div><button class="pill gray" style="margin-top:12px" data-pick="">Để sau</button></div>`;document.body.appendChild(d)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;if(b.dataset.pick){setName(b.dataset.pick);toast("Chào "+b.dataset.pick+" 👋");if($("#rost"))renderMe()}const m=document.querySelector(".pick");if(m)m.remove()});
