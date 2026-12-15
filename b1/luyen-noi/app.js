@@ -38,7 +38,7 @@ function badgeOn(id){const c=ST.cnt;return{first:ST.done>0,streak3:streak()>=3,s
 function renderBadges(){const B=D.badges;const on=B.filter(b=>badgeOn(b[0])).length;$("#bdCount").textContent=`${on}/${B.length}`;$("#badges").innerHTML=B.map(b=>`<div class="bd ${badgeOn(b[0])?"on":""}"><span>${b[1]}</span>${esc(b[2])}</div>`).join("")}
 function checkBadges(){const got=LS.g("badges",[]);D.badges.forEach(b=>{if(badgeOn(b[0])&&!got.includes(b[0])){got.push(b[0]);setTimeout(()=>toast(`🏅 Huy hiệu mới: ${b[1]} ${b[2]}`),900)}});LS.s("badges",got)}
 /* ---------- API (AI chấm qua Google Apps Script) ---------- */
-async function api(body,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||45000);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ac.signal});return await r.json()}finally{clearTimeout(tm)}}
+async function api(body,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||90000);try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ac.signal});return await r.json()}finally{clearTimeout(tm)}}
 /* activity queue: kept on the phone until the teacher server is connected, then sent */
 function logAct(type,topic,item,score){const Q=LS.g("q",[]);Q.push({t:Date.now(),type,topic:topic||"",item:String(item||"").slice(0,240),score:score==null?"":String(score)});LS.s("q",Q.slice(-400));clearTimeout(logAct._t);logAct._t=setTimeout(flushLogs,1500)}
 let flushing=false;
@@ -202,7 +202,7 @@ function localGrade(t,tx,dur,r,topic){const w=words(tx),n=w.length,low=" "+tx.to
  return {mode:"local",scores:Object.fromEntries(C.map(c=>[c[0],c[2]])),notes:Object.fromEntries(C.map(c=>[c[0],c[3]])),total:C.reduce((a,c)=>a+c[2],0),corrections:errs,tips_vi:tips,used,transcript:tx}}
 const CRIT=[["fluency","⏱ Độ dài & trôi chảy"],["structure","🧱 Bố cục"],["vocabulary","📚 Từ vựng"],["grammar","✍️ Ngữ pháp"],["pronunciation","🗣 Phát âm"]];
 async function gradeAns(){const tx=$("#anTx").value.trim(),t=curTask,topic=anTopic;
- if(API&&AN.blob){$("#anRes").innerHTML=`<div class="card" style="text-align:center"><div class="spin"></div><b>🤖 AI đang nghe và chấm bài của em…</b><p class="mlbl">Khoảng 10–30 giây</p></div>`;$("#anRes").scrollIntoView({behavior:"smooth"});
+ if(API&&AN.blob){$("#anRes").innerHTML=`<div class="card" style="text-align:center"><div class="spin"></div><b>🤖 AI đang nghe và chấm bài của em…</b><p class="mlbl">Khoảng 20–60 giây – em chờ chút nhé</p></div>`;$("#anRes").scrollIntoView({behavior:"smooth"});
   try{const res=await api({action:"grade",sid:SID,name:name(),topic:topic?topic.name:"Part 1",kind:t.k,q:t.q,transcript:tx,secs:AN.secs,mime:AN.blob.type,audio:await b64(AN.blob)});
    if(res&&!res.error&&res.scores){res.mode="ai";return showResult(res,t,topic,tx)}toast("AI đang bận – máy chấm tạm, bài vẫn gửi về cô")}catch(e){toast("AI phản hồi chậm – máy chấm tạm, bài vẫn gửi về cô")}AIFAIL=true}
  if(!tx){$("#anRes").innerHTML="";$("#anEditBox").open=true;return}
