@@ -43,6 +43,14 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'grade') return out(grade(d));
     if (d.action === 'log') { logActivity(d); return out({ ok: true }); }
+    if (d.action === 'logs') {
+      const ev = (d.events || []).slice(0, 200);
+      if (ev.length) {
+        const rows = ev.map(x => [new Date(x.t || Date.now()), d.sid || '', d.name || '', x.type || '', x.topic || '', String(x.item || '').slice(0, 300), x.score || '']);
+        const sh = sheet('Hoat dong'); sh.getRange(sh.getLastRow() + 1, 1, rows.length, 7).setValues(rows);
+      }
+      return out({ ok: true, n: ev.length });
+    }
     if (d.action === 'comment') {
       if (d.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
       const sh = sheet('Bai noi'), ids = sh.getRange(2, 18, Math.max(1, sh.getLastRow() - 1), 1).getValues();
@@ -59,7 +67,7 @@ function doGet(e) {
     if (a === 'ping') return out({ ok: true });
     if (a === 'list') {
       if (e.parameter.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
-      return out({ rows: readRows('Bai noi', 500), acts: readRows('Hoat dong', 3000) });
+      return out({ rows: readRows('Bai noi', 600), acts: readRows('Hoat dong', 8000) });
     }
     if (a === 'mine') {
       const sid = e.parameter.sid;

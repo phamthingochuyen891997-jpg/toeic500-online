@@ -1,71 +1,59 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speak B1 · Trang giáo viên</title><meta name="robots" content="noindex">
+<title>Speak B1 · Bảng theo dõi giáo viên</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--pk:#C41F63;--pkl:#FFE4EE;--ink:#22121A;--mut:#8A7480;--bg:#F7F1F4;--ok:#16A36A;--okl:#DDF6EA;--mid:#E6A100;--bad:#E5484D;--badl:#FFE3E4}
+:root{--pk:#C41F63;--pkl:#FFE4EE;--ink:#22121A;--mut:#8A7480;--bg:#F7F1F4;--ok:#16A36A;--okl:#DDF6EA;--mid:#E6A100;--midl:#FFF2CC;--bad:#E5484D;--badl:#FFE3E4;--bl:#3478F6;--bll:#E6EEFF;--line:#F0E3E9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
-h1{font-size:1.4rem;margin:.2rem 0}h1 em{color:var(--pk);font-style:normal}.mut{color:var(--mut)}
-.card{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(34,18,26,.06)}
-input,select,textarea{font:inherit;border:1.5px solid #EEDCE4;border-radius:10px;padding:.5rem .7rem}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.5rem;margin:.1rem 0}h1 em{color:var(--pk);font-style:normal}.mut{color:var(--mut)}.eb{font-weight:700;letter-spacing:.12em;font-size:.72rem;color:var(--pk)}
+.card{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(34,18,26,.06)}
+input,select,textarea{font:inherit;border:1.5px solid #EEDCE4;border-radius:10px;padding:.5rem .7rem;background:#fff}
 .btn{border:0;border-radius:12px;padding:.55rem 1rem;font:inherit;font-weight:700;background:var(--pk);color:#fff;cursor:pointer}.btn.lt{background:var(--pkl);color:var(--pk)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi div{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(34,18,26,.06)}.kpi b{display:block;font-size:1.5rem;color:var(--pk)}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid #F0E3E9;vertical-align:top}th{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.sc{font-weight:800}.g{color:var(--ok)}.y{color:var(--mid)}.r{color:var(--bad)}
-.sub{border:1px solid #F0E3E9;border-radius:14px;padding:10px 12px;margin-bottom:10px}
-.sub .h{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}.kpi div{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 4px 14px rgba(34,18,26,.06)}.kpi b{display:block;font-size:1.6rem;color:var(--pk);line-height:1.2}.kpi span{font-size:.8rem;color:var(--mut);font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{border:0;background:#fff;border-radius:999px;padding:.5rem 1rem;font:inherit;font-weight:700;color:var(--mut);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}.tabs button.on{background:var(--pk);color:#fff}
+.tw{overflow:auto;max-height:72vh;border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%}th,td{padding:.45rem .55rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{position:sticky;top:0;background:#fff;z-index:2;font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+td.nm,th.nm{position:sticky;left:0;background:#fff;z-index:1;font-weight:700;min-width:170px}thead th.nm{z-index:3}
+tr:hover td{background:#FFF8FB}
+.st{display:inline-block;border-radius:999px;padding:.1rem .55rem;font-size:.75rem;font-weight:800}
+.s-ok{background:var(--okl);color:var(--ok)}.s-mid{background:var(--midl);color:#9a6b00}.s-bad{background:var(--badl);color:var(--bad)}.s-no{background:#F2EBEE;color:var(--mut)}
+.cell{width:34px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin:auto;cursor:default}
+.c0{background:#F4EEF1;color:#c9b8c0}.c1{background:var(--bll);color:var(--bl)}.c2{background:var(--midl);color:#9a6b00}.c3{background:var(--okl);color:var(--ok)}.c4{background:var(--ok);color:#fff}
+.hm{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:.68rem;font-weight:700;margin:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:10px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:16px;height:16px;border-radius:5px;display:inline-block}
+th.rot{writing-mode:vertical-rl;transform:rotate(180deg);height:130px;text-align:left;vertical-align:bottom;padding:.4rem .2rem;white-space:nowrap;font-size:.72rem}
+.sub{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}.sub .h{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
 .tag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:.1rem .55rem;background:var(--pkl);color:var(--pk);margin-right:4px}
 .fix{background:var(--badl);border-radius:10px;padding:.35rem .6rem;margin-top:5px;font-size:.85rem}.fix s{color:var(--bad)}.fix ins{color:var(--ok);text-decoration:none;font-weight:700}
-.tx{background:#FBF6F8;border-radius:10px;padding:.5rem .7rem;margin-top:6px;font-size:.88rem}
-details summary{cursor:pointer;font-weight:700;color:var(--pk)}
-textarea{width:100%;min-height:3.2em;margin-top:6px}
-.bars{display:flex;gap:4px;font-size:.75rem}.bars span{background:#F7F1F4;border-radius:8px;padding:.1rem .45rem}
-@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr}.hide-m{display:none}}
+.tx{background:#FBF6F8;border-radius:10px;padding:.5rem .7rem;margin-top:6px;font-size:.88rem;white-space:normal}
+details summary{cursor:pointer;font-weight:700;color:var(--pk)}textarea{width:100%;min-height:3.2em;margin-top:6px}
+.bars{display:flex;gap:4px;font-size:.75rem;flex-wrap:wrap}.bars span{background:#F7F1F4;border-radius:8px;padding:.1rem .45rem}
+.demo{background:#FFF6E0;border-radius:12px;padding:.6rem .9rem;color:#6B4D00;font-size:.85rem;margin-bottom:12px}
+.split{display:grid;grid-template-columns:320px 1fr;gap:16px}.pl .li{padding:.5rem .7rem;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.pl .li:hover,.pl .li.on{background:var(--pkl)}
+.tl{max-height:60vh;overflow:auto}.tl div{display:grid;grid-template-columns:110px 150px 1fr 80px;gap:8px;padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.85rem}
+@media print{body{background:#fff}.no-print,.tabs{display:none!important}.card{box-shadow:none;border:1px solid #ddd}.tw{max-height:none;overflow:visible}}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<div class="mut" style="font-weight:700;letter-spacing:.12em;font-size:.72rem">MS. NGỌC HUYỀN · SPEAK B1</div>
-<h1>Trang <em>giáo viên</em></h1>
+<header><div><div class="eb">MS. NGỌC HUYỀN · SPEAK B1</div><h1>Bảng theo dõi <em>học viên</em></h1><div class="mut" id="upd"></div></div>
+ <div class="row no-print"><select id="range"><option value="7">7 ngày qua</option><option value="14" selected>14 ngày qua</option><option value="30">30 ngày qua</option></select><button class="btn lt" id="reload">↻ Tải lại</button><button class="btn lt" id="csv">⬇️ Xuất Excel (CSV)</button><button class="btn lt" onclick="print()">🖨 In</button></div></header>
+<div class="demo" id="demoNote" hidden>👀 Đây là <b>dữ liệu mẫu</b> để cô xem trước cách bảng hoạt động. Khi kết nối máy chủ (Apps Script), bảng sẽ hiện học viên thật.</div>
 <div class="card" id="login"><b>Đăng nhập</b><p class="mut" style="margin:.2rem 0 .6rem">Nhập mật khẩu giáo viên (dòng TEACHER_PASS trong Apps Script).</p>
- <div class="row"><input id="pw" type="password" placeholder="Mật khẩu"><button class="btn" id="go">Xem bài học sinh</button></div><p id="msg" class="r"></p></div>
+ <div class="row"><input id="pw" type="password" placeholder="Mật khẩu"><button class="btn" id="go">Xem bảng theo dõi</button><a class="btn lt" href="?demo=1" style="text-decoration:none">Xem thử với dữ liệu mẫu</a></div><p id="msg" style="color:var(--bad)"></p></div>
 <div id="dash" hidden>
- <div class="kpi"><div><b id="k1">0</b>Học sinh</div><div><b id="k2">0</b>Bài nói AI chấm</div><div><b id="k3">0</b>Hoạt động 7 ngày</div><div><b id="k4">0</b>Chưa nhận xét</div></div>
- <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>📋 Tổng quan từng học sinh</b><button class="btn lt" id="reload">↻ Tải lại</button></div><div style="overflow-x:auto"><table><thead><tr><th>Học sinh</th><th>Bài nói</th><th>Điểm TB</th><th class="hide-m">Phát âm TB</th><th>7 ngày qua</th><th>Lần cuối</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
- <div class="card"><div class="row" style="justify-content:space-between"><b>🎙️ Bài nói mới nhất</b><div class="row"><select id="fs"><option value="">Tất cả học sinh</option></select><label class="mut"><input type="checkbox" id="fn"> Chưa nhận xét</label></div></div><div id="subs" style="margin-top:10px"></div></div>
+ <div class="kpi"><div><b id="k1">0</b><span>Học viên</span></div><div><b id="k2">0</b><span>Có học trong 7 ngày</span></div><div><b id="k3">0</b><span>Bỏ bê / chưa vào</span></div><div><b id="k4">0</b><span>Lượt hoạt động (kỳ đang xem)</span></div><div><b id="k5">–</b><span>Điểm nói TB</span></div><div><b id="k6">0</b><span>Bài chờ cô nhận xét</span></div></div>
+ <div class="tabs"><button class="on" data-tab="ov">📋 Tổng quan</button><button data-tab="mx">🧩 Tiến độ 20 chủ đề</button><button data-tab="hm">📅 Đi học từng ngày</button><button data-tab="sv">👤 Từng học viên</button><button data-tab="ss">🎙️ Bài nói & nhận xét</button></div>
+ <div class="card" data-p="ov"><div class="tw"><table id="tOv"></table></div>
+  <div class="legend"><span><span class="st s-ok">Đều đặn</span> học ≥ 4 ngày/7</span><span><span class="st s-mid">Thỉnh thoảng</span> 1–3 ngày</span><span><span class="st s-bad">Bỏ bê</span> không học 3+ ngày</span><span><span class="st s-no">Chưa vào</span> chưa mở app</span><span>· Bấm tiêu đề cột để sắp xếp · bấm tên để xem chi tiết</span></div></div>
+ <div class="card" data-p="mx" hidden><div class="row" style="justify-content:space-between;margin-bottom:8px"><b>Học viên đã làm gì ở từng chủ đề</b><select id="mxMode"><option value="all">Tất cả hoạt động</option><option value="ans">Chỉ điểm trả lời câu hỏi</option></select></div><div class="tw"><table id="tMx"></table></div>
+  <div class="legend"><span><i class="c0"></i>Chưa mở</span><span><i class="c1"></i>👁 Đã xem bài</span><span><i class="c2"></i>🗣 Đã luyện phát âm / từ vựng</span><span><i class="c3"></i>Đã trả lời câu hỏi (số = điểm cao nhất)</span><span><i class="c4"></i>Xong cả 3 câu Part 2 + Part 3</span><span>· Rê chuột vào ô để xem số lượt</span></div></div>
+ <div class="card" data-p="hm" hidden><b>Số lượt hoạt động mỗi ngày</b><div class="tw" style="margin-top:8px"><table id="tHm"></table></div><div class="legend"><span><i style="background:#F4EEF1"></i>Không học</span><span><i style="background:#FFD1E1"></i>1–5 lượt</span><span><i style="background:#F07BA8"></i>6–15</span><span><i style="background:#C41F63"></i>16+</span></div></div>
+ <div class="card" data-p="sv" hidden><div class="split"><div class="pl" id="svList"></div><div id="svBody"><p class="mut">Chọn một học viên bên trái.</p></div></div></div>
+ <div class="card" data-p="ss" hidden><div class="row" style="justify-content:space-between"><b>🎙️ Bài nói đã chấm</b><div class="row"><select id="fs"><option value="">Tất cả học viên</option></select><label class="mut"><input type="checkbox" id="fn"> Chưa nhận xét</label></div></div><div id="subs" style="margin-top:10px"></div></div>
 </div>
 </div>
-<script>
-const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let API="",PASS="",ROWS=[],ACTS=[];
-const cls=v=>v>=7?"g":v>=5?"y":"r";
-const when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
-(async()=>{try{const d=await (await fetch("data.json?v=4")).json();API=(d.api||"").trim()}catch(e){}const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
- try{PASS=localStorage.getItem("spk_gvpass")||""}catch(e){} $("#pw").value=PASS;if(!API){$("#msg").textContent="Chưa kết nối máy chủ AI (Apps Script). Gửi link Web App cho Claude để gắn vào app.";$("#go").disabled=true;return}if(PASS)load()})();
-$("#go").onclick=()=>{PASS=$("#pw").value.trim();try{localStorage.setItem("spk_gvpass",PASS)}catch(e){}load()};$("#reload").onclick=load;
-async function load(){$("#msg").textContent="Đang tải…";try{const r=await (await fetch(API+"?action=list&pass="+encodeURIComponent(PASS))).json();if(r.error){$("#msg").textContent=r.error;return}ROWS=r.rows||[];ACTS=r.acts||[];$("#login").hidden=true;$("#dash").hidden=false;render()}catch(e){$("#msg").textContent="Không tải được: "+e}}
-function render(){
- const by={},now=Date.now();
- const key=x=>x[1]||x[2];
- ROWS.forEach(r=>{const k=key(r);(by[k]=by[k]||{name:r[2],sid:r[1],subs:[],acts:[]}).subs.push(r);if(r[2])by[k].name=r[2]});
- ACTS.forEach(a=>{const k=a[1]||a[2];(by[k]=by[k]||{name:a[2],sid:a[1],subs:[],acts:[]}).acts.push(a);if(a[2]&&!by[k].name)by[k].name=a[2]});
- const S=Object.values(by);
- $("#k1").textContent=S.length;$("#k2").textContent=ROWS.length;$("#k3").textContent=ACTS.filter(a=>now-new Date(a[0])<7*864e5).length+ROWS.filter(r=>now-new Date(r[0])<7*864e5).length;$("#k4").textContent=ROWS.filter(r=>!r[16]).length;
- $("#tb").innerHTML=S.map(s=>{const avg=s.subs.length?s.subs.reduce((a,r)=>a+(+r[7]||0),0)/s.subs.length:0;const pr=s.acts.filter(a=>a[3]==="Phát âm").map(a=>parseInt(a[6])).filter(x=>!isNaN(x));const pa=pr.length?Math.round(pr.reduce((a,b)=>a+b,0)/pr.length):null;
-  const all=[...s.subs.map(r=>r[0]),...s.acts.map(a=>a[0])].map(x=>new Date(x)).sort((a,b)=>b-a);const w=all.filter(d=>now-d<7*864e5).length;
-  return `<tr><td><b>${esc(s.name||"(chưa ghi tên)")}</b></td><td>${s.subs.length}</td><td class="sc ${cls(avg)}">${s.subs.length?avg.toFixed(1):"–"}</td><td class="hide-m">${pa==null?"–":pa+"%"}</td><td>${w} lượt</td><td>${all[0]?when(all[0]):"–"}</td><td><button class="btn lt" data-f="${esc(s.sid||s.name)}">Xem bài</button></td></tr>`}).join("")||`<tr><td colspan="7" class="mut">Chưa có học sinh nào luyện.</td></tr>`;
- $("#fs").innerHTML=`<option value="">Tất cả học sinh</option>`+S.map(s=>`<option value="${esc(s.sid||s.name)}">${esc(s.name||"(chưa ghi tên)")}</option>`).join("");
- subs()}
-document.addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(f){$("#fs").value=f.dataset.f;subs();$("#subs").scrollIntoView({behavior:"smooth"})}});
-$("#fs").onchange=subs;$("#fn").onchange=subs;
-function subs(){const f=$("#fs").value,nc=$("#fn").checked;const L=ROWS.filter(r=>(!f||r[1]===f||r[2]===f)&&(!nc||!r[16])).slice(0,80);
- $("#subs").innerHTML=L.map(r=>{let j={};try{j=JSON.parse(r[14]||"{}")}catch(e){}
-  return `<div class="sub"><div class="h"><div><b>${esc(r[2]||"(chưa ghi tên)")}</b> <span class="tag">${esc(r[4]==="p3"?"Part 3":r[4]==="p1"?"Part 1":"Part 2")}</span><span class="tag">${esc(r[3])}</span><span class="mut">${when(r[0])}</span></div><div class="sc ${cls(+r[7])}" style="font-size:1.2rem">${esc(r[7])}/10</div></div>
-  <div style="margin-top:4px"><b>${esc(r[5])}</b></div>
-  <div class="bars" style="margin-top:4px"><span>Lưu loát ${esc(r[8])}</span><span>Bố cục ${esc(r[9])}</span><span>Từ vựng ${esc(r[10])}</span><span>Ngữ pháp ${esc(r[11])}</span><span>Phát âm ${esc(r[12])}</span></div>
-  ${r[15]?`<div style="margin-top:6px"><a href="${esc(r[15])}" target="_blank" rel="noopener">🎧 Nghe file ghi âm</a></div>`:""}
-  <div class="tx">${esc(r[6])}</div>
-  <details style="margin-top:6px"><summary>🤖 Nhận xét AI</summary><p>${esc(r[13])}</p>${(j.pronunciation||[]).map(p=>`<div class="fix">🗣 <b>${esc(p.word)}</b> – ${esc(p.issue_vi)}</div>`).join("")}${(j.corrections||[]).map(c=>`<div class="fix"><s>${esc(c.wrong)}</s> → <ins>${esc(c.right)}</ins> · ${esc(c.why_vi)}</div>`).join("")}${j.improved?`<div class="tx"><b>Bản nâng cấp:</b> ${esc(j.improved)}</div>`:""}</details>
-  <textarea data-c="${esc(r[17])}" placeholder="Nhận xét của cô (học sinh xem trong tab Lịch sử)…">${esc(r[16])}</textarea><div class="row" style="justify-content:flex-end;margin-top:4px"><span class="mut" data-m="${esc(r[17])}"></span><button class="btn" data-save="${esc(r[17])}">Lưu nhận xét</button></div></div>`}).join("")||`<p class="mut">Không có bài nào.</p>`}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-save]");if(!b)return;const id=b.dataset.save,c=document.querySelector(`[data-c="${id}"]`).value.trim(),m=document.querySelector(`[data-m="${id}"]`);b.disabled=true;m.textContent="Đang lưu…";
- try{const r=await (await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"comment",pass:PASS,id,comment:c})})).json();m.textContent=r.ok?"✓ Đã lưu":"Lỗi: "+(r.error||"");const row=ROWS.find(x=>String(x[17])===id);if(row&&r.ok)row[16]=c}catch(x){m.textContent="Lỗi kết nối"}b.disabled=false});
-</script></body></html>
+<script src="gv.js?v=4"></script>
+</body></html>
