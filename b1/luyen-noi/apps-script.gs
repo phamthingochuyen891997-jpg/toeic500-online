@@ -4,7 +4,7 @@
  * Chỉ cần sửa 2 dòng ngay dưới đây, rồi làm theo hướng dẫn.
  ******************************************************************/
 const GEMINI_KEY   = 'DAN_KHOA_GEMINI_VAO_DAY';   // khoá lấy ở aistudio.google.com/apikey
-const TEACHER_PASS = 'huyen2026';                 // mật khẩu vào trang giáo viên (tự đổi)
+const TEACHER_PASS = 'DAT_MAT_KHAU_GV';                 // mật khẩu vào trang giáo viên (tự đổi)
 
 // Model sẽ thử lần lượt (Google hay đổi tên model, có sẵn dự phòng)
 const MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'];
