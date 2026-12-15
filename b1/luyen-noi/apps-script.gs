@@ -42,6 +42,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'grade') return out(grade(d));
+    if (d.action === 'save') return out(saveProgress(d));
     if (d.action === 'log') { logActivity(d); return out({ ok: true }); }
     if (d.action === 'logs') {
       const ev = (d.events || []).slice(0, 200);
@@ -65,6 +66,7 @@ function doGet(e) {
   try {
     const a = e.parameter.action;
     if (a === 'ping') return out({ ok: true });
+    if (a === 'load') return out(loadProgress(e.parameter.name, e.parameter.sid));
     if (a === 'list') {
       if (e.parameter.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
       return out({ rows: readRows('Bai noi', 600), acts: readRows('Hoat dong', 8000) });
@@ -165,4 +167,41 @@ function callGemini(parts) {
     Utilities.sleep(1500);
   }
   return { error: last };
+}
+
+/* ---------- Lưu / khôi phục tiến độ học viên (sheet "Tien do") ---------- */
+function fold(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function progSheet() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  let sh = ss.getSheetByName('Tien do');
+  if (!sh) { sh = ss.insertSheet('Tien do'); sh.appendRow(['Họ tên', 'Mã máy', 'Cập nhật', 'XP', 'Số bài', 'Số ngày học', 'Dữ liệu (đừng sửa)']); sh.setFrozenRows(1); }
+  return sh;
+}
+function findProg(sh, name, sid) {
+  const n = sh.getLastRow() - 1; if (n < 1) return -1;
+  const v = sh.getRange(2, 1, n, 2).getValues(), f = fold(name);
+  for (let i = 0; i < v.length; i++) if (f && fold(v[i][0]) === f) return i + 2;
+  for (let i = 0; i < v.length; i++) if (!f && sid && v[i][1] === sid) return i + 2;
+  return -1;
+}
+function saveProgress(d) {
+  if (!d.name) return { error: 'no name' };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = progSheet(), row = findProg(sh, d.name, d.sid);
+    let st = {}; try { st = JSON.parse(d.state).st || {}; } catch (x) {}
+    const vals = [[d.name, d.sid || '', new Date(), st.xp || 0, st.done || 0, (st.days || []).length, String(d.state).slice(0, 49000)]];
+    if (row > 0) {
+      // không ghi đè bằng dữ liệu ít hơn (máy mới chưa đồng bộ)
+      const oldXp = Number(sh.getRange(row, 4).getValue()) || 0;
+      if ((st.xp || 0) < oldXp) return { ok: true, kept: true };
+      sh.getRange(row, 1, 1, 7).setValues(vals);
+    } else sh.appendRow(vals[0]);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function loadProgress(name, sid) {
+  const sh = progSheet(), row = findProg(sh, name, sid);
+  if (row < 0) return { state: null };
+  return { state: sh.getRange(row, 7).getValue(), updated: sh.getRange(row, 3).getValue() };
 }

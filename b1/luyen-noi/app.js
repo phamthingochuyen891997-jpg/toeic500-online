@@ -1,7 +1,7 @@
 /* Speak B1 · Ms. Ngọc Huyền */
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LS={g(k,d){try{const v=localStorage.getItem("spk_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem("spk_"+k,JSON.stringify(v))}catch(e){}}};
+const LS={g(k,d){try{const v=localStorage.getItem("spk_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem("spk_"+k,JSON.stringify(v))}catch(e){}if(k==="st"||k==="hist"||k==="badges")queueSync()}};
 const ZALO="https://zalo.me/0779693605";
 let D=null,T=[],AUD={},API="";
 const norm=w=>w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9']/g,"");
@@ -317,7 +317,7 @@ async function renderHist(){const H=LS.g("hist",[]);$("#hsList").innerHTML=H.len
  try{const r=await (await fetch(API+"?action=mine&sid="+encodeURIComponent(SID))).json();if(r.rows&&r.rows.length)$("#cmts").innerHTML=r.rows.slice(0,10).map(x=>`<div class="cmt"><b>👩‍🏫 Cô nhận xét</b> <small style="color:var(--mut)">· ${esc(String(x.q).slice(0,60))} · ${esc(x.score)}/10</small><p style="margin:.3rem 0 0">${esc(x.comment)}</p></div>`).join("")}catch(e){}}
 async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();return ok}}
 function zaloText(list){const d=new Date(),p=x=>String(x).padStart(2,"0");return `🎙️ LUYỆN NÓI B1 · ${name()||"(chưa ghi tên)"}\n`+list.map(L=>`Chủ đề: ${L.topic}\nĐề: ${L.q}\nĐiểm: ${L.total}/10\nBài nói: ${L.tx}${L.corr.length?"\nLỗi: "+L.corr.map(e=>e.wrong+" → "+e.right).join("; "):""}`).join("\n\n")+`\n(${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()})`}
-function renderMe(){$("#nm").value=name();$("#rost").innerHTML=(D.roster||[]).map(n=>`<button class="pill ${n===name()?"blue":""}" data-pick="${esc(n)}">${esc(n)}</button>`).join("");$("#meNote").innerHTML=API?"🤖 Bài trả lời câu hỏi và thi thử <b>tự gửi về cho cô</b> kèm file ghi âm. Nhận xét của cô hiện ở tab 📈 Lịch sử.":"Kết quả gửi cô qua Zalo <b>0779693605</b>."}
+function renderMe(){$("#nm").value=name();$("#rost").innerHTML=(D.roster||[]).map(n=>`<button class="pill ${n===name()?"blue":""}" data-pick="${esc(n)}">${esc(n)}</button>`).join("");paintSync();$("#meNote").innerHTML=API?"🤖 Bài trả lời câu hỏi và thi thử <b>tự gửi về cho cô</b> kèm file ghi âm. Nhận xét của cô hiện ở tab 📈 Lịch sử.":"Kết quả gửi cô qua Zalo <b>0779693605</b>."}
 $("#nm").oninput=()=>{LS.s("name",$("#nm").value.trim());paintStats()};$("#nm").onchange=()=>logAct("Đổi tên","",name(),null);
 $("#sendAll").onclick=async()=>{const H=LS.g("hist",[]).filter(h=>new Date(h.t).toDateString()===new Date().toDateString());if(!H.length){toast("Hôm nay em chưa luyện bài nào");return}
  const ans=H.filter(h=>/^Part|Thi/.test(h.type)),pr=H.filter(h=>h.type==="Phát âm"),vo=H.filter(h=>h.type==="Từ vựng"),sd=H.filter(h=>h.type==="Âm khó");
@@ -335,10 +335,28 @@ if(!SR)$("#noSR").hidden=false;
 (async function(){try{D=await (await fetch("data.json?v=7")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
- renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000)})();
+ renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000);pullSync();setInterval(()=>{if(syncDirty)pushSync()},60000)})();
 
 /* roster name picker */
-function setName(n){const old=name();LS.s("name",n);paintStats();if(n&&n!==old)logAct("Đổi tên","",n,null);if($("#nm"))$("#nm").value=n}
+
+/* ---------- lưu tiến độ lên máy chủ (Google Sheet của cô) ---------- */
+var syncT=null,syncBusy=false,syncDirty=false;
+function snap(){return{st:LS.g("st",null),hist:(LS.g("hist",[])||[]).slice(0,100).map(h=>Object.assign({},h,{tx:String(h.tx||"").slice(0,400)})),badges:LS.g("badges",[]),t:Date.now()}}
+function queueSync(){syncDirty=true;clearTimeout(syncT);syncT=setTimeout(pushSync,5000)}
+async function pushSync(){if(!API||!name()||syncBusy)return;syncBusy=true;syncDirty=false;try{const r=await api({action:"save",sid:SID,name:name(),state:JSON.stringify(snap())},30000);if(r&&r.ok){LS.s("synced",Date.now());paintSync()}else syncDirty=true}catch(e){syncDirty=true}syncBusy=false}
+function beaconSync(){if(!API||!name()||!syncDirty)return;try{navigator.sendBeacon(API,new Blob([JSON.stringify({action:"save",sid:SID,name:name(),state:JSON.stringify(snap())})],{type:"text/plain"}));syncDirty=false}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")beaconSync()});addEventListener("pagehide",beaconSync);
+const mx=(a,b)=>Math.max(Number(a)||0,Number(b)||0);
+function mergeObj(a,b){const o=Object.assign({},a||{});for(const k in (b||{}))o[k]=typeof b[k]==="number"||typeof o[k]==="number"?mx(o[k],b[k]):(o[k]!=null?o[k]:b[k]);return o}
+function mergeCloud(c){if(!c||!c.st)return false;const L=ST,C=c.st,before=JSON.stringify([L.xp,L.done,L.days.length,Object.keys(L.prog).length]);
+ const M={xp:mx(L.xp,C.xp),done:mx(L.done,C.done),days:[...new Set([...(L.days||[]),...(C.days||[])])].sort(),prog:mergeObj(L.prog,C.prog),cnt:mergeObj(L.cnt,C.cnt),sounds:mergeObj(L.sounds,C.sounds)};
+ Object.assign(ST,M);localStorage.setItem("spk_st",JSON.stringify(ST));
+ const H=[...(LS.g("hist",[])||[]),...(c.hist||[])],seen=new Set(),H2=H.filter(h=>{const k=h.t+"|"+h.q;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,100);localStorage.setItem("spk_hist",JSON.stringify(H2));
+ localStorage.setItem("spk_badges",JSON.stringify([...new Set([...(LS.g("badges",[])||[]),...(c.badges||[])])]));
+ return before!==JSON.stringify([ST.xp,ST.done,ST.days.length,Object.keys(ST.prog).length])}
+async function pullSync(){if(!API||!name())return;try{const r=await (await fetch(API+"?action=load&name="+encodeURIComponent(name())+"&sid="+encodeURIComponent(SID))).json();if(r&&r.state){const changed=mergeCloud(JSON.parse(r.state));LS.s("synced",Date.now());if(changed){paintStats();try{renderHome()}catch(e){}toast("☁️ Đã khôi phục tiến độ của "+name())}}pushSync()}catch(e){}}
+function paintSync(){const el=$("#syncNote");if(!el)return;const t=LS.g("synced",0);el.innerHTML=!API?"":t?`☁️ Tiến độ đã lưu lên máy chủ của cô lúc ${new Date(t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})} ${new Date(t).toLocaleDateString("vi-VN")}. Đổi máy/xoá trình duyệt chỉ cần chọn đúng tên là lấy lại.`:"☁️ Chưa lưu lên máy chủ – em chọn tên để lưu tiến độ."}
+function setName(n){const old=name();LS.s("name",n);paintStats();if(n&&n!==old){logAct("Đổi tên","",n,null);pullSync()}if($("#nm"))$("#nm").value=n}
 function pickName(){const d=document.createElement("div");d.className="pick";d.innerHTML=`<div class="pbox"><div style="font-size:2.2rem">👋</div><b style="font-size:1.15rem">Em là ai?</b><p class="mlbl" style="margin:.3rem 0 1rem">Chọn tên để cô theo dõi tiến độ của em</p><div class="pgrid">${D.roster.map(n=>`<button class="btn" data-pick="${esc(n)}">${esc(n)}</button>`).join("")}</div><button class="pill gray" style="margin-top:12px" data-pick="">Để sau</button></div>`;document.body.appendChild(d)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;if(b.dataset.pick){setName(b.dataset.pick);toast("Chào "+b.dataset.pick+" 👋");if($("#rost"))renderMe()}const m=document.querySelector(".pick");if(m)m.remove()});
 
