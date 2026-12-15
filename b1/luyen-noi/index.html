@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Speak B1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app.css?v=11">
+<link rel="stylesheet" href="app.css?v=12">
 </head><body><div class="app">
 
 <section class="scr on" id="s-home">
@@ -13,11 +13,14 @@
  <div class="warn" id="noSR" hidden>⚠️ Trình duyệt này chưa nghe được giọng nói. Mở link bằng <b>Chrome</b> (Android/máy tính) hoặc <b>Safari</b> (iPhone), không mở trong Zalo/Facebook, và cho phép dùng <b>micro</b>.</div>
  <div class="install" id="install" hidden><div>📲 <b>Cài Speak B1 lên màn hình điện thoại</b><br><span id="installTxt"></span></div><button class="pill" id="installBtn" hidden>Cài đặt</button><button class="x" id="installX">✕</button></div>
  <div class="sec">
+  <div id="hwBox"></div>
   <div class="quick">
    <div class="qk" data-open="p1"><span>👋</span><b>Part 1</b><small>Giới thiệu bản thân</small></div>
    <div class="qk" data-open="sounds"><span>👄</span><b>Âm khó</b><small>6 nhóm âm</small></div>
    <div class="qk" data-open="mock"><span>🎓</span><b>Thi thử</b><small>11 phút như thật</small></div>
+   <div class="qk" data-open="vstep"><span>🎯</span><b>Đề VSTEP</b><small>8 đề như UEH</small></div>
   </div>
+  <div id="lvBox" style="margin-top:12px"></div>
   <h2>🏅 Huy hiệu <small id="bdCount"></small></h2><div class="badges" id="badges"></div>
   <h2>📚 20 chủ đề Speaking B1</h2><input class="search" id="search" placeholder="🔎 Tìm chủ đề…"><div id="topicList"></div>
  </div>
@@ -73,6 +76,9 @@
   <div class="btnrow"><button class="btn lt" id="drSent">🗣 Luyện câu</button><button class="btn" id="drNext">Tiếp ›</button></div></div>
 </section>
 
+<section class="scr" id="s-vs"><div class="hdr"><button class="back" data-go="home">‹</button><h3>🎯 Đề VSTEP B1 (UEH)</h3></div><div class="list" id="vsItems"></div></section>
+<section class="scr" id="s-vset"><div class="hdr"><button class="back" data-go="vs">‹</button><h3 id="vsTitle"></h3></div><div class="list" id="vsBody"></div></section>
+
 <section class="scr" id="s-p1">
  <div class="hdr"><button class="back" data-go="home">‹</button><h3>👋 Part 1 · Giới thiệu bản thân</h3></div>
  <div class="card"><b>Giám khảo sẽ hỏi (khoảng 2 phút)</b><ol class="ql" id="p1Qs"></ol>
@@ -98,5 +104,6 @@
 <nav class="nav"><button class="on" data-tab="home"><i>🏠</i>Học</button><button data-tab="hist"><i>📈</i>Lịch sử</button><button data-tab="me"><i>👤</i>Gửi cô</button></nav>
 <div class="toast" id="toast"></div>
 </div>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
+<script src="vs.js?v=12"></script>
 </body></html>

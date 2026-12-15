@@ -43,6 +43,10 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'grade') return out(grade(d));
     if (d.action === 'save') return out(saveProgress(d));
+    if (d.action === 'assign' || d.action === 'unassign') {
+      if (d.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
+      return out(d.action === 'assign' ? assign(d) : unassign(d.id));
+    }
     if (d.action === 'suggest') return out(suggest(d));
     if (d.action === 'log') { logActivity(d); return out({ ok: true }); }
     if (d.action === 'logs') {
@@ -68,9 +72,10 @@ function doGet(e) {
     const a = e.parameter.action;
     if (a === 'ping') return out({ ok: true });
     if (a === 'load') return out(loadProgress(e.parameter.name, e.parameter.sid));
+    if (a === 'assigned') return out({ list: assignedList() });
     if (a === 'list') {
       if (e.parameter.pass !== TEACHER_PASS) return out({ error: 'Sai mật khẩu' });
-      return out({ rows: readRows('Bai noi', 600), acts: readRows('Hoat dong', 8000) });
+      return out({ rows: readRows('Bai noi', 600), acts: readRows('Hoat dong', 8000), assigns: assignedList(), prog: progAll() });
     }
     if (a === 'mine') {
       const sid = e.parameter.sid;
@@ -106,7 +111,10 @@ function grade(d) {
   }
   // 2) gọi Gemini
   const p3 = d.kind === 'p3', p1 = d.kind === 'p1';
-  const task = p1 ? 'Part 1 – self-introduction, about 2 minutes (name, hometown, job/study, hobbies, future plans).'
+  const v1 = d.kind === 'v1', sol = d.kind === 'sol';
+  const task = v1 ? 'VSTEP Part 1 (social interaction) – a short answer of 2–3 sentences (about 20–40 seconds): answer directly, then add a reason or example.'
+    : sol ? 'VSTEP Part 2 (solution discussion) – choose the best of three options for the situation, give reasons, and explain why the other two options are less suitable (about 2 minutes).'
+    : p1 ? 'Part 1 – self-introduction, about 2 minutes (name, hometown, job/study, hobbies, future plans).'
     : p3 ? 'Part 3 – a talk of about 3–4 minutes using the 1–3–1 structure (introduction, three points with reasons/examples, conclusion).'
     : 'Part 2 – answer one question in about 40–60 seconds using A–R–E (Answer, Reason, Example).';
   const prompt =
@@ -115,7 +123,7 @@ Task: ${task}
 Question: ${d.q}
 Speech-recognition transcript (may contain recognition errors; trust the AUDIO if provided): "${d.transcript || ''}"
 Duration: ${Math.round(d.secs || 0)} seconds.
-Score 5 criteria, each 0, 1 or 2 (total /10): fluency (length & flow), structure (${p3 ? '1–3–1' : p1 ? 'covers name, hometown, job, hobbies, plans' : 'A–R–E'}), vocabulary (range & topic words), grammar (accuracy), pronunciation (clarity, final sounds, word stress – judge from the audio).
+Score 5 criteria, each 0, 1 or 2 (total /10): fluency (length & flow), structure (${v1 ? 'direct answer + extension' : sol ? 'clear choice + reasons + rejecting the other two options' : p3 ? '1–3–1' : p1 ? 'covers name, hometown, job, hobbies, plans' : 'A–R–E'}), vocabulary (range & topic words), grammar (accuracy), pronunciation (clarity, final sounds, word stress – judge from the audio).
 Split the learner's speech into its sentences (in order) for the "sentences" list, covering everything they said. Be encouraging but honest. All explanations in Vietnamese (simple, for A2–B1 learners).
 Return ONLY JSON:
 {"transcript":"what the learner actually said (from audio)","scores":{"fluency":0,"structure":0,"vocabulary":0,"grammar":0,"pronunciation":0},"total":0,
@@ -125,7 +133,7 @@ Return ONLY JSON:
 "tips_vi":["…"],
 "better_words":[{"word":"…","vi":"…"}],
 "sentences":[{"original":"one sentence/phrase exactly as the learner said it","better":"the corrected, more natural B1+ version of that same sentence","note_vi":"tiếng Việt, mỗi lỗi 1 dòng (ngăn cách bằng \\n), bắt đầu bằng 🔧 nếu là lỗi ngữ pháp/từ, ⬆️ nếu là nâng cấp từ vựng, 🕘 nếu sửa thì; dạng: “sai” → “đúng”: lý do ngắn. Để trống nếu câu đã tốt"}],
-"improved":"rewrite of the learner's answer at B1+ level keeping their ideas (${p3 ? '250–320' : p1 ? '120–160' : '60–90'} words)"}`;
+"improved":"rewrite of the learner's answer at B1+ level keeping their ideas (${v1 ? '30–50' : sol ? '150–200' : p3 ? '250–320' : p1 ? '120–160' : '60–90'} words)"}`;
   const parts = [{ text: prompt }];
   if (d.audio) parts.push({ inline_data: { mime_type: mime, data: d.audio } });
   const r = callGemini(parts);
@@ -222,4 +230,38 @@ Return ONLY JSON: {"add":["sentence 1","sentence 2"]}`;
   const r = callGemini([{ text: prompt }]);
   if (r.error) return { error: r.error };
   return { add: (r.add || []).slice(0, need.length) };
+}
+
+/* ---------- Bài cô giao (sheet "Bai giao") ---------- */
+function assignSheet() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  let sh = ss.getSheetByName('Bai giao');
+  if (!sh) { sh = ss.insertSheet('Bai giao'); sh.appendRow(['ID', 'Ngày giao', 'Hạn nộp', 'Tiêu đề', 'Giao cho', 'Nội dung (đừng sửa)', 'Lời dặn', 'Trạng thái']); sh.setFrozenRows(1); }
+  return sh;
+}
+function assign(d) {
+  const id = Utilities.getUuid().slice(0, 8);
+  assignSheet().appendRow([id, new Date(), d.due || '', d.title || 'Bài tập', (d.to || []).join(', '), JSON.stringify(d.items || []), d.note || '', 'Đang giao']);
+  return { ok: true, id: id };
+}
+function unassign(id) {
+  const sh = assignSheet(), n = sh.getLastRow() - 1; if (n < 1) return { error: 'Không có bài' };
+  const ids = sh.getRange(2, 1, n, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) { sh.getRange(i + 2, 8).setValue('Đã xoá'); return { ok: true }; }
+  return { error: 'Không tìm thấy bài' };
+}
+function assignedList() {
+  const sh = assignSheet(), n = sh.getLastRow() - 1; if (n < 1) return [];
+  return sh.getRange(2, 1, n, 8).getValues().filter(r => r[7] !== 'Đã xoá').map(r => {
+    let items = []; try { items = JSON.parse(r[5]); } catch (x) {}
+    const due = r[2] instanceof Date ? Utilities.formatDate(r[2], 'Asia/Ho_Chi_Minh', 'yyyy-MM-dd') : String(r[2] || '');
+    return { id: String(r[0]), created: r[1] instanceof Date ? r[1].toISOString() : r[1], due: due, title: r[3], to: String(r[4] || '').split(',').map(s => s.trim()).filter(String), items: items, note: r[6] };
+  }).reverse();
+}
+function progAll() {
+  const sh = progSheet(), n = sh.getLastRow() - 1; if (n < 1) return [];
+  return sh.getRange(2, 1, n, 7).getValues().map(r => {
+    let prog = {}; try { prog = (JSON.parse(r[6]).st || {}).prog || {}; } catch (x) {}
+    return { name: r[0], updated: r[2] instanceof Date ? r[2].toISOString() : r[2], xp: r[3], prog: prog };
+  });
 }

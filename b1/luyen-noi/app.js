@@ -163,15 +163,17 @@ const G=[
 [/\bfor example,? like\b/gi,()=>"for example,","Dùng “for example, + câu” hoặc “such as + danh từ”."],[/\bi (has|does|goes|likes|wants|lives|works) /gi,m=>"I "+({has:"have",does:"do",goes:"go"}[m.split(" ")[1].toLowerCase()]||m.split(" ")[1].slice(0,-1))+" ","Chủ ngữ I → động từ không thêm -s."],
 [/\b(last (week|weekend|month|year|summer|winter|sunday|saturday|monday|tuesday|wednesday|thursday|friday|night|holiday|trip|time|tet)|yesterday),? (i|we|my \w+|they|he|she) (go|play|visit|have|eat|buy|see|take|come|do|watch|meet|travel|stay|get|feel|make|spend|ride|enjoy)\b/gi,m=>m.replace(/(\w+)$/,w=>PAST[w.toLowerCase()]||w),"Có mốc quá khứ (last…, yesterday) → động từ chia quá khứ."],
 [/\ba (hour|honest|apple|interesting|old|amazing|important|easy|english|engineer|office|orange|egg|actor|artist|idea|island|umbrella|excellent|expensive|exciting|awesome|accountant|architect)\b/gi,m=>m.replace(/^a /i,m[0]==="A"?"An ":"an "),"Trước nguyên âm dùng “an”."]];
-const goalOf=k=>k==="p3"?[180,240]:k==="p1"?[90,120]:[40,60];
+const goalOf=k=>k==="p3"?[180,240]:k==="p1"?[90,120]:k==="v1"?[20,40]:k==="sol"?[90,150]:[40,60];
 let AN={secs:0,r:null,blob:null},anBackTo="list",anTopic=null;
 function openAns(task,topic,back){curTask=task;anTopic=topic;anBackTo=back;renderAns();show("ans")}
 $("#anBack").onclick=()=>{if(anBackTo==="list")renderList();if(anBackTo==="p1")renderP1();show(anBackTo)};
-function hintFor(t){if(t.k==="p1")return `<ol class="ql">${D.p1.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol><p style="font-size:.88rem">${esc(D.p1.tpl)}</p>`;
+function hintFor(t){if(t.k==="v1")return `<div class="are"><div class="cA"><b>Trả lời thẳng</b>Yes, I do. / My favourite… is…</div><div class="cR"><b>+ 1 lý do / ví dụ</b>because… / For example,…</div></div><p class="mlbl" style="text-align:left">VSTEP Part 1: mỗi câu 2–3 câu, khoảng 20–30 giây.</p>`;
+ if(t.k==="sol")return `<p style="font-size:.9rem;margin:.2rem 0"><b>3 phương án:</b></p><ol class="ql">${t.opts.map(o=>`<li>${esc(o)}</li>`).join("")}</ol><div class="are"><div class="cA"><b>1 · Chọn</b>In my opinion, the best option is to…</div><div class="cR"><b>2 · Lý do</b>Firstly,… Secondly,… / This is because…</div><div class="cE"><b>3 · Bác 2 phương án kia</b>…sounds good, but… / …is not a good idea because…</div></div><p class="mlbl" style="text-align:left">Kết: “So I think … is the best choice.” · VSTEP Part 2: 1 phút chuẩn bị, nói khoảng 2 phút.</p>`;
+ if(t.k==="p1")return `<ol class="ql">${D.p1.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol><p style="font-size:.88rem">${esc(D.p1.tpl)}</p>`;
  return (t.k==="p3"?`<div class="are"><div class="cA"><b>MỞ BÀI</b>Today I’d like to talk about… I will focus on three points: ${esc(t.pts.join(", "))}.</div><div class="cR"><b>3 Ý</b>First of all,… Secondly,… Finally,… (mỗi ý + lý do / ví dụ)</div><div class="cE"><b>KẾT BÀI</b>In conclusion,…</div></div>`:`<div class="are"><div class="cA"><b>A · Answer</b>Trả lời thẳng câu hỏi.</div><div class="cR"><b>R · Reason</b>The reason is that… / This is because…</div><div class="cE"><b>E · Example</b>For example,… / For instance, last weekend…</div></div>`)+(anTopic?`<div class="chips" style="margin-top:8px">${anTopic.vocab.map(v=>`<span>${esc(v[0])}</span>`).join("")}</div>`:"")}
-function renderAns(){const t=curTask,g=goalOf(t.k);$("#anH").textContent=t.k==="p1"?"👋 Part 1":"💬 Trả lời câu hỏi";
- $("#anTag").textContent=t.k==="p3"?"Part 3 · thuyết trình 3–4 phút":t.k==="p1"?"Part 1 · giới thiệu bản thân · 1,5–2 phút":"Part 2 · "+(anTopic?anTopic.name:"")+" · 40–60 giây";$("#anQ").textContent=t.q;
- $("#anHint").innerHTML=hintFor(t);$("#anGoal").textContent="Mục tiêu "+(t.k==="p3"?"3–4 phút":t.k==="p1"?"1,5–2 phút":"40–60 giây");$("#anBar").style.width="0";$("#anTimer").textContent="0:00";
+function renderAns(){const t=curTask,g=goalOf(t.k);$("#anH").textContent=t.k==="p1"?"👋 Part 1":t.k==="sol"?"🧩 Giải quyết tình huống":"💬 Trả lời câu hỏi";
+ $("#anTag").textContent=t.k==="v1"?"VSTEP Part 1 · "+(anTopic?anTopic.name:"")+" · 20–40 giây":t.k==="sol"?"VSTEP Part 2 · chọn 1 trong 3 phương án · 1,5–2,5 phút":t.k==="p3"?"Part 3 · thuyết trình 3–4 phút":t.k==="p1"?"Part 1 · giới thiệu bản thân · 1,5–2 phút":"Part 2 · "+(anTopic?anTopic.name:"")+" · 40–60 giây";$("#anQ").textContent=t.q;
+ $("#anHint").innerHTML=hintFor(t);$("#anGoal").textContent="Mục tiêu "+(t.k==="p3"?"3–4 phút":t.k==="p1"?"1,5–2 phút":t.k==="v1"?"20–40 giây":t.k==="sol"?"1,5–2,5 phút":"40–60 giây");$("#anBar").style.width="0";$("#anTimer").textContent="0:00";
  $("#anLive").innerHTML="Chữ em nói sẽ hiện ở đây…";$("#anTx").value="";$("#anRes").innerHTML="";$("#anLbl").textContent="Bấm 🎙️ và trả lời";$("#anMic").classList.remove("on");$("#anMic").textContent="🎙️";waveBars($("#anWave"));AN={secs:0,r:null,blob:null}}
 $("#anSay").onclick=()=>say(curTask.q,1);
 $("#anMic").onclick=()=>{if(R.on){finish();return}const g=goalOf(curTask.k);$("#anRes").innerHTML="";
@@ -184,17 +186,19 @@ $("#anMic").onclick=()=>{if(R.on){finish();return}const g=goalOf(curTask.k);$("#
 $("#anGrade").onclick=()=>gradeAns();
 const barH=(p,max)=>{const pc=p/max*100;return `<div class="pbar"><i style="width:${pc}%;background:${pc>=80?"var(--ok)":pc>=50?"var(--mid)":"var(--bad)"}"></i></div>`};
 function localGrade(t,tx,dur,r,topic){const w=words(tx),n=w.length,low=" "+tx.toLowerCase()+" ",C=[],tips=[];
- const need=t.k==="p3"?[150,90]:t.k==="p1"?[90,50]:[45,25];let f=n>=need[0]?2:n>=need[1]?1:0;const wpm=dur>5?Math.round(n/dur*60):0;
- let fm=`${n} từ${dur>5?` · ${fmt(dur)} · ${wpm} từ/phút`:""}. `+(f<2?(t.k==="p3"?"Part 3 nên nói 3–4 phút, mỗi ý có lý do + ví dụ.":t.k==="p1"?"Part 1 nên nói khoảng 2 phút.":"Mỗi câu Part 2 nên khoảng 50–80 từ."):"Độ dài tốt.");if(wpm&&wpm<70){fm+=" Hơi chậm – nói liền mạch hơn.";if(f===2)f=1}
+ const need=t.k==="p3"?[150,90]:t.k==="p1"?[90,50]:t.k==="v1"?[30,15]:t.k==="sol"?[110,60]:[45,25];let f=n>=need[0]?2:n>=need[1]?1:0;const wpm=dur>5?Math.round(n/dur*60):0;
+ let fm=`${n} từ${dur>5?` · ${fmt(dur)} · ${wpm} từ/phút`:""}. `+(f<2?(t.k==="v1"?"Mỗi câu Part 1 nên 2–3 câu (25–40 từ).":t.k==="sol"?"Part 2 VSTEP nên nói khoảng 2 phút (110–180 từ).":t.k==="p3"?"Part 3 nên nói 3–4 phút, mỗi ý có lý do + ví dụ.":t.k==="p1"?"Part 1 nên nói khoảng 2 phút.":"Mỗi câu Part 2 nên khoảng 50–80 từ."):"Độ dài tốt.");if(wpm&&wpm<70){fm+=" Hơi chậm – nói liền mạch hơn.";if(f===2)f=1}
  C.push(["fluency","⏱ Độ dài & trôi chảy",f,fm]);
  let s,sm;
  if(t.k==="p3"||t.k==="p1"){const RR=t.k==="p3"?P3R:P1R;const hit=RR.map(([l,re])=>[l,re.test(tx)]),c=hit.filter(x=>x[1]).length;s=c>=5?2:c>=3?1:0;sm=hit.map(([l,h])=>(h?"✓ ":"✗ ")+l).join(" · ");
   if(t.k==="p3"){const M={"Mở bài":`“Today I’d like to talk about … I will focus on three points: ${t.pts.join(", ")}.”`,"Ý 1":`“First of all, ${t.pts[0]} is very important…”`,"Ý 2":`“Secondly, ${t.pts[1]} matters…”`,"Ý 3":`“Finally, ${t.pts[2]} is essential…”`,"Kết bài":"“In conclusion, …” – tóm lại 3 ý."};hit.forEach(([l,h])=>{if(!h)tips.push("Thêm "+l+": "+M[l])})}
   else hit.forEach(([l,h])=>{if(!h)tips.push("Em chưa nói về: "+l)})}
+ else if(t.k==="v1"){const a=n>=5,x=RE_R.test(tx)||RE_E.test(tx)||n>=25;s=a&&x?2:a?1:0;sm=`${a?"✓":"✗"} Trả lời · ${x?"✓":"✗"} Mở rộng (lý do/ví dụ)`;if(!x)tips.push("Thêm 1 lý do hoặc ví dụ: “…because…” / “For example,…”")}
+ else if(t.k==="sol"){const ch=/\b(the best|best (option|choice|idea|way|solution)|should|i (would )?(choose|recommend|suggest|prefer)|in my opinion)\b/i.test(tx),re=RE_R.test(tx)||/\b(firstly|secondly|first of all)\b/i.test(tx),om=(t.kw||[]).filter(K=>K.some(k=>low.includes(k))).length,rej=om>=2&&/\b(but|however|although|not (a )?good|not suitable|too (far|expensive|tiring))\b/i.test(tx);const c=[ch,re,rej].filter(Boolean).length;s=c===3?2:c===2?1:0;sm=`${ch?"✓":"✗"} Chọn phương án · ${re?"✓":"✗"} Lý do · ${rej?"✓":"✗"} Bác 2 phương án kia (đã nhắc ${om}/3)`;if(!ch)tips.push("Nói rõ lựa chọn: “In my opinion, the best option is to …”");if(!re)tips.push("Đưa 2 lý do: “Firstly, … Secondly, …”");if(!rej)tips.push("Nói vì sao KHÔNG chọn 2 phương án còn lại: “… sounds good, but …”")}
  else{const a=(t.kw||[]).some(k=>low.includes(" "+k))||n>=6,re=RE_R.test(tx),e=RE_E.test(tx);const c=[a,re,e].filter(Boolean).length;s=c===3?2:c===2?1:0;sm=`${a?"✓":"✗"} Answer · ${re?"✓":"✗"} Reason · ${e?"✓":"✗"} Example`;if(!a)tips.push("Câu đầu trả lời thẳng câu hỏi, ví dụ: “"+t.m[0]+"”");if(!re)tips.push("Thêm lý do: “The reason is that… / This is because…”");if(!e)tips.push("Thêm ví dụ cụ thể: “For example, last weekend… / every Saturday…”")}
- C.push(["structure",t.k==="p3"?"🧱 Bố cục 1–3–1":t.k==="p1"?"🧱 Đủ ý Part 1":"🧱 Bố cục A–R–E",s,sm]);
- const pool=topic?[...topic.vocab.map(v=>v[0]),...(topic.extra||[])]:[];const used=pool.filter(v=>low.includes(" "+v.toLowerCase())),ttr=n?new Set(w).size/n:0;const v=t.k==="p1"?(ttr>.5&&n>40?2:1):used.length>=3&&ttr>.45?2:used.length>=1?1:0;
- C.push(["vocabulary","📚 Từ vựng",v,t.k==="p1"?"Đa dạng từ: "+Math.round(ttr*100)+"%":used.length?"Đã dùng: "+used.join(", "):"Chưa dùng từ nào của chủ đề."]);
+ C.push(["structure",t.k==="sol"?"🧱 Chọn – Lý do – Bác":t.k==="v1"?"🧱 Trả lời + mở rộng":t.k==="p3"?"🧱 Bố cục 1–3–1":t.k==="p1"?"🧱 Đủ ý Part 1":"🧱 Bố cục A–R–E",s,sm]);
+ const pool=topic?[...topic.vocab.map(v=>v[0]),...(topic.extra||[])]:[];const used=pool.filter(v=>low.includes(" "+v.toLowerCase())),ttr=n?new Set(w).size/n:0;const gen=t.k==="p1"||!pool.length,v=gen?(ttr>.5&&n>(t.k==="v1"?15:40)?2:ttr>.4?1:0):used.length>=3&&ttr>.45?2:used.length>=1?1:0;
+ C.push(["vocabulary","📚 Từ vựng",v,gen?"Đa dạng từ: "+Math.round(ttr*100)+"%":used.length?"Đã dùng: "+used.join(", "):"Chưa dùng từ nào của chủ đề."]);
  const errs=[];G.forEach(([re,fix,why])=>{tx.replace(re,m=>{errs.push({wrong:m,right:fix(m),why_vi:why});return m})});const gr=errs.length===0?2:errs.length<=2?1:0;
  C.push(["grammar","✍️ Ngữ pháp",gr,errs.length?errs.length+" lỗi cần sửa (xem bên dưới).":"Không thấy lỗi thường gặp 👍"]);
  const ac=r&&r.confs&&r.confs.length?r.confs.reduce((a,b)=>a+b,0)/r.confs.length:0;let cl,cm;if(ac){cl=ac>=.85?2:ac>=.7?1:0;cm=`Máy nghe rõ ~${Math.round(ac*100)}%. `+(cl<2?"Nói rõ âm cuối -s, -ed, -t; luyện thêm mục 👄 Âm khó.":"Phát âm rõ!")}else{cl=n>=need[1]?1:0;cm="Luyện phần 🗣 Phát âm để máy kiểm tra từng từ."}
@@ -284,7 +288,7 @@ function mockStart(){logAct("Bắt đầu thi thử","Thi thử","",null);const 
  mockStage()}
 function mockBar(){return `<div class="mkst">${MK.stages.map((s,i)=>`<i class="${i<MK.i?"done":i===MK.i?"on":""}"></i>`).join("")}</div>`}
 function mockStage(){const st=MK.stages[MK.i];if(!st)return mockEnd();
- $("#mkBody").innerHTML=`${mockBar()}<div class="card"><div style="text-align:center"><span class="tag">${esc(st.label)}</span></div><div class="qbox">${esc(st.q)}</div>${st.prep?`<div class="mlbl">3 ý gợi ý: ${esc(st.task.pts.join(" · "))}</div>`:""}<div class="bigt" id="mkBig">…</div><div class="mlbl" id="mkLbl">Nghe đề…</div>
+ $("#mkBody").innerHTML=`${mockBar()}<div class="card"><div style="text-align:center"><span class="tag">${esc(st.label)}</span></div><div class="qbox">${esc(st.q)}</div>${st.prep?`<div class="mlbl">${st.k==="sol"?"Phương án: "+esc(st.task.opts.map((o,i)=>(i+1)+") "+o).join(" · ")):"3 ý gợi ý: "+esc(st.task.pts.join(" · "))}</div>`:""}<div class="bigt" id="mkBig">…</div><div class="mlbl" id="mkLbl">Nghe đề…</div>
  ${st.prep?`<textarea class="note" id="mkNote" placeholder="Ghi nhanh từ khoá cho Mở bài – 3 ý – Kết bài…"></textarea>`:""}<div class="micwrap"><div class="wave" id="mkWave"></div></div><div class="live" id="mkLive"></div><div class="btnrow"><button class="btn" id="mkNext" disabled>Xong phần này ›</button></div></div>`;
  waveBars($("#mkWave"));
  let go=false;const begin=()=>{if(go||!MK||MK.stages[MK.i]!==st)return;go=true;if(st.prep)prep(st);else rec(st)};
@@ -299,8 +303,8 @@ async function mockEnd(){MK.running=false;$("#mkTimer").textContent="";$("#mkBod
  const out=[];for(let i=0;i<MK.res.length;i++){const x=MK.res[i];$("#mkProg").textContent=`Phần ${i+1}/${MK.res.length}`;let g=null;
   if(API&&x.blob){try{const res=await api({action:"grade",sid:SID,name:name(),topic:"THI THỬ · "+(x.st.topic?x.st.topic.name:"Part 1"),kind:x.st.k,q:x.st.q,transcript:x.tx,secs:x.secs,mime:x.blob.type,audio:await b64(x.blob)});if(res&&res.scores&&!res.error){g=res;g.mode="ai"}}catch(e){}}
   if(!g)g=localGrade(x.st.task,x.tx||"",x.secs,x.r,x.st.topic);out.push({x,g})}
- const p2=out.filter(o=>o.x.st.k==="p2"),avg=a=>a.length?a.reduce((s,o)=>s+o.g.total,0)/a.length:0;
- const parts=[["Part 1",avg(out.filter(o=>o.x.st.k==="p1"))],["Part 2",avg(p2)],["Part 3",avg(out.filter(o=>o.x.st.k==="p3"))]],total=Math.round(parts.reduce((s,p)=>s+p[1],0)/3*10)/10;
+ const partOf=st=>st.part||(st.k==="p1"?1:st.k==="p3"?3:2),p2=out.filter(o=>partOf(o.x.st)===2),avg=a=>a.length?a.reduce((s,o)=>s+o.g.total,0)/a.length:0;
+ const parts=[["Part 1",avg(out.filter(o=>partOf(o.x.st)===1))],["Part 2",avg(p2)],["Part 3",avg(out.filter(o=>partOf(o.x.st)===3))]],total=Math.round(parts.reduce((s,p)=>s+p[1],0)/3*10)/10;
  ST.cnt.mock=(ST.cnt.mock||0)+1;addXP(50,null,0);hpush({type:"Thi thử",topic:"3 phần",q:"Bài thi thử 11 phút",score:total+"/10",tx:out.map(o=>o.x.st.label+": "+(o.g.transcript||o.x.tx||"")).join(" | ")});
 logAct("Thi thử","3 phần",parts.map(p=>p[0]+" "+p[1].toFixed(1)).join(", "),total+"/10");
  LAST={topic:"THI THỬ",q:parts.map(p=>p[0]+": "+p[1].toFixed(1)+"/10").join(" · "),tx:out.map(o=>`[${o.x.st.label}] ${o.g.transcript||o.x.tx||""}`).join("\n"),total,scores:{},corr:out.flatMap(o=>o.g.corrections||[]).slice(0,8)};
@@ -332,7 +336,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!LS.g("noIns
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- boot ---------- */
 if(!SR)$("#noSR").hidden=false;
-(async function(){try{D=await (await fetch("data.json?v=7")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
+(async function(){try{D=await (await fetch("data.json?v=8")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
  renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000);pullSync();setInterval(()=>{if(syncDirty)pushSync()},60000)})();
@@ -412,7 +416,9 @@ function buildFeedback(g,t,tx){
  let improved=g.improved||"",added=[];
  if(!improved){improved=S.map(x=>x.better).join(" ");const low=" "+improved.toLowerCase()+" ";
   const F=(k,frame,hint)=>added.push({k,s:frame,hint,frame:true});
-  if(t.k==="p2"){if(!RE_R.test(low))F("Reason","The main reason is that …","lý do vì sao em trả lời như vậy");if(!RE_E.test(low))F("Example","For example, …","1 ví dụ / trải nghiệm thật của em")}
+  if(t.k==="v1"){if(!RE_R.test(low)&&!RE_E.test(low))F("Reason","… because …","thêm 1 lý do hoặc ví dụ")}
+  else if(t.k==="sol"){if(!/\b(best|should|in my opinion|i (would )?(choose|recommend|suggest))\b/i.test(low))F("Choice","In my opinion, the best option is to …","phương án em chọn");if(!RE_R.test(low))F("Reason","This is because …","lý do chọn");if(!/\b(but|however)\b/i.test(low))F("Why not the other two options","… sounds good, but …","vì sao không chọn 2 phương án kia")}
+  else if(t.k==="p2"){if(!RE_R.test(low))F("Reason","The main reason is that …","lý do vì sao em trả lời như vậy");if(!RE_E.test(low))F("Example","For example, …","1 ví dụ / trải nghiệm thật của em")}
   else if(t.k==="p3"){const FR=["Today I’d like to talk about … I will focus on three main points.","First of all, …","Secondly, …","Finally, …","In conclusion, …"];P3R.forEach(([l,re],i)=>{if(!re.test(low))F(l,FR[i]||"…",l)})}
   else if(t.k==="p1"){const FR=["My name is …","I come from …","I am a student at … / I work as …","In my free time, I enjoy …","In the future, I hope to …"];P1R.forEach(([l,re],i)=>{if(!re.test(low))F(l,FR[i]||"…",l)})}}
  const cnt={g:0,u:0,t:0};S.forEach(x=>(x.notes||[]).forEach(n=>{if(cnt[n.t]!=null)cnt[n.t]++}));if(ai)cnt.g=S.filter(x=>x.note_vi).length;

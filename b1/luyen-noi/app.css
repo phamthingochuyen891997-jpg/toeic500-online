@@ -76,7 +76,7 @@ input.name{width:100%;border:1.5px solid #EEDCE4;border-radius:14px;padding:.75r
 .empty{text-align:center;color:var(--mut);padding:2rem 1rem}
 .trow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .aib{background:rgba(255,255,255,.22);border-radius:999px;padding:.25rem .7rem;font-size:.75rem;font-weight:700;white-space:nowrap}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .qk{background:#fff;border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 4px 14px rgba(34,18,26,.06);cursor:pointer}
 .qk span{font-size:1.7rem;display:block}.qk b{display:block;font-size:.9rem}.qk small{color:var(--mut);font-size:.7rem;font-weight:600}
 .sec h2 small{font-size:.75rem;color:var(--mut);font-weight:600}
@@ -111,3 +111,9 @@ input.name{width:100%;border:1.5px solid #EEDCE4;border-radius:14px;padding:.75r
 .fbsay{border:0;background:#f1f1f6;border-radius:99px;font-size:.8rem;padding:.1rem .4rem;margin-left:.2rem;cursor:pointer;vertical-align:middle}
 
 mark.frm{background:#fff3c4;border:1px dashed #e0b400}mark.frm small{color:#8a6200;font-weight:600}mark.ld{animation:pl 1.2s infinite}@keyframes pl{50%{opacity:.45}}
+
+.qk{padding:10px 4px}.qk small{font-size:.64rem}
+.lvn{font-size:2.3rem;font-weight:900;line-height:1}.lvn small{font-size:.9rem;color:var(--mut)}
+.lvbars>div{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;font-size:.8rem;margin:.25rem 0}.lvbars b{font-size:.78rem;text-align:right}
+.hwc{border-left:5px solid var(--pk)}.hwc.ok{border-left-color:var(--ok);opacity:.85}.hwc .li{background:#FBF6F8;margin:.35rem 0 0;padding:10px 12px;font-size:.88rem}
+#vsBody .li,#vsItems .li{font-size:.88rem}

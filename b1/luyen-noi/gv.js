@@ -1,12 +1,12 @@
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let ROSTER=[],API="",PASS="",ROWS=[],ACTS=[],TOPICS=[],DEMO=false,S=[],selSid="";
+let FULL=null,ASSIGNS=[],PROGS=[],ROSTER=[],API="",PASS="",ROWS=[],ACTS=[],TOPICS=[],DEMO=false,S=[],selSid="";
 const DAY=864e5,dk=d=>{d=new Date(d);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const ago=t=>{if(!t)return"–";const h=(Date.now()-t)/36e5;return h<1?"vừa xong":h<24?Math.floor(h)+" giờ trước":Math.floor(h/24)+" ngày trước"};
 const num=s=>{const m=String(s).match(/[\d.]+/);return m?+m[0]:NaN};
 const cls=v=>v>=7?"s-ok":v>=5?"s-mid":"s-bad";
-(async()=>{try{const d=await (await fetch("data.json?v=7")).json();API=(d.api||"").trim();ROSTER=d.roster||[];TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
+(async()=>{try{const d=await (await fetch("data.json?v=8")).json();FULL=d;API=(d.api||"").trim();ROSTER=d.roster||[];TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
  const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(q.get("demo")){DEMO=true;makeDemo();$("#login").hidden=true;$("#dash").hidden=false;$("#demoNote").hidden=false;render();return}
  try{PASS=localStorage.getItem("spk_gvpass")||""}catch(e){}$("#pw").value=PASS;
@@ -14,7 +14,7 @@ const cls=v=>v>=7?"s-ok":v>=5?"s-mid":"s-bad";
  if(PASS)load()})();
 $("#go").onclick=()=>{PASS=$("#pw").value.trim();try{localStorage.setItem("spk_gvpass",PASS)}catch(e){}load()};
 $("#reload").onclick=()=>DEMO?render():load();$("#range").onchange=render;$("#mxMode").onchange=render;
-async function load(){$("#msg").textContent="Đang tải…";try{const r=await (await fetch(API+"?action=list&pass="+encodeURIComponent(PASS))).json();if(r.error){$("#msg").textContent=r.error;return}ROWS=r.rows||[];ACTS=r.acts||[];$("#login").hidden=true;$("#dash").hidden=false;render()}catch(e){$("#msg").textContent="Không tải được: "+e}}
+async function load(){$("#msg").textContent="Đang tải…";try{const r=await (await fetch(API+"?action=list&pass="+encodeURIComponent(PASS))).json();if(r.error){$("#msg").textContent=r.error;return}ROWS=r.rows||[];ACTS=r.acts||[];ASSIGNS=r.assigns||[];PROGS=r.prog||[];$("#login").hidden=true;$("#dash").hidden=false;render()}catch(e){$("#msg").textContent="Không tải được: "+e}}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.tab)});
 /* per-student model */
 const fold=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().trim();
@@ -90,4 +90,43 @@ function makeDemo(){const N=[["Phúc",.9],["Trang",.6],["Nhân",.2]];const now=D
    if(tp.p3.length&&Math.random()<p*.5)push("Part 3",tp.name,tp.p3[0]+" → ...",Math.round(4+p*5)+"/10 (AI)");
    if(Math.random()<.3)push("Âm khó",["Âm cuối -s / -es","Âm cuối -ed","/θ/ – /ð/ (th)"][Math.floor(Math.random()*3)],"cặp từ",Math.round(50+p*40)+"%");
    if(d===3&&p>.5)push("Thi thử","3 phần","Part 1 6.0, Part 2 7.0, Part 3 6.0",(6+p).toFixed(1)+"/10")}});
+ const T0=FULL.topics,V0=FULL.vstep||[];ASSIGNS=[{id:"d1",due:new Date(now+3*DAY).toISOString().slice(0,10),title:"Tuần 1 · Đề VSTEP 1 + Chủ đề 2",to:[],items:[{t:"vs",id:V0[0].id,part:"all"},{t:"topic",id:T0[1].id,part:"p2"}],note:"Làm trước buổi học thứ 4 nhé"}];
+ PROGS=[{name:"Phúc",prog:Object.fromEntries([...vsKeysAll(V0[0]),...T0[1].tasks.filter(x=>x.k==="p2").map(x=>`${T0[1].id}-a-${x.id}`)].map(k=>[k,8]))},{name:"Trang",prog:Object.fromEntries(vsKeysAll(V0[0]).slice(0,4).map(k=>[k,6]))}];
  ACTS.sort((a,b)=>new Date(b[0])-new Date(a[0]));ROWS.sort((a,b)=>new Date(b[0])-new Date(a[0]))}
+
+/* ================= 📌 GIAO BÀI ================= */
+function vsTaskIds(s){const L=[];s.p1.forEach((gr,j)=>gr.qs.forEach((x,i)=>L.push({part:"p1",id:`${s.id}-p1-${j}-${i}`})));L.push({part:"sol",id:`${s.id}-sol`});L.push({part:"p3",id:`${s.id}-p3`});return L}
+function vsKeysAll(s){return vsTaskIds(s).map(t=>`${s.id}-a-${t.id}`)}
+function itemKeys(it){if(!FULL)return[];
+ if(it.t==="topic"){const t=FULL.topics.find(x=>x.id===it.id);return t?t.tasks.filter(x=>it.part==="all"||x.k===it.part).map(x=>`${t.id}-a-${x.id}`):[]}
+ if(it.t==="vs"){const s=(FULL.vstep||[]).find(x=>x.id===it.id);if(!s)return[];if(it.part==="mock")return["mock-"+s.id];return vsTaskIds(s).filter(x=>it.part==="all"||x.part===it.part).map(x=>`${s.id}-a-${x.id}`)}
+ if(it.t==="p1")return["p1"];return[]}
+function itemLabel(it){const P={p2:"Part 2",p3:"Part 3",all:"cả chủ đề",p1:"Part 1",sol:"Part 2 (giải pháp)",mock:"thi thử cả đề"};if(!FULL)return"";
+ if(it.t==="topic"){const i=FULL.topics.findIndex(x=>x.id===it.id),t=FULL.topics[i];return t?`${t.emo} Chủ đề ${i+1} · ${t.name} · ${P[it.part]}`:"?"}
+ if(it.t==="vs"){const s=(FULL.vstep||[]).find(x=>x.id===it.id);return s?`🎯 Đề VSTEP ${s.n} · ${it.part==="all"?"cả 3 phần":P[it.part]}`:"?"}
+ return"👋 Part 1 · Giới thiệu bản thân"}
+let NEW=[];
+function hwForm(){if(!FULL)return;const src=$("#hwSrc");if(!src.options.length){src.innerHTML=`<option value="p1|">👋 Part 1 · Giới thiệu bản thân</option><optgroup label="🎯 Đề VSTEP (UEH)">${(FULL.vstep||[]).map(s=>`<option value="vs|${s.id}">Đề VSTEP ${s.n} · ${esc(s.p1.map(g=>g.topic).join(" & "))} · ${esc(s.p3.topic)}</option>`).join("")}</optgroup><optgroup label="📚 20 chủ đề">${FULL.topics.map((t,i)=>`<option value="topic|${t.id}">${t.emo} ${i+1} · ${esc(t.name)}</option>`).join("")}</optgroup>`;src.onchange=hwParts;hwParts();
+  const d=new Date(Date.now()+7*DAY);$("#hwDue").value=d.toISOString().slice(0,10);$("#hwTo").innerHTML=`<label><input type="checkbox" value="" checked id="hwAll"> Cả lớp</label>`+ROSTER.map(n=>`<label><input type="checkbox" class="hwS" value="${esc(n)}"> ${esc(n)}</label>`).join("");$("#hwAll").onchange=()=>{if($("#hwAll").checked)document.querySelectorAll(".hwS").forEach(c=>c.checked=false)};document.querySelectorAll(".hwS").forEach(c=>c.onchange=()=>{if(c.checked)$("#hwAll").checked=false})}
+ $("#hwItems").innerHTML=NEW.length?NEW.map((it,i)=>`<span class="chip">${esc(itemLabel(it))} <a data-rm="${i}">✕</a></span>`).join(""):`<span class="mut">Chưa có nội dung – chọn ở trên rồi bấm “+ Thêm”.</span>`}
+function hwParts(){const [t]=$("#hwSrc").value.split("|");$("#hwPart").innerHTML=t==="vs"?`<option value="all">Cả 3 phần</option><option value="p1">Part 1</option><option value="sol">Part 2 (giải pháp)</option><option value="p3">Part 3</option><option value="mock">Thi thử cả đề (bấm giờ)</option>`:t==="topic"?`<option value="p2">Part 2 (3 câu)</option><option value="p3">Part 3</option><option value="all">Cả chủ đề</option>`:`<option value="p1">Part 1</option>`}
+document.addEventListener("click",async e=>{const r=e.target.closest("[data-rm]");if(r){NEW.splice(+r.dataset.rm,1);hwForm();return}
+ const x=e.target.closest("[data-unas]");if(x){if(!confirm("Xoá bài đã giao này? Học viên sẽ không thấy nữa."))return;if(DEMO){ASSIGNS=ASSIGNS.filter(a=>a.id!==x.dataset.unas);hwList();return}
+  const res=await post({action:"unassign",pass:PASS,id:x.dataset.unas});if(res.ok){ASSIGNS=ASSIGNS.filter(a=>a.id!==x.dataset.unas);hwList()}else alert(res.error||"Lỗi")}});
+async function post(b){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)});return r.json()}
+function hwInit(){if(!$("#hwAdd"))return;
+ $("#hwAdd").onclick=()=>{const [t,id]=$("#hwSrc").value.split("|"),part=$("#hwPart").value;if(NEW.some(i=>i.t===t&&i.id===id&&i.part===part))return;NEW.push(t==="p1"?{t:"p1",part:"p1"}:{t,id,part});hwForm()};
+ $("#hwGo").onclick=async()=>{const title=$("#hwTitle").value.trim()||"Bài tập về nhà",due=$("#hwDue").value,note=$("#hwNote").value.trim(),to=[...document.querySelectorAll(".hwS:checked")].map(c=>c.value);
+  if(!NEW.length){alert("Cô chọn nội dung cần giao trước nhé.");return}
+  const a={title,due,note,to,items:NEW.slice()};$("#hwGo").disabled=true;$("#hwMsg").textContent="Đang giao…";
+  try{if(DEMO){a.id="d"+Date.now();ASSIGNS.unshift(a)}else{const r=await post(Object.assign({action:"assign",pass:PASS},a));if(!r.ok)throw r.error;a.id=r.id;ASSIGNS.unshift(a)}
+   NEW=[];$("#hwTitle").value="";$("#hwNote").value="";$("#hwMsg").textContent="✓ Đã giao! Học viên mở app sẽ thấy ở mục 📌 Bài cô giao.";hwForm();hwList()}catch(err){$("#hwMsg").textContent="Lỗi: "+err}$("#hwGo").disabled=false}}
+function progOf(n){const p=PROGS.find(x=>fold(x.name)===fold(n));return p?p.prog||{}:null}
+function hwList(){const el=$("#hwList");if(!el)return;if(!ASSIGNS.length){el.innerHTML=`<p class="mut">Chưa giao bài nào.</p>`;return}
+ el.innerHTML=ASSIGNS.map(a=>{const K=a.items.flatMap(itemKeys),who=a.to&&a.to.length?a.to:ROSTER,late=a.due&&new Date(a.due+"T23:59:59")<new Date();
+  const rows=who.map(n=>{const P=progOf(n),d=P?K.filter(k=>P[k]!=null).length:0,sc=P?K.map(k=>P[k]).filter(v=>v!=null):[],avg=sc.length?(sc.reduce((x,y)=>x+Number(y),0)/sc.length).toFixed(1):"–",ok=K.length&&d>=K.length;
+   const st=ok?`<span class="st s-ok">✓ Xong</span>`:d?`<span class="st s-mid">Đang làm</span>`:late?`<span class="st s-bad">Quá hạn – chưa làm</span>`:`<span class="st s-no">Chưa làm</span>`;
+   return `<tr><td><b>${esc(n)}</b></td><td>${st}</td><td>${d}/${K.length}</td><td>${avg}</td><td>${a.items.map(it=>{const k=itemKeys(it),x=P?k.filter(z=>P[z]!=null).length:0;return `<span class="mini ${x>=k.length&&k.length?"ok":x?"mid":""}" title="${esc(itemLabel(it))}">${x}/${k.length}</span>`}).join(" ")}</td></tr>`}).join("");
+  return `<div class="card" style="border-left:5px solid var(--pk)"><div class="row" style="justify-content:space-between"><div><b style="font-size:1.05rem">${esc(a.title)}</b><div class="mut">Hạn: ${a.due?new Date(a.due).toLocaleDateString("vi-VN"):"không đặt"}${late?" (đã qua)":""} · Giao cho: ${a.to&&a.to.length?esc(a.to.join(", ")):"cả lớp"}${a.note?" · 💬 "+esc(a.note):""}</div></div><button class="btn lt" data-unas="${esc(a.id)}">🗑 Xoá</button></div>
+   <div class="mut" style="margin:.4rem 0">${a.items.map(it=>"• "+esc(itemLabel(it))).join("<br>")}</div><div class="tw"><table><tr><th>Học viên</th><th>Trạng thái</th><th>Số bài</th><th>Điểm TB</th><th>Từng phần</th></tr>${rows}</table></div></div>`}).join("")+`<p class="mut">Tiến độ lấy từ dữ liệu app tự lưu của học viên (cập nhật vài giây sau mỗi bài). Bấm ↻ Tải lại để xem mới nhất.</p>`}
+const _render=render;render=function(){_render();hwForm();hwList()};hwInit();
