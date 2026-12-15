@@ -7,7 +7,7 @@ const GEMINI_KEY   = 'DAN_KHOA_GEMINI_VAO_DAY';   // khoá lấy ở aistudio.go
 const TEACHER_PASS = 'huyen2026';                 // mật khẩu vào trang giáo viên (tự đổi)
 
 // Model sẽ thử lần lượt (Google hay đổi tên model, có sẵn dự phòng)
-const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'];
 
 /* ---------- Chạy 1 lần: tạo Google Sheet + thư mục ghi âm ---------- */
 function setup() {
@@ -126,7 +126,11 @@ Return ONLY JSON:
   const parts = [{ text: prompt }];
   if (d.audio) parts.push({ inline_data: { mime_type: mime, data: d.audio } });
   const r = callGemini(parts);
-  if (r.error) return { error: r.error, audioUrl: url };
+  if (r.error) {
+    // AI bận: vẫn lưu bài + file ghi âm để cô nghe và chấm tay
+    sheet('Bai noi').appendRow([new Date(), d.sid || '', d.name || '', d.topic || '', d.kind || '', d.q || '', d.transcript || '', '', '', '', '', '', '', 'AI chưa chấm được (' + String(r.error).slice(0, 80) + ')', '', url, '', Utilities.getUuid().slice(0, 8)]);
+    return { error: r.error, audioUrl: url };
+  }
   const s = r.scores || {}, tot = ['fluency','structure','vocabulary','grammar','pronunciation'].reduce((a, k) => a + (Number(s[k]) || 0), 0);
   r.total = tot;
   // 3) lưu vào Sheet
@@ -139,20 +143,26 @@ Return ONLY JSON:
 
 function callGemini(parts) {
   let last = '';
-  for (const m of MODELS) {
-    const res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + GEMINI_KEY, {
-      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      payload: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.3 } })
-    });
-    const code = res.getResponseCode(), body = res.getContentText();
-    if (code === 200) {
+  for (let round = 0; round < 2; round++) {
+    for (const m of MODELS) {
+      let res;
       try {
-        const j = JSON.parse(body), txt = j.candidates[0].content.parts.map(x => x.text || '').join('');
-        return JSON.parse(txt.replace(/^```json|```$/g, '').trim());
-      } catch (x) { last = 'Không đọc được kết quả AI'; continue; }
+        res = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + GEMINI_KEY, {
+          method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+          payload: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0.3 } })
+        });
+      } catch (x) { last = 'Lỗi mạng: ' + x; continue; }
+      const code = res.getResponseCode(), body = res.getContentText();
+      if (code === 200) {
+        try {
+          const j = JSON.parse(body), txt = j.candidates[0].content.parts.map(x => x.text || '').join('');
+          return JSON.parse(txt.replace(/^```json|```$/g, '').trim());
+        } catch (x) { last = 'Không đọc được kết quả AI'; continue; }
+      }
+      last = 'Gemini lỗi ' + code + ': ' + body.slice(0, 200);
+      if (code === 400 && body.indexOf('API key') >= 0) return { error: last };
     }
-    last = 'Gemini lỗi ' + code + ': ' + body.slice(0, 200);
-    if (code === 400 && body.indexOf('API key') >= 0) break;
+    Utilities.sleep(1500);
   }
   return { error: last };
 }
