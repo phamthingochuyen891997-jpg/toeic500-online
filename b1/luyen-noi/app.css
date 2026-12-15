@@ -109,3 +109,5 @@ input.name{width:100%;border:1.5px solid #EEDCE4;border-radius:14px;padding:.75r
 .fbsum{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 .2rem}.fbsum span{font-size:.78rem;font-weight:700;padding:.2rem .55rem;border-radius:99px}
 .c-g{background:#fde2e4;color:#b4232f}.c-u{background:#dff5e6;color:#17803d}.c-t{background:#e4ecff;color:#2848a8}.c-a{background:#fff3c4;color:#8a6200}
 .fbsay{border:0;background:#f1f1f6;border-radius:99px;font-size:.8rem;padding:.1rem .4rem;margin-left:.2rem;cursor:pointer;vertical-align:middle}
+
+mark.frm{background:#fff3c4;border:1px dashed #e0b400}mark.frm small{color:#8a6200;font-weight:600}mark.ld{animation:pl 1.2s infinite}@keyframes pl{50%{opacity:.45}}

@@ -43,6 +43,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'grade') return out(grade(d));
     if (d.action === 'save') return out(saveProgress(d));
+    if (d.action === 'suggest') return out(suggest(d));
     if (d.action === 'log') { logActivity(d); return out({ ok: true }); }
     if (d.action === 'logs') {
       const ev = (d.events || []).slice(0, 200);
@@ -204,4 +205,21 @@ function loadProgress(name, sid) {
   const sh = progSheet(), row = findProg(sh, name, sid);
   if (row < 0) return { state: null };
   return { state: sh.getRange(row, 7).getValue(), updated: sh.getRange(row, 3).getValue() };
+}
+
+/* ---------- Gợi ý phần còn thiếu, đi theo đúng ý học viên ---------- */
+function suggest(d) {
+  const need = (d.need || []).slice(0, 5);
+  if (!need.length) return { add: [] };
+  const prompt = `A Vietnamese B1 English learner answered a speaking question.
+Question: ${d.q}
+Learner's answer (corrected): "${d.transcript || ''}"
+Their answer is missing these parts: ${need.join(', ')}.
+For EACH missing part, in this order, write ONE short natural B1 sentence (10–22 words) that the learner could add.
+VERY IMPORTANT: follow the learner's own choice, opinion and facts exactly (same place, same preference, same people). Never contradict or switch their answer. Do not repeat what they already said.
+Start Reason with "This is because" or "The main reason is that"; start Example with "For example,". For Part 3/Part 1 parts use the usual openers (First of all, Secondly, Finally, In conclusion / My name is, I come from...).
+Return ONLY JSON: {"add":["sentence 1","sentence 2"]}`;
+  const r = callGemini([{ text: prompt }]);
+  if (r.error) return { error: r.error };
+  return { add: (r.add || []).slice(0, need.length) };
 }
