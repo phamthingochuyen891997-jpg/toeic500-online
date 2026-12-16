@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 4 · Nghe & điền từ khoá · ETS 2025 Test 1 · Ms. Ngọc Huyền</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--pk:#C41F63;--pk2:#E86A97;--pkl:#FFF0F5;--bg:#FFF7FA;--ink:#2B1B22;--mut:#6B5560;--ok:#1E8E4A;--no:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+header .k{font:700 12px Inter;letter-spacing:.08em;color:var(--pk);text-transform:uppercase}
+h1{font:700 26px Lora,serif;margin:2px 0 0}h1 em{color:var(--pk);font-style:normal}
+.sum{display:flex;gap:8px;flex-wrap:wrap}.sum span{background:#fff;border-radius:14px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(34,18,26,.06)}.sum b{color:var(--pk)}
+.talks{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.talks button{border:1.5px solid #f3c9da;background:#fff;border-radius:12px;padding:6px 10px;font:700 14px Inter;cursor:pointer;min-width:74px}
+.talks button.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.talks button small{display:block;font-weight:600;font-size:11px;opacity:.8}
+.talks button.dn{border-color:var(--ok)}
+.card{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 14px rgba(34,18,26,.06);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.player{position:sticky;top:10px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{border:0;border-radius:12px;padding:9px 14px;font:700 14px Inter;background:var(--pkl);color:var(--pk);cursor:pointer}
+.btn.pri{background:var(--pk);color:#fff}.btn:disabled{opacity:.5}
+.big{font-size:17px;padding:12px 18px}
+.bar{height:8px;background:#F4E6EC;border-radius:8px;overflow:hidden;cursor:pointer;margin-top:10px}.bar i{display:block;height:100%;background:var(--pk2);width:0}
+.tm{font:700 13px Inter;color:var(--mut)}
+.rate button{border:1.5px solid #f3c9da;background:#fff;border-radius:20px;padding:4px 10px;font:700 12.5px Inter;cursor:pointer}.rate button.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.steps{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.steps button{flex:1;min-width:120px;border:0;border-radius:12px;padding:10px;font:700 14px Inter;background:#F4EEF1;color:var(--ink);cursor:pointer}.steps button.on{background:var(--pk);color:#fff}
+.q{margin-bottom:14px}.q h4{margin:0 0 6px;font-size:15.5px}
+.opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid #EEDCE4;background:#fff;border-radius:12px;padding:8px 10px;margin:5px 0;font:500 15px Inter;cursor:pointer;color:var(--ink)}
+.opt i{font-style:normal;font-weight:800;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:inline-grid;place-items:center;flex:0 0 24px;font-size:12px}
+.opt.sel{border-color:var(--pk2);background:var(--pkl)}.opt.ok{border-color:var(--ok);background:#E7F6EC}.opt.no{border-color:var(--no);background:#FDECEC;text-decoration:line-through}
+.ex{background:#F4FBF6;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:6px}
+.ts{line-height:2.25;font-size:16.5px}
+.ts input{font:600 15.5px Inter;border:0;border-bottom:2px solid var(--pk2);background:#FFF6FA;border-radius:6px 6px 0 0;padding:1px 6px;text-align:center;color:var(--ink);outline:none}
+.ts input:focus{background:#FFE6F0}
+.ts input.ok{border-color:var(--ok);background:#E7F6EC;color:var(--ok)}.ts input.no{border-color:var(--no);background:#FDECEC;color:var(--no)}
+.ts .fix{font-size:12.5px;font-weight:800;color:var(--ok);margin:0 4px 0 2px}
+.ts mark{background:#FFF1A8;border-radius:4px;padding:0 .15em}
+.vi{background:#FFF8FB;border-left:4px solid var(--pk2);padding:10px 12px;border-radius:10px;color:#4A3540;font-size:14.5px;margin-top:10px}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.wl span{background:#F6F0F3;border-radius:20px;padding:3px 10px;font-size:13.5px}.wl b{color:var(--pk)}
+.kind{display:inline-block;background:#EEF4FF;color:#2848a8;border-radius:20px;padding:2px 10px;font-weight:700;font-size:13px}
+.hint{color:var(--mut);font-size:13.5px}
+img.g{max-width:100%;border-radius:12px;border:1px solid #f1d6e2;margin-top:10px}
+.cd{font:800 22px Inter;color:var(--pk);min-width:40px;display:inline-block}
+.send input{border:1.5px solid #EEDCE4;border-radius:10px;padding:9px 12px;font:600 15px Inter;width:220px}
+textarea.cp{width:100%;height:110px;border:1px solid #EEDCE4;border-radius:10px;padding:8px;font:13px Inter;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:9}
+body.gv .send{display:none}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.player{position:static}h1{font-size:22px}}
+</style></head><body>
+<div class="wrap">
+<header><div><div class="k">TOEIC Online 500+ · Ms. Ngọc Huyền</div><h1>Part 4 · <em>Nghe & điền từ khoá</em></h1><div class="hint">ETS 2025 Test 1 · 10 bài nói · câu 71–100</div></div>
+<div class="sum" id="sum"></div></header>
+<div class="talks" id="talks"></div>
+<div id="main"></div>
+<div class="card send"><b>📨 Gửi kết quả cho cô</b><div class="ctl"><input id="nm" placeholder="Họ tên của em"><button class="btn pri" id="sendBtn">Gửi qua Zalo</button></div>
+<div class="hint" style="margin-top:6px">Bấm gửi: kết quả được copy sẵn, Zalo của cô mở ra → em dán (giữ ngón tay → Dán) rồi gửi.</div><textarea class="cp" id="cp" readonly hidden></textarea></div>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="au" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),L="ABCD",esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const GV=/[?&]gv=1/.test(location.search);if(GV)document.body.classList.add("gv");
+const K="p4e25t1_",ls={g:(k,d)=>{try{const v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+let D=[],ti=ls.g("ti",0),step=ls.g("step",{}),A=ls.g("A",{}),CH=ls.g("CH",{}),KW=ls.g("KW",{}),KC=ls.g("KC",{}),HINT={},TS={},VI={},cdT=null;
+const au=$("#au");au.playbackRate=ls.g("rate",1);
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e.h);e.h=setTimeout(()=>e.style.display="none",2200)}
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9'.:\- ]/g,"").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const good=(u,k)=>{u=norm(u);k=norm(k);if(!u)return false;if(u===k||u.replace(/-/g," ")===k.replace(/-/g," "))return true;return k.length>=6&&lev(u,k)<=1};
+const keysOf=T=>T.segs.filter(s=>typeof s==="object").map(s=>s.k);
+function stats(){let qa=0,qn=0,ka=0,kn=0;D.forEach(T=>{const q=T.q;if(CH[q]){T.ans.split("").forEach((a,j)=>{qn++;if(L[(A[q]||{})[j]]===a)qa++})}if(KC[q]){const ks=keysOf(T);ks.forEach((k,j)=>{kn++;if(good((KW[q]||{})[j],k))ka++})}});return{qa,qn,ka,kn}}
+function paintSum(){const s=stats();$("#sum").innerHTML=`<span>🎯 Câu hỏi <b>${s.qa}/${s.qn}</b></span><span>✍️ Từ khoá <b>${s.ka}/${s.kn}</b></span>`;
+ $("#talks").innerHTML=D.map((T,i)=>{const q=T.q,d=CH[q]&&KC[q];let sc="";if(CH[q])sc=T.ans.split("").filter((a,j)=>L[(A[q]||{})[j]]===a).length+"/3";return `<button data-t="${i}" class="${i===ti?"on":""} ${d?"dn":""}">${q}–${q+2}<small>${sc||"&nbsp;"}${KC[q]?" · ✍️":""}</small></button>`}).join("")}
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+function render(){const T=D[ti],q=T.q,st=step[q]||1,chk=CH[q],kc=KC[q],a=A[q]||{},kw=KW[q]||{};
+ if(au.dataset.src!==T.audio){au.src=T.audio;au.dataset.src=T.audio}
+ const player=`<div class="card player"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Bài ${ti+1}/10 · câu ${q}–${q+2}</b><span class="kind">${chk?esc(T.title):"Dạng bài: ?"}</span></div>
+  <div class="ctl"><button class="btn pri big" id="play">▶ Nghe</button><button class="btn" id="back5">⏪ 5 giây</button><span class="tm" id="tm">0:00 / 0:00</span></div>
+  <div class="bar" id="bar"><i id="bi"></i></div>
+  <div class="ctl rate">${[0.75,0.85,1].map(r=>`<button data-rate="${r}" class="${au.playbackRate===r?"on":""}">${r===1?"Tốc độ thật":"× "+r}</button>`).join("")}</div>
+  ${st===1&&!chk?`<div class="ctl"><button class="btn" id="cd">⏱ 15 giây đọc trước câu hỏi</button><span class="cd" id="cdn"></span></div>`:""}
+  ${T.img?`<img class="g" src="${T.img}" alt="Graphic">`:""}</div>`;
+ let body="";
+ if(st===1){body=T.qs.map((Q,j)=>{const ai=L.indexOf(T.ans[j]);return `<div class="q"><h4>${q+j}. ${esc(Q.t)}</h4>${Q.o.map((o,k)=>{let c="opt";if(chk){if(k===ai)c+=" ok";else if(k===a[j])c+=" no"}else if(a[j]===k)c+=" sel";return `<button class="${c}" data-o="${j}:${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`}).join("")}${chk?`<div class="ex">✅ <b>${T.ans[j]}</b> — ${esc(T.ex[j]||"")}</div>`:""}</div>`}).join("")+
+  `<div class="ctl">${chk?`<button class="btn pri" data-step="2">Tiếp: ② Điền từ khoá ›</button>`:`<button class="btn pri big" id="chk">✔ Chấm câu hỏi</button>`}</div>`}
+ if(st===2){let n=-1;const ks=keysOf(T);body=`<p class="hint" style="margin-top:0">Nghe lại bài nói và điền <b>từ / cụm từ còn thiếu</b>. Bấm ⏪ 5 giây để nghe lại đoạn vừa qua.</p><div class="ts">`+T.segs.map(s=>{if(typeof s==="string")return esc(s);n++;const k=s.k,v=kw[n]||"",w=Math.max(4,k.length+1);let cls="";if(kc)cls=good(v,k)?"ok":"no";const ph=HINT[q]?k[0]+"…":"";return `<input data-k="${n}" value="${esc(v)}" class="${cls}" style="width:${w*.62+1.2}em" placeholder="${esc(ph)}" ${kc?"readonly":""} autocomplete="off" autocapitalize="off" spellcheck="false">${kc&&cls==="no"?`<span class="fix">${esc(k)}</span>`:""}`}).join("")+`</div>
+  <div class="ctl">${kc?`<b style="color:var(--pk)">Đúng ${ks.filter((k,j)=>good(kw[j],k)).length}/${ks.length} từ</b><button class="btn" id="kre">↺ Làm lại phần này</button><button class="btn pri" data-step="3">Tiếp: ③ Lời thoại ›</button>`:`<button class="btn" id="hint">💡 ${HINT[q]?"Ẩn":"Gợi ý"} chữ cái đầu</button><button class="btn pri big" id="kchk">✔ Chấm từ khoá</button>`}</div>`}
+ if(st===3){let txt=esc(T.segs.map(s=>typeof s==="string"?s:s.k).join(""));(T.quotes||[]).forEach(s=>{const e=esc(s),i=txt.indexOf(e);if(i>=0)txt=txt.slice(0,i)+"<mark>"+e+"</mark>"+txt.slice(i+e.length)});
+  body=`<p class="hint" style="margin-top:0">Câu <mark>tô vàng</mark> là chỗ chứa đáp án. Đọc to theo bài nói để luyện nghe.</p><div class="ts" style="line-height:1.8">${txt}</div><div class="ctl"><button class="btn" id="vib">🇻🇳 ${VI[q]?"Ẩn":"Hiện"} bản dịch</button>${ti<D.length-1?`<button class="btn pri" data-next>Bài tiếp theo ›</button>`:""}</div>${VI[q]?`<div class="vi">${esc(T.vi)}</div>`:""}<div class="wl">${T.vocab.map(v=>`<span><b>${esc(v[0])}</b> ${esc(v[1])}</span>`).join("")}</div>`}
+ const tabs=`<div class="steps"><button data-step="1" class="${st===1?"on":""}">① Trả lời câu hỏi${chk?" ✓":""}</button><button data-step="2" class="${st===2?"on":""}">② Điền từ khoá${kc?" ✓":""}</button><button data-step="3" class="${st===3?"on":""}">③ Lời thoại</button></div>`;
+ $("#main").innerHTML=`<div class="grid">${player}<div class="card">${tabs}${body}</div></div>`;paintSum();paintAudio()}
+function paintAudio(){const p=$("#play");if(!p)return;p.textContent=au.paused?"▶ Nghe":"⏸ Tạm dừng";$("#tm").textContent=fmt(au.currentTime)+" / "+fmt(au.duration);$("#bi").style.width=(au.duration?au.currentTime/au.duration*100:0)+"%"}
+["timeupdate","play","pause","loadedmetadata","ended"].forEach(ev=>au.addEventListener(ev,paintAudio));
+document.addEventListener("click",e=>{const T=D[ti],q=T&&T.q;
+ const t=e.target.closest("[data-t]");if(t){ti=+t.dataset.t;ls.s("ti",ti);au.pause();clearInterval(cdT);render();scrollTo({top:0,behavior:"smooth"});return}
+ if(e.target.closest("#play")){au.paused?au.play():au.pause();return}
+ if(e.target.closest("#back5")){au.currentTime=Math.max(0,au.currentTime-5);if(au.paused)au.play();return}
+ const b=e.target.closest("#bar");if(b&&au.duration){const r=b.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration;return}
+ const r=e.target.closest("[data-rate]");if(r){au.playbackRate=+r.dataset.rate;ls.s("rate",au.playbackRate);document.querySelectorAll("[data-rate]").forEach(x=>x.classList.toggle("on",x===r));return}
+ if(e.target.closest("#cd")){clearInterval(cdT);let n=15;$("#cdn").textContent=n;cdT=setInterval(()=>{n--;const c=$("#cdn");if(c)c.textContent=n>0?n:"▶";if(n<=0){clearInterval(cdT);au.currentTime=0;au.play()}},1000);return}
+ const o=e.target.closest("[data-o]");if(o){if(CH[q])return;const [j,k]=o.dataset.o.split(":").map(Number);A[q]=A[q]||{};A[q][j]=k;ls.s("A",A);render();return}
+ if(e.target.closest("#chk")){const a=A[q]||{};if(Object.keys(a).length<3){toast("Em chọn đủ 3 câu rồi chấm nhé");return}CH[q]=1;ls.s("CH",CH);render();return}
+ const s=e.target.closest("[data-step]");if(s){step[q]=+s.dataset.step;ls.s("step",step);render();return}
+ if(e.target.closest("#hint")){HINT[q]=!HINT[q];render();return}
+ if(e.target.closest("#kchk")){KC[q]=1;ls.s("KC",KC);render();const ks=keysOf(T),ok=ks.filter((k,j)=>good((KW[q]||{})[j],k)).length;toast(`Em điền đúng ${ok}/${ks.length} từ khoá`);return}
+ if(e.target.closest("#kre")){delete KC[q];KW[q]={};ls.s("KC",KC);ls.s("KW",KW);render();return}
+ if(e.target.closest("#vib")){VI[q]=!VI[q];render();return}
+ if(e.target.closest("[data-next]")){ti++;ls.s("ti",ti);au.pause();render();scrollTo({top:0,behavior:"smooth"});return}
+ if(e.target.closest("#sendBtn")){const nm=$("#nm").value.trim();if(!nm){toast("Em nhập họ tên trước nhé");$("#nm").focus();return}ls.s("nm",nm);const st=stats();
+  const lines=D.map(T=>{const q=T.q;const qa=CH[q]?T.ans.split("").filter((a,j)=>L[(A[q]||{})[j]]===a).length+"/3":"chưa làm";const ks=keysOf(T);const ka=KC[q]?ks.filter((k,j)=>good((KW[q]||{})[j],k)).length+"/"+ks.length:"chưa làm";return `• Câu ${q}–${q+2}: câu hỏi ${qa} · từ khoá ${ka}`});
+  const msg=`📝 PART 4 · ETS 2025 TEST 1 · Nghe & điền từ khoá\nHọc viên: ${nm}\n🎯 Câu hỏi: ${st.qa}/${st.qn} · ✍️ Từ khoá: ${st.ka}/${st.kn}\n${lines.join("\n")}`;
+  const cp=$("#cp");cp.hidden=false;cp.value=msg;cp.select();try{document.execCommand("copy")}catch(e2){}try{navigator.clipboard.writeText(msg).catch(()=>{})}catch(err){}toast("Đã copy kết quả – mở Zalo của cô…");setTimeout(()=>window.open("https://zalo.me/0779693605","_blank"),600);return}
+});
+document.addEventListener("input",e=>{const i=e.target.closest("[data-k]");if(i){const q=D[ti].q;KW[q]=KW[q]||{};KW[q][+i.dataset.k]=i.value;ls.s("KW",KW)}});
+document.addEventListener("keydown",e=>{const i=e.target.closest("[data-k]");if(i&&e.key==="Enter"){e.preventDefault();const n=document.querySelector(`[data-k="${+i.dataset.k+1}"]`);if(n)n.focus()}
+ if(e.target.matches("input,textarea"))return;if(e.key===" "){e.preventDefault();au.paused?au.play():au.pause()}if(e.key==="ArrowLeft"){au.currentTime=Math.max(0,au.currentTime-5)}});
+$("#nm").value=ls.g("nm","");
+fetch("data.json?v=1").then(r=>r.json()).then(d=>{D=d;if(ti>=D.length)ti=0;render()});
+</script></body></html>
