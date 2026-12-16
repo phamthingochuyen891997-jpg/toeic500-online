@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Speak B1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 </head><body><div class="app">
 
 <section class="scr on" id="s-home">
@@ -14,6 +14,7 @@
  <div class="install" id="install" hidden><div>📲 <b>Cài Speak B1 lên màn hình điện thoại</b><br><span id="installTxt"></span></div><button class="pill" id="installBtn" hidden>Cài đặt</button><button class="x" id="installX">✕</button></div>
  <div class="sec">
   <div id="hwBox"></div>
+  <div id="ngHome"></div>
   <div class="quick">
    <div class="qk" data-open="p1"><span>👋</span><b>Part 1</b><small>Giới thiệu bản thân</small></div>
    <div class="qk" data-open="sounds"><span>👄</span><b>Âm khó</b><small>6 nhóm âm</small></div>
@@ -76,6 +77,9 @@
   <div class="btnrow"><button class="btn lt" id="drSent">🗣 Luyện câu</button><button class="btn" id="drNext">Tiếp ›</button></div></div>
 </section>
 
+<section class="scr" id="s-ng"><div class="hdr"><button class="back" data-go="home">‹</button><h3>🎧 Lộ trình nghe B1 · 12 tuần</h3></div><div class="list" id="ngItems"></div></section>
+<section class="scr" id="s-ngw"><div class="hdr"><button class="back" data-go="ng">‹</button><h3 id="ngwTitle"></h3></div><div class="list" id="ngwBody"></div></section>
+<section class="scr" id="s-ngi"><div class="hdr"><button class="back" data-go="ngw">‹</button><h3 id="ngiTitle"></h3></div><div class="list" id="ngiBody"></div></section>
 <section class="scr" id="s-vs"><div class="hdr"><button class="back" data-go="home">‹</button><h3>🎯 Đề VSTEP B1 (UEH)</h3></div><div class="list" id="vsItems"></div></section>
 <section class="scr" id="s-vset"><div class="hdr"><button class="back" data-go="vs">‹</button><h3 id="vsTitle"></h3></div><div class="list" id="vsBody"></div></section>
 
@@ -104,6 +108,7 @@
 <nav class="nav"><button class="on" data-tab="home"><i>🏠</i>Học</button><button data-tab="hist"><i>📈</i>Lịch sử</button><button data-tab="me"><i>👤</i>Gửi cô</button></nav>
 <div class="toast" id="toast"></div>
 </div>
-<script src="app.js?v=12"></script>
-<script src="vs.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script src="vs.js?v=13"></script>
+<script src="nghe.js?v=13"></script>
 </body></html>
