@@ -29,8 +29,9 @@ details summary{cursor:pointer;font-weight:800;color:var(--v)}
 <div id="app" class="hide">
  <div class="row" style="justify-content:flex-end;margin-top:12px"><a class="btn lt sm" href="./" style="text-decoration:none">Mở trang học viên</a><button class="btn lt sm" id="out">Đăng xuất</button></div>
  <div class="tiles" id="tiles"></div>
+ <div class="card" id="remind"></div>
  <div class="card"><h2>📊 Tiến độ học viên</h2><div class="row" style="margin-bottom:8px"><button class="btn lt sm" id="pReload">↻ Tải lại</button><span class="mut" id="pNote"></span></div>
-  <div style="overflow:auto"><table><thead><tr><th>Học viên</th><th>Bài tuần</th><th class="hm">Từ khoá</th><th>Điểm TB</th><th>Đề cô soạn (Đ1–Đ4)</th><th>Đề thật (T1–T5)</th><th class="hm">Chuỗi</th><th>Cập nhật</th></tr></thead><tbody id="pb"><tr><td colspan="8">Đang tải…</td></tr></tbody></table></div>
+  <div style="overflow:auto"><table><thead><tr><th>Học viên</th><th>Bài tuần</th><th class="hm">7 ngày</th><th class="hm">Lỗi hay gặp</th><th>Điểm TB</th><th>Đề cô soạn (Đ1–Đ4)</th><th>Đề thật (T1–T5)</th><th class="hm">Nói</th><th>Cập nhật</th></tr></thead><tbody id="pb"><tr><td colspan="9">Đang tải…</td></tr></tbody></table></div>
   <div id="detail"></div></div>
  <div class="card"><h2>👥 Danh sách học viên</h2><p class="mut" style="margin-top:-4px">Học viên tự vào bằng Gmail, tên lấy theo tài khoản Google. Gmail lạ thì bấm <b>Khoá</b>. Cô vẫn có thể thêm trước nếu muốn đặt tên đúng.</p><form id="af" class="row"><input id="aEmail" type="email" placeholder="Gmail học viên" style="flex:2" required><input id="aName" placeholder="Họ tên" style="flex:2" required><button class="btn" id="ab">Thêm</button></form><div class="msg" id="am"></div>
   <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Học viên</th><th>Trạng thái</th><th>Ngày thêm</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
@@ -59,6 +60,10 @@ details summary{cursor:pointer;font-weight:800;color:var(--v)}
       allow read: if b1Teacher() || b1Active();
       allow write: if b1Teacher();
     }
+    match /b1n_feedback/{email} {
+      allow read: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email);
+      allow write: if b1Teacher();
+    }
     match /b1n_progress/{email} {
       allow read: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email);
       allow create, update: if request.auth != null &amp;&amp; request.auth.token.email.lower() == email &amp;&amp; b1Active();
@@ -74,7 +79,13 @@ const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
 const fmt=ts=>ts&&ts.toDate?ts.toDate().toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
 const okEmail=e=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(e);
-let rows=[],PROG=[],NG=null;
+let rows=[],PROG=[],NG=null,FEEDS={},LIST=[];
+const ETN={so:"Số, giờ, giá",chinh:"Ý chính, mục đích",suy:"Suy luận",tdo:"Thái độ, ý kiến",bay:"Bẫy đổi ý",ct:"Chi tiết, diễn đạt lại"};
+const LINK="https://phamthingochuyen891997-jpg.github.io/toeic500-online/nghe/";
+const daysAgo=p=>p&&p.updatedAt?Math.floor((Date.now()-p.updatedAt.toMillis())/864e5):null;
+const topErr=m=>{const e=(m&&m.err)||{};const k=Object.keys(e).sort((a,b)=>e[b]-e[a])[0];return k?{k,n:e[k]}:null};
+function copy(t){try{navigator.clipboard.writeText(t)}catch(e){}}
+function first(n){return String(n||"").trim().split(/\s+/).pop()}
 function msg(id,t,ok){const m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
 $("lf").onsubmit=async e=>{e.preventDefault();$("lb").disabled=true;$("lm").textContent="";try{await signInWithEmailAndPassword(auth,$("le").value.trim(),$("lp").value)}catch(x){$("lm").textContent="Sai email hoặc mật khẩu."}$("lb").disabled=false};
 $("out").onclick=()=>signOut(auth);
@@ -104,11 +115,13 @@ async function loadProg(){try{const s=await getDocs(collection(db,"b1n_progress"
   const avgDone=list.length?Math.round(list.reduce((s,x)=>s+((x.p&&x.p.sum&&x.p.sum.done)||0),0)/list.length):0;
   const mk=list.flatMap(x=>Object.values((x.p&&x.p.sum&&x.p.sum.mocks)||{}));
   $("tiles").innerHTML=`<div class="tile"><b>${rows.length}</b><span>Học viên</span></div><div class="tile"><b>${act}</b><span>Học trong 7 ngày</span></div><div class="tile"><b>${avgDone}/${T}</b><span>Bài xong trung bình</span></div><div class="tile"><b>${mk.length?(mk.reduce((a,b)=>a+b,0)/mk.length/35*10).toFixed(1):"–"}</b><span>Điểm đề TB /10</span></div>`;
-  $("pb").innerHTML=list.length?list.map(({r,p},i)=>{const m=(p&&p.sum)||{};const old=p&&p.updatedAt&&Date.now()-p.updatedAt.toMillis()>4*864e5;
-   return `<tr class="click" data-i="${i}"><td><b>${esc(r.name||r.id)}</b><div class="mut">${esc(r.id)}</div></td><td><span class="bar"><i style="width:${(m.done||0)/T*100}%"></i></span> <b>${m.done||0}</b><span class="mut">/${T}</span></td><td class="hm">${m.kw||0}</td><td>${m.avg==null?"–":`<b>${m.avg}</b>`}</td><td>${OWN.map(id=>cell(m.mocks,id)).join(" · ")}</td><td>${REAL.map(id=>cell(m.mocks,id)).join(" · ")}</td><td class="hm">${m.streak?"🔥 "+m.streak:"–"}</td><td class="${old?"r":"mut"}">${p?fmt(p.updatedAt):"Chưa học"}</td></tr>`}).join(""):'<tr><td colspan="8">Chưa có dữ liệu.</td></tr>';
-  $("pNote").textContent="Bấm vào một em để xem chi tiết. Điểm đề /35: xanh ≥14 (≈4.0), vàng ≥10.";
+  LIST=list;try{const fs=await getDocs(collection(db,"b1n_feedback"));FEEDS={};fs.docs.forEach(d=>FEEDS[d.id]=d.data())}catch(e){}
+  $("pb").innerHTML=list.length?list.map(({r,p},i)=>{const m=(p&&p.sum)||{};const da=daysAgo(p),old=da!=null&&da>=3,te=topErr(m);
+   return `<tr class="click" data-i="${i}"><td><b>${esc(r.name||r.id)}</b>${r.locked?' <span class="tag off">khoá</span>':""}<div class="mut">${esc(r.id)}</div></td><td><span class="bar"><i style="width:${(m.done||0)/T*100}%"></i></span> <b>${m.done||0}</b><span class="mut">/${T}</span></td><td class="hm">${m.wk||0} lượt</td><td class="hm">${te?`${ETN[te.k]} <span class="mut">(${te.n})</span>`:"–"}</td><td>${m.avg==null?"–":`<b>${m.avg}</b>`}</td><td>${OWN.map(id=>cell(m.mocks,id)).join(" · ")}</td><td>${REAL.map(id=>cell(m.mocks,id)).join(" · ")}</td><td class="hm">${m.speak?m.speak.done+" bài":"–"}</td><td class="${old?"r":"mut"}">${p?fmt(p.updatedAt)+(old?` · ${da} ngày`:""):"Chưa học"}${FEEDS[r.id]?' <span title="Đã nhận xét">💬</span>':""}</td></tr>`}).join(""):'<tr><td colspan="9">Chưa có dữ liệu.</td></tr>';
+  remindBox(list);
+  $("pNote").textContent="Bấm vào một em để xem chi tiết và viết nhận xét. Điểm đề /35: xanh ≥14 (≈4.0), vàng ≥10.";
   $("pb").querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>detail(list[+tr.dataset.i]))}
- catch(e){$("pb").innerHTML=`<tr><td colspan="8">Không tải được tiến độ (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
+ catch(e){$("pb").innerHTML=`<tr><td colspan="9">Không tải được tiến độ (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
 function detail({r,p}){if(!p){$("detail").innerHTML=`<div class="card" style="background:#F5F6FB;box-shadow:none"><b>${esc(r.name)}</b> chưa bắt đầu học.</div>`;return}
  const P=p.P||{},m=p.sum||{};const tname=id=>{if(!NG)return id;const t=NG.tests.find(x=>x.id===id)||(NG.real||[]).find(x=>x.id===id);return t?t.title:id};
  const weeks=NG?NG.weeks.map((w,i)=>`<div class="${(m.weeks||[])[i]===w.items.length?"f":""}">T${w.w}<b>${(m.weeks||[])[i]||0}/${w.items.length}</b></div>`).join(""):"";
@@ -117,7 +130,29 @@ function detail({r,p}){if(!p){$("detail").innerHTML=`<div class="card" style="ba
  $("detail").innerHTML=`<div class="card" style="background:#F5F6FB;box-shadow:none"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(r.name||r.id)}</h2><span class="mut">Lần cuối: ${fmt(p.updatedAt)}${m.last&&m.last.title?" · "+esc(m.last.title):""}</span></div>
  <p class="mut" style="margin:6px 0 8px">Bài tuần theo từng tuần:</p><div class="wk">${weeks}</div>
  <p class="mut" style="margin:14px 0 6px">Các lần làm đề:</p>${mocks.length?`<table><tr><th>Đề</th><th>Điểm</th><th>Part 1/2/3</th><th>Ngày</th></tr>${mocks.map(x=>`<tr><td>${esc(tname(x.id))}</td><td><b>${x.s}/35</b> <span class="mut">≈ ${(x.s/35*10).toFixed(1)}</span></td><td>${x.p?`${x.p[1]}/8 · ${x.p[2]}/12 · ${x.p[3]}/15`:"–"}</td><td class="mut">${new Date(x.t).toLocaleString("vi-VN")}</td></tr>`).join("")}</table>`:'<p class="mut">Chưa làm đề nào.</p>'}
- <p class="mut" style="margin:14px 0 6px">Bài dưới 6/10 cần ôn lại:</p>${wrong.length?`<ul>${wrong.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="mut">Không có.</p>'}</div>`;
+ <p class="mut" style="margin:14px 0 6px">Bài dưới 6/10 cần ôn lại:</p>${wrong.length?`<ul>${wrong.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="mut">Không có.</p>'}
+ <h2 style="margin-top:16px">💬 Nhận xét tuần cho ${esc(first(r.name))}</h2><p class="mut" style="margin:-4px 0 8px">Em soạn sẵn bản nháp từ số liệu, cô sửa lại cho đúng ý rồi bấm Lưu. Học viên sẽ thấy nhận xét ngay trên trang chủ.</p>
+ <textarea id="fbText" rows="6" style="width:100%;font:inherit;border:1.5px solid #E2E4EE;border-radius:12px;padding:10px">${esc((FEEDS[r.id]&&FEEDS[r.id].text)||draft(r,p))}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn" id="fbSave">Lưu nhận xét</button><button class="btn lt" id="fbCopy">Lưu + copy gửi Zalo</button><button class="btn lt" id="fbDraft">↺ Soạn lại bản nháp</button><span class="msg" id="fbMsg"></span></div></div>`;
+ const save=async()=>{const text=$("fbText").value.trim();if(!text)return false;try{await setDoc(doc(db,"b1n_feedback",r.id),{text,week:wkNow(),at:serverTimestamp()});FEEDS[r.id]={text};msg("fbMsg","Đã lưu ✓ – học viên thấy khi mở trang",1);return text}catch(e){msg("fbMsg","Lỗi: "+e.code+" (kiểm tra Rules b1n_feedback)");return false}};
+ $("fbSave").onclick=save;$("fbCopy").onclick=async()=>{const t=await save();if(t){copy(`Cô gửi ${first(r.name)} nhận xét tuần ${wkNow()} – Nghe B1:\n${t}\n${LINK}`);msg("fbMsg","Đã lưu và copy – dán vào Zalo của em ấy",1)}};
+ $("fbDraft").onclick=()=>{$("fbText").value=draft(r,p)};
  $("detail").scrollIntoView({behavior:"smooth",block:"start"})}
 $("pReload").onclick=loadProg;
+function wkNow(){if(!NG)return 1;const d=Math.floor((Date.now()-new Date(NG.start+"T00:00:00"))/864e5);return Math.max(1,Math.min(12,Math.floor(d/7)+1))}
+function draft(r,p){const m=(p&&p.sum)||{},n=first(r.name),w=wkNow(),wkObj=NG&&NG.weeks[w-1],dw=(m.weeks||[])[w-1]||0,tw=wkObj?wkObj.items.length:6,te=topErr(m);
+ const mk=Object.entries(m.mocks||{}).map(([k,v])=>v);const L=[];
+ if(!p)return `${n} ơi, cô chưa thấy em vào học Nghe B1. Em mở link, đăng nhập Gmail và làm Đề 1 kiểm tra đầu vào nhé.`;
+ if((m.wk||0)>=8)L.push(`${n} học rất đều tuần này (${m.wk} lượt), cô khen em!`);else if((m.wk||0)>0)L.push(`Tuần này em học ${m.wk} lượt, cố lên thêm chút nữa nhé.`);else L.push(`Tuần này cô chưa thấy em học, em sắp xếp mỗi ngày 20 phút nhé.`);
+ L.push(`Tuần ${w}: em đã làm ${dw}/${tw} bài.${dw<tw?" Em làm nốt các bài còn lại trước Chủ nhật nhé.":" Hoàn thành tuần rồi, giỏi lắm!"}`);
+ if(mk.length){const best=Math.max(...mk);L.push(`Điểm đề cao nhất: ${best}/35 (≈ ${(best/35*10).toFixed(1)}/10)${best/35*10>=4?" – đã đạt mức B1, giữ vững nhé.":" – mục tiêu tiếp theo là 14/35 (4.0)."}`)}
+ if(te)L.push(`Em hay sai kiểu "${ETN[te.k]}" (${te.n} câu). Em vào Của em → Sổ lỗi sai → Luyện kiểu này mỗi ngày 5 câu nhé.`);
+ if(m.due)L.push(`Em đang có ${m.due} câu đến hạn ôn lại, bấm "Ôn lại hôm nay" ở trang chủ nhé.`);
+ return L.join("\n")}
+function remindBox(list){const late=list.filter(({r,p})=>!r.locked&&(!p||daysAgo(p)>=3));
+ if(!late.length){$("remind").innerHTML=`<h2>🔔 Nhắc học</h2><p class="mut">Tất cả học viên đều đã học trong 3 ngày qua 👏</p>`;return}
+ $("remind").innerHTML=`<h2>🔔 Cần nhắc học (${late.length} em chưa học từ 3 ngày)</h2><div class="row">${late.map(({r,p},i)=>`<button class="btn lt sm" data-rm="${i}">📋 ${esc(first(r.name||r.id))} · ${p?daysAgo(p)+" ngày":"chưa vào"}</button>`).join("")}<button class="btn sm" id="rmAll">📋 Copy tin nhắc cả nhóm</button></div><div class="msg" id="rmMsg"></div>`;
+ const one=({r,p})=>{const m=(p&&p.sum)||{};return p?`${first(r.name)} ơi, ${daysAgo(p)} ngày rồi cô chưa thấy em luyện nghe B1. Hôm nay em dành 20 phút làm tiếp bài tuần ${wkNow()}${m.due?` và ôn ${m.due} câu đến hạn`:""} nhé 💪\n${LINK}`:`${first(r.name)} ơi, em chưa vào trang Nghe B1. Em mở link, đăng nhập Gmail và làm Đề 1 đầu vào nhé:\n${LINK}`};
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{copy(one(late[+b.dataset.rm]));msg("rmMsg","Đã copy tin nhắc – dán vào Zalo của em ấy",1)});
+ $("rmAll").onclick=()=>{copy(`📢 Nhắc cả lớp B1: tuần ${wkNow()} cô thấy ${late.map(x=>first(x.r.name||x.r.id)).join(", ")} chưa luyện nghe. Các em dành 20 phút hôm nay nhé – vào trang chủ có sẵn "Bài tiếp theo" và "Ôn lại hôm nay".\n${LINK}`);msg("rmMsg","Đã copy tin nhắc nhóm – dán vào nhóm Zalo lớp",1)}}
 </script></body></html>

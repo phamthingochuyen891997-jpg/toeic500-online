@@ -68,7 +68,7 @@ function ngPaint(){const p=$("#ngPlay");if(!p)return;p.textContent=ngAu.paused?"
 ["timeupdate","play","pause","loadedmetadata","ended"].forEach(e=>ngAu.addEventListener(e,ngPaint));
 function ngSave(){LS.s("ngA",ngA);LS.s("ngKW",ngKW)}
 document.addEventListener("click",async e=>{
- const op=e.target.closest('[data-open="nghe"]');if(op){await ngList();show("ng");logAct("Mở lộ trình nghe","","",null);return}
+ const op=e.target.closest('[data-open="nghe"]');if(op){logAct("Mở lộ trình nghe","","",null);location.href="../nghe/";return}
  const wk=e.target.closest("[data-ngw]");if(wk){ngW=+wk.dataset.ngw;ngWeek();show("ngw");return}
  const ii=e.target.closest("[data-ngi]");if(ii){ngI=+ii.dataset.ngi;ngItem();show("ngi");return}
  if(!NG||!$("#s-ngi")||!$("#s-ngi").classList.contains("on"))return;
