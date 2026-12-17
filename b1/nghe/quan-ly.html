@@ -22,7 +22,7 @@ pre{background:#1E2240;color:#E7E9FF;border-radius:14px;padding:14px;overflow:au
 details summary{cursor:pointer;font-weight:800;color:var(--v)}
 @media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.hm{display:none}}
 </style></head><body>
-<header><h1>👩‍🏫 Quản lý lớp Nghe B1</h1><p>Thêm Gmail học viên · mở đề thật · xem tiến độ từng em</p></header>
+<header><h1>👩‍🏫 Quản lý lớp Nghe B1</h1><p>Học viên tự đăng nhập Gmail · cô xem tiến độ từng em · khoá Gmail lạ</p></header>
 <div class="wrap">
 <div class="card" id="loginBox"><h2>Đăng nhập giáo viên</h2><p class="mut">Dùng tài khoản giáo viên My English Workspace (email + mật khẩu).</p>
  <form id="lf" class="row"><input id="le" type="email" placeholder="Email giáo viên" autocomplete="username" required><input id="lp" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn" id="lb">Đăng nhập</button></form><div class="msg bad" id="lm"></div></div>
@@ -32,7 +32,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--v)}
  <div class="card"><h2>📊 Tiến độ học viên</h2><div class="row" style="margin-bottom:8px"><button class="btn lt sm" id="pReload">↻ Tải lại</button><span class="mut" id="pNote"></span></div>
   <div style="overflow:auto"><table><thead><tr><th>Học viên</th><th>Bài tuần</th><th class="hm">Từ khoá</th><th>Điểm TB</th><th>Đề cô soạn (Đ1–Đ4)</th><th>Đề thật (T1–T5)</th><th class="hm">Chuỗi</th><th>Cập nhật</th></tr></thead><tbody id="pb"><tr><td colspan="8">Đang tải…</td></tr></tbody></table></div>
   <div id="detail"></div></div>
- <div class="card"><h2>➕ Thêm học viên</h2><form id="af" class="row"><input id="aEmail" type="email" placeholder="Gmail học viên" style="flex:2" required><input id="aName" placeholder="Họ tên" style="flex:2" required><button class="btn" id="ab">Thêm</button></form><div class="msg" id="am"></div>
+ <div class="card"><h2>👥 Danh sách học viên</h2><p class="mut" style="margin-top:-4px">Học viên tự vào bằng Gmail, tên lấy theo tài khoản Google. Gmail lạ thì bấm <b>Khoá</b>. Cô vẫn có thể thêm trước nếu muốn đặt tên đúng.</p><form id="af" class="row"><input id="aEmail" type="email" placeholder="Gmail học viên" style="flex:2" required><input id="aName" placeholder="Họ tên" style="flex:2" required><button class="btn" id="ab">Thêm</button></form><div class="msg" id="am"></div>
   <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Học viên</th><th>Trạng thái</th><th>Ngày thêm</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
  <div class="card"><h2>🔐 Mã mở đề thật</h2><p class="mut">Đề thật (VSTEP Collection) được mã hoá trên web. Học viên trong danh sách chỉ mở được khi cô đã lưu mã ở đây. Không gửi mã cho học viên.</p>
   <div id="keyState" class="mut"></div><div class="row" style="margin-top:8px"><input id="kc" placeholder="Dán mã em Claude gửi" style="flex:1" autocomplete="off"><button class="btn" id="kb">Lưu mã</button></div><div class="msg" id="km"></div></div>
@@ -49,7 +49,11 @@ details summary{cursor:pointer;font-weight:800;color:var(--v)}
     }
     match /b1n_students/{email} {
       allow read: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email);
-      allow write: if b1Teacher();
+      // học viên tự đăng ký lần đầu bằng Gmail của mình
+      allow create: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email
+        &amp;&amp; request.resource.data.locked == false
+        &amp;&amp; request.resource.data.keys().hasOnly(['name','locked','self','addedAt']));
+      allow update, delete: if b1Teacher();
     }
     match /b1n_secret/{doc} {
       allow read: if b1Teacher() || b1Active();
@@ -82,8 +86,8 @@ onAuthStateChanged(auth,async u=>{
  await load();await loadProg();keyState()});
 async function keyState(){try{const s=await getDoc(doc(db,"b1n_secret","key"));$("keyState").innerHTML=s.exists()?"✅ Đã cài mã – học viên mở được đề thật.":"⚠️ Chưa cài mã – đề thật đang khoá với học viên."}catch(e){$("keyState").textContent="Không đọc được ("+e.code+"). Kiểm tra Rules ở mục Cài đặt."}}
 $("kb").onclick=async()=>{const c=$("kc").value.trim();if(c.length<12)return msg("km","Mã quá ngắn.");try{await setDoc(doc(db,"b1n_secret","key"),{code:c,updatedAt:serverTimestamp()});$("kc").value="";msg("km","Đã lưu mã.",1);keyState()}catch(e){msg("km","Lỗi: "+e.code)}};
-async function load(){try{const s=await getDocs(collection(db,"b1n_students"));rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||"","vi"));render()}catch(e){$("tb").innerHTML=`<tr><td colspan="4">Không tải được danh sách (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
-function render(){$("tb").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="mut">${esc(r.id)}</div></td><td>${r.locked?'<span class="tag off">Đã khoá</span>':'<span class="tag on">Đang học</span>'}</td><td class="mut">${fmt(r.addedAt)}</td><td><div class="row"><button class="btn lt sm" data-a="lock" data-id="${esc(r.id)}">${r.locked?"Mở khoá":"Khoá"}</button><button class="btn lt sm" data-a="del" data-id="${esc(r.id)}">Xoá</button></div></td></tr>`).join(""):'<tr><td colspan="4">Chưa có học viên. Thêm Gmail ở trên.</td></tr>'}
+async function load(){try{const s=await getDocs(collection(db,"b1n_students"));rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.addedAt?.toMillis?.()||0)-(a.addedAt?.toMillis?.()||0));render()}catch(e){$("tb").innerHTML=`<tr><td colspan="4">Không tải được danh sách (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
+function render(){$("tb").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="mut">${esc(r.id)}</div></td><td>${r.locked?'<span class="tag off">Đã khoá</span>':'<span class="tag on">Đang học</span>'}${r.self?' <span class="tag" style="background:#E0F2FD;color:#1678B8">Tự đăng ký</span>':''}</td><td class="mut">${fmt(r.addedAt)}</td><td><div class="row"><button class="btn lt sm" data-a="lock" data-id="${esc(r.id)}">${r.locked?"Mở khoá":"Khoá"}</button><button class="btn lt sm" data-a="del" data-id="${esc(r.id)}">Xoá</button></div></td></tr>`).join(""):'<tr><td colspan="4">Chưa có học viên. Thêm Gmail ở trên.</td></tr>'}
 $("tb").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id,r=rows.find(x=>x.id===id);b.disabled=true;
  try{if(b.dataset.a==="lock")await updateDoc(doc(db,"b1n_students",id),{locked:!r.locked});
   if(b.dataset.a==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Bấm lần nữa để xoá";b.disabled=false;return}await deleteDoc(doc(db,"b1n_students",id))}

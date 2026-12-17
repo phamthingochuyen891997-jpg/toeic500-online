@@ -155,10 +155,10 @@ function errMsg(e){const c=e&&e.code||"";if(c==="auth/popup-closed-by-user"||c==
  return"Chưa đăng nhập được (mã lỗi: "+esc(c||"không rõ")+"). Em chụp màn hình gửi cô qua Zalo nhé."}
 /* ============ đăng nhập ============ */
 function hideNav(h){$("#nav").classList.toggle("hide",h)}
-function loginView(msg,force){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art">${ART}</div><h1>Luyện nghe B1<br>mỗi ngày</h1><p>Lộ trình 12 tuần theo đề VSTEP: bài nghe có audio, câu hỏi tự chấm, điền từ khoá và đề thi thật. Đăng nhập bằng <b>Gmail em đã gửi cô</b> để lưu tiến độ.</p>${inappHTML(force)}
+function loginView(msg,force){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art">${ART}</div><h1>Luyện nghe B1<br>mỗi ngày</h1><p>Lộ trình 12 tuần theo đề VSTEP: bài nghe có audio, câu hỏi tự chấm, điền từ khoá và đề thi thật. Em chỉ cần đăng nhập bằng <b>Gmail của em</b> – tiến độ tự lưu, đổi máy không mất bài.</p>${inappHTML(force)}
  <button class="gbtn" id="gg">${G_ICON}<span>Bắt đầu với Gmail</span></button><div class="err" id="err">${msg||""}</div>
- <div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Chưa có quyền? Nhắn Zalo cô ${ZALO}</a></div></div>`;$("#gg").onclick=()=>signIn();wireCopy()}
-function deniedView(email,reason){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art" style="max-width:220px">${ART}</div><h1 style="font-size:1.5rem">Chưa mở được bài</h1><p>Em đang đăng nhập: <b>${esc(email)}</b></p><p>${reason} Nhắn Zalo cô (<b>${ZALO}</b>) kèm Gmail ở trên để được thêm vào lớp. Nếu em dùng Gmail khác, bấm nút dưới.</p>
+ <div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Cần hỗ trợ? Nhắn Zalo cô ${ZALO}</a></div></div>`;$("#gg").onclick=()=>signIn();wireCopy()}
+function deniedView(email,reason){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art" style="max-width:220px">${ART}</div><h1 style="font-size:1.5rem">Chưa mở được bài</h1><p>Em đang đăng nhập: <b>${esc(email)}</b></p><p>${reason} Nhắn Zalo cô (<b>${ZALO}</b>) kèm Gmail ở trên để được mở lại. Nếu em dùng Gmail khác, bấm nút dưới.</p>
  <button class="gbtn" id="sw">${G_ICON}<span>Đăng nhập Gmail khác</span></button><div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Mở Zalo cô Huyền</a></div></div>`;
  $("#sw").onclick=async()=>{try{await FB.U.signOut(FB.auth)}catch(e){}signIn(true)}}
 async function signIn(){const b=$("#gg")||$("#sw");if(b)b.disabled=true;
@@ -172,7 +172,7 @@ async function afterLogin(){const {auth,db,F}=await loadFb();const u=auth.curren
  try{const s=await F.getDoc(F.doc(db,"users",u.uid));isT=s.exists()&&s.data().role==="teacher"}catch(e){}
  try{const s=await F.getDoc(F.doc(db,"b1n_students",email));info=s.exists()?s.data():null}catch(e){info=null}
  if(info&&info.gv)isT=true;
- if(!info&&!isT){deniedView(email,"Gmail này chưa có trong danh sách lớp B1.");return}
+ if(!info&&!isT){const nm=(u.displayName||email.split("@")[0]).slice(0,60);info={name:nm,locked:false};try{await F.setDoc(F.doc(db,"b1n_students",email),{name:nm,locked:false,self:true,addedAt:F.serverTimestamp()})}catch(e){console.warn("reg",e)}}
  if(info&&info.locked){deniedView(email,"Tài khoản của em đang tạm khoá.");return}
  USER={email,name:(info&&info.name)||u.displayName||email.split("@")[0],photo:u.photoURL||"",teacher:isT};
  P=loadLocal();try{const s=await F.getDoc(F.doc(db,"b1n_progress",email));if(s.exists())P=mergeP(P,s.data().P)}catch(e){}
