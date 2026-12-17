@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý lớp Nghe B1 · Ms. Ngọc Huyền</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#4B3BCB;--v2:#6A57F0;--sky:#3FA9E8;--navy:#1E2557;--bg:#E9ECF4;--mut:#7B809E;--ok:#1E9E5A;--no:#D2384A;--sh:0 10px 30px rgba(40,44,90,.10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1E2240;font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:linear-gradient(160deg,#5A48E6,#4B3BCB 55%,#3E30B3);color:#fff;padding:22px 28px 26px;border-radius:0 0 30px 30px}
+header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.8}.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+.card{background:#fff;border-radius:22px;padding:18px 20px;margin:16px 0;box-shadow:var(--sh)}h2{margin:0 0 10px;font-size:1.1rem;color:var(--navy)}
+input{font:inherit;border:1.5px solid #E2E4EE;border-radius:12px;padding:9px 12px;min-width:0}input:focus{outline:2px solid #CFC8FF;border-color:var(--v)}
+.btn{border:0;border-radius:12px;background:var(--v);color:#fff;font-weight:800;padding:9px 14px;cursor:pointer}.btn.lt{background:#ECEAFE;color:var(--v)}.btn.sm{padding:5px 9px;font-size:.8rem}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hide{display:none!important}.mut{color:var(--mut);font-size:.85rem}
+.msg{font-size:.85rem;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--no)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.75rem;color:var(--mut);font-weight:700;padding:8px 6px;border-bottom:1.5px solid #ECEDF4;white-space:nowrap}td{padding:9px 6px;border-bottom:1px solid #F1F2F7;vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover{background:#F7F6FF}.tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:.72rem;font-weight:800}.tag.on{background:#DDF5E8;color:var(--ok)}.tag.off{background:#FDEEF0;color:var(--no)}
+.sc{font-weight:800}.g{color:var(--ok)}.r{color:var(--no)}.am{color:#B07400}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:linear-gradient(160deg,#5A48E6,#4B3BCB);color:#fff;border-radius:18px;padding:14px;text-align:center}.tile b{display:block;font-size:1.6rem}.tile span{font-size:.78rem;opacity:.85}
+.bar{height:7px;background:#EDEEF6;border-radius:9px;overflow:hidden;width:90px;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v2),var(--sky))}
+.wk{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.wk div{background:#F3F4F9;border-radius:10px;padding:6px 2px;text-align:center;font-size:.72rem}.wk div b{display:block;font-size:.9rem}.wk div.f{background:#DDF5E8}
+pre{background:#1E2240;color:#E7E9FF;border-radius:14px;padding:14px;overflow:auto;font-size:.78rem}
+details summary{cursor:pointer;font-weight:800;color:var(--v)}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}.hm{display:none}}
+</style></head><body>
+<header><h1>👩‍🏫 Quản lý lớp Nghe B1</h1><p>Thêm Gmail học viên · mở đề thật · xem tiến độ từng em</p></header>
+<div class="wrap">
+<div class="card" id="loginBox"><h2>Đăng nhập giáo viên</h2><p class="mut">Dùng tài khoản giáo viên My English Workspace (email + mật khẩu).</p>
+ <form id="lf" class="row"><input id="le" type="email" placeholder="Email giáo viên" autocomplete="username" required><input id="lp" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn" id="lb">Đăng nhập</button></form><div class="msg bad" id="lm"></div></div>
+<div id="app" class="hide">
+ <div class="row" style="justify-content:flex-end;margin-top:12px"><a class="btn lt sm" href="./" style="text-decoration:none">Mở trang học viên</a><button class="btn lt sm" id="out">Đăng xuất</button></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="card"><h2>📊 Tiến độ học viên</h2><div class="row" style="margin-bottom:8px"><button class="btn lt sm" id="pReload">↻ Tải lại</button><span class="mut" id="pNote"></span></div>
+  <div style="overflow:auto"><table><thead><tr><th>Học viên</th><th>Bài tuần</th><th class="hm">Từ khoá</th><th>Điểm TB</th><th>Đề cô soạn (Đ1–Đ4)</th><th>Đề thật (T1–T5)</th><th class="hm">Chuỗi</th><th>Cập nhật</th></tr></thead><tbody id="pb"><tr><td colspan="8">Đang tải…</td></tr></tbody></table></div>
+  <div id="detail"></div></div>
+ <div class="card"><h2>➕ Thêm học viên</h2><form id="af" class="row"><input id="aEmail" type="email" placeholder="Gmail học viên" style="flex:2" required><input id="aName" placeholder="Họ tên" style="flex:2" required><button class="btn" id="ab">Thêm</button></form><div class="msg" id="am"></div>
+  <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Học viên</th><th>Trạng thái</th><th>Ngày thêm</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="card"><h2>🔐 Mã mở đề thật</h2><p class="mut">Đề thật (VSTEP Collection) được mã hoá trên web. Học viên trong danh sách chỉ mở được khi cô đã lưu mã ở đây. Không gửi mã cho học viên.</p>
+  <div id="keyState" class="mut"></div><div class="row" style="margin-top:8px"><input id="kc" placeholder="Dán mã em Claude gửi" style="flex:1" autocomplete="off"><button class="btn" id="kb">Lưu mã</button></div><div class="msg" id="km"></div></div>
+ <div class="card"><details><summary>⚙️ Cài đặt một lần (Rules Firestore)</summary><p class="mut">Firebase Console → my-english-workspace-cf8d7 → Firestore Database → Rules. Dán đoạn dưới vào trong khối <code>match /databases/{database}/documents { … }</code>, cạnh phần của các lớp khác, rồi bấm Publish.</p>
+<pre>    // ===== Nghe B1 =====
+    function b1Teacher() {
+      return request.auth != null
+        &amp;&amp; get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+    function b1Active() {
+      return request.auth != null
+        &amp;&amp; exists(/databases/$(database)/documents/b1n_students/$(request.auth.token.email.lower()))
+        &amp;&amp; get(/databases/$(database)/documents/b1n_students/$(request.auth.token.email.lower())).data.locked != true;
+    }
+    match /b1n_students/{email} {
+      allow read: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email);
+      allow write: if b1Teacher();
+    }
+    match /b1n_secret/{doc} {
+      allow read: if b1Teacher() || b1Active();
+      allow write: if b1Teacher();
+    }
+    match /b1n_progress/{email} {
+      allow read: if b1Teacher() || (request.auth != null &amp;&amp; request.auth.token.email.lower() == email);
+      allow create, update: if request.auth != null &amp;&amp; request.auth.token.email.lower() == email &amp;&amp; b1Active();
+      allow delete: if b1Teacher();
+    }</pre></details></div>
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyACo9wh9u1VZdBKh3cNVfdO7L3qZ_aOIsI",authDomain:"my-english-workspace-cf8d7.firebaseapp.com",projectId:"my-english-workspace-cf8d7",storageBucket:"my-english-workspace-cf8d7.firebasestorage.app",messagingSenderId:"989721870907",appId:"1:989721870907:web:e25d3c69a8e682d399d21e"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const fmt=ts=>ts&&ts.toDate?ts.toDate().toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
+const okEmail=e=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(e);
+let rows=[],PROG=[],NG=null;
+function msg(id,t,ok){const m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"bad")}
+$("lf").onsubmit=async e=>{e.preventDefault();$("lb").disabled=true;$("lm").textContent="";try{await signInWithEmailAndPassword(auth,$("le").value.trim(),$("lp").value)}catch(x){$("lm").textContent="Sai email hoặc mật khẩu."}$("lb").disabled=false};
+$("out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+ if(!u){$("loginBox").classList.remove("hide");$("app").classList.add("hide");return}
+ try{const p=await getDoc(doc(db,"users",u.uid));if(!p.exists()||p.data().role!=="teacher")throw 0}catch(e){$("lm").textContent="Tài khoản này không phải giáo viên.";await signOut(auth);return}
+ $("loginBox").classList.add("hide");$("app").classList.remove("hide");
+ try{NG=await (await fetch("../luyen-noi/nghe/data.json?v="+Date.now())).json()}catch(e){}
+ await load();await loadProg();keyState()});
+async function keyState(){try{const s=await getDoc(doc(db,"b1n_secret","key"));$("keyState").innerHTML=s.exists()?"✅ Đã cài mã – học viên mở được đề thật.":"⚠️ Chưa cài mã – đề thật đang khoá với học viên."}catch(e){$("keyState").textContent="Không đọc được ("+e.code+"). Kiểm tra Rules ở mục Cài đặt."}}
+$("kb").onclick=async()=>{const c=$("kc").value.trim();if(c.length<12)return msg("km","Mã quá ngắn.");try{await setDoc(doc(db,"b1n_secret","key"),{code:c,updatedAt:serverTimestamp()});$("kc").value="";msg("km","Đã lưu mã.",1);keyState()}catch(e){msg("km","Lỗi: "+e.code)}};
+async function load(){try{const s=await getDocs(collection(db,"b1n_students"));rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||"","vi"));render()}catch(e){$("tb").innerHTML=`<tr><td colspan="4">Không tải được danh sách (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
+function render(){$("tb").innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.name)}</b><div class="mut">${esc(r.id)}</div></td><td>${r.locked?'<span class="tag off">Đã khoá</span>':'<span class="tag on">Đang học</span>'}</td><td class="mut">${fmt(r.addedAt)}</td><td><div class="row"><button class="btn lt sm" data-a="lock" data-id="${esc(r.id)}">${r.locked?"Mở khoá":"Khoá"}</button><button class="btn lt sm" data-a="del" data-id="${esc(r.id)}">Xoá</button></div></td></tr>`).join(""):'<tr><td colspan="4">Chưa có học viên. Thêm Gmail ở trên.</td></tr>'}
+$("tb").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.id,r=rows.find(x=>x.id===id);b.disabled=true;
+ try{if(b.dataset.a==="lock")await updateDoc(doc(db,"b1n_students",id),{locked:!r.locked});
+  if(b.dataset.a==="del"){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Bấm lần nữa để xoá";b.disabled=false;return}await deleteDoc(doc(db,"b1n_students",id))}
+  await load();await loadProg()}catch(x){b.disabled=false;msg("am","Lỗi: "+x.code)}};
+$("af").onsubmit=async e=>{e.preventDefault();const email=$("aEmail").value.trim().toLowerCase(),name=$("aName").value.trim();
+ if(!okEmail(email)||!name)return msg("am","Kiểm tra lại Gmail và họ tên.");if(rows.some(r=>r.id===email))return msg("am","Gmail này đã có.");
+ $("ab").disabled=true;try{await setDoc(doc(db,"b1n_students",email),{name,locked:false,addedAt:serverTimestamp()});msg("am","Đã thêm "+name+" ✓",1);$("aEmail").value="";$("aName").value="";await load();await loadProg()}catch(x){msg("am","Lỗi: "+x.code)}$("ab").disabled=false};
+const OWN=["t1","t2","w11","w12"],REAL=["r1","r2","r3","r4","r5"];
+const cell=(m,id)=>{const v=m&&m[id];return v==null?'<span class="mut">·</span>':`<span class="sc ${v>=14?"g":v>=10?"am":"r"}" title="${(v/35*10).toFixed(1)}/10">${v}</span>`};
+const total=()=>NG?NG.weeks.reduce((s,w)=>s+w.items.length,0):88;
+async function loadProg(){try{const s=await getDocs(collection(db,"b1n_progress"));PROG=s.docs.map(d=>({id:d.id,...d.data()}));
+  const list=[...rows.map(r=>({r,p:PROG.find(x=>x.id===r.id)})),...PROG.filter(p=>!rows.some(r=>r.id===p.id)).map(p=>({r:{id:p.id,name:p.name},p}))];
+  const T=total(),act=list.filter(x=>x.p&&x.p.updatedAt&&Date.now()-x.p.updatedAt.toMillis()<7*864e5).length;
+  const avgDone=list.length?Math.round(list.reduce((s,x)=>s+((x.p&&x.p.sum&&x.p.sum.done)||0),0)/list.length):0;
+  const mk=list.flatMap(x=>Object.values((x.p&&x.p.sum&&x.p.sum.mocks)||{}));
+  $("tiles").innerHTML=`<div class="tile"><b>${rows.length}</b><span>Học viên</span></div><div class="tile"><b>${act}</b><span>Học trong 7 ngày</span></div><div class="tile"><b>${avgDone}/${T}</b><span>Bài xong trung bình</span></div><div class="tile"><b>${mk.length?(mk.reduce((a,b)=>a+b,0)/mk.length/35*10).toFixed(1):"–"}</b><span>Điểm đề TB /10</span></div>`;
+  $("pb").innerHTML=list.length?list.map(({r,p},i)=>{const m=(p&&p.sum)||{};const old=p&&p.updatedAt&&Date.now()-p.updatedAt.toMillis()>4*864e5;
+   return `<tr class="click" data-i="${i}"><td><b>${esc(r.name||r.id)}</b><div class="mut">${esc(r.id)}</div></td><td><span class="bar"><i style="width:${(m.done||0)/T*100}%"></i></span> <b>${m.done||0}</b><span class="mut">/${T}</span></td><td class="hm">${m.kw||0}</td><td>${m.avg==null?"–":`<b>${m.avg}</b>`}</td><td>${OWN.map(id=>cell(m.mocks,id)).join(" · ")}</td><td>${REAL.map(id=>cell(m.mocks,id)).join(" · ")}</td><td class="hm">${m.streak?"🔥 "+m.streak:"–"}</td><td class="${old?"r":"mut"}">${p?fmt(p.updatedAt):"Chưa học"}</td></tr>`}).join(""):'<tr><td colspan="8">Chưa có dữ liệu.</td></tr>';
+  $("pNote").textContent="Bấm vào một em để xem chi tiết. Điểm đề /35: xanh ≥14 (≈4.0), vàng ≥10.";
+  $("pb").querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>detail(list[+tr.dataset.i]))}
+ catch(e){$("pb").innerHTML=`<tr><td colspan="8">Không tải được tiến độ (${esc(e.code)}). Cô dán Rules ở mục ⚙️ Cài đặt.</td></tr>`}}
+function detail({r,p}){if(!p){$("detail").innerHTML=`<div class="card" style="background:#F5F6FB;box-shadow:none"><b>${esc(r.name)}</b> chưa bắt đầu học.</div>`;return}
+ const P=p.P||{},m=p.sum||{};const tname=id=>{if(!NG)return id;const t=NG.tests.find(x=>x.id===id)||(NG.real||[]).find(x=>x.id===id);return t?t.title:id};
+ const weeks=NG?NG.weeks.map((w,i)=>`<div class="${(m.weeks||[])[i]===w.items.length?"f":""}">T${w.w}<b>${(m.weeks||[])[i]||0}/${w.items.length}</b></div>`).join(""):"";
+ const mocks=Object.entries(P.mocks||{}).flatMap(([id,arr])=>arr.map(x=>({id,...x}))).sort((a,b)=>b.t-a.t);
+ const wrong=NG?NG.weeks.flatMap(w=>w.items.filter(it=>P.prog&&P.prog["L-"+it.id]!=null&&P.prog["L-"+it.id]>=0&&P.prog["L-"+it.id]<6).map(it=>`Tuần ${w.w} · ${it.title} (${P.prog["L-"+it.id]}/10)`)):[];
+ $("detail").innerHTML=`<div class="card" style="background:#F5F6FB;box-shadow:none"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(r.name||r.id)}</h2><span class="mut">Lần cuối: ${fmt(p.updatedAt)}${m.last&&m.last.title?" · "+esc(m.last.title):""}</span></div>
+ <p class="mut" style="margin:6px 0 8px">Bài tuần theo từng tuần:</p><div class="wk">${weeks}</div>
+ <p class="mut" style="margin:14px 0 6px">Các lần làm đề:</p>${mocks.length?`<table><tr><th>Đề</th><th>Điểm</th><th>Part 1/2/3</th><th>Ngày</th></tr>${mocks.map(x=>`<tr><td>${esc(tname(x.id))}</td><td><b>${x.s}/35</b> <span class="mut">≈ ${(x.s/35*10).toFixed(1)}</span></td><td>${x.p?`${x.p[1]}/8 · ${x.p[2]}/12 · ${x.p[3]}/15`:"–"}</td><td class="mut">${new Date(x.t).toLocaleString("vi-VN")}</td></tr>`).join("")}</table>`:'<p class="mut">Chưa làm đề nào.</p>'}
+ <p class="mut" style="margin:14px 0 6px">Bài dưới 6/10 cần ôn lại:</p>${wrong.length?`<ul>${wrong.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<p class="mut">Không có.</p>'}</div>`;
+ $("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+$("pReload").onclick=loadProg;
+</script></body></html>
