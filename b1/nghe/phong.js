@@ -181,7 +181,7 @@ function xSelPop(root,kind){xPopOff();const s=getSelection();if(!s||s.isCollapse
  d.onmousedown=e=>e.preventDefault();
  d.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{const c=+x.dataset.c;if(kind==="r"){const pi=RX.cur;RX.h=RX.h||{};RX.h[pi]=RX.h[pi]||{};ws.forEach(w=>{if(c){w.dataset.h=c;RX.h[pi][w.dataset.i]=c}else{delete w.dataset.h;delete RX.h[pi][w.dataset.i]}});rxSave()}s.removeAllRanges();xPopOff()});
  const v=d.querySelector("[data-v]");if(v)v.onclick=()=>{const p=ws[0].closest("p")||ws[0].parentElement,full=p.textContent.replace(/^\d+/,""),sents=full.split(/(?<=[.!?])\s+/),ctx=(sents.find(x=>x.includes(ws[0].textContent))||"").trim();addVocab(txt,ctx,kind==="r"?"Reading · Đề "+RX.n:"");s.removeAllRanges();xPopOff()}}
-function addVocab(w,ctx,src){w=w.trim();if(!w)return;P.vocab=P.vocab||[];if(P.vocab.some(x=>x.w.toLowerCase()===w.toLowerCase())){toast("“"+w+"” đã có trong sổ từ");return}P.vocab.push({w,ctx:ctx.slice(0,240),src,t:Date.now()});P.vocab=P.vocab.slice(-300);saveLocal();queueSave();toast("📒 Đã lưu “"+w+"” vào sổ từ")}
+function addVocab(w,ctx,src){w=w.trim();if(!w)return;P.vocab=P.vocab||[];if(P.vocab.some(x=>x.w.toLowerCase()===w.toLowerCase())){toast("“"+w+"” đã có trong sổ từ");return}P.vocab.push({w,ctx:ctx.slice(0,240),src,t:Date.now(),box:0,due:Date.now()});P.vocab=P.vocab.slice(-300);saveLocal();queueSave();toast("📒 Đã lưu “"+w+"” vào sổ từ")}
 function vocabDrawer(){const old=$("#xDr");if(old){old.remove();return}const V2=(P.vocab||[]).slice().reverse();const d=document.createElement("div");d.className="drawer";d.id="xDr";
  const paint=()=>{const L=(P.vocab||[]).slice().reverse();d.innerHTML=`<div class="dh"><b>📒 Sổ từ của em · ${L.length}</b><span><button class="xt" id="vCp" ${L.length?"":"disabled"}>Copy</button> <button class="xt" id="vX">✕</button></span></div><div class="db">${L.length?L.map(x=>`<div class="vc"><div><b>${esc(x.w)}</b><small>${esc(x.ctx||"")}</small><small style="font-family:inherit;font-size:.7rem">${esc(x.src||"")}</small></div><button data-del="${x.t}" title="Xoá">🗑</button></div>`).join(""):`<div class="mut" style="padding:10px 0">Chưa có từ nào. Bôi đen một từ trong bài đọc rồi bấm <b>＋ Sổ từ</b>.</div>`}</div>`;
   d.querySelector("#vX").onclick=()=>d.remove();const cp=d.querySelector("#vCp");if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(L.map(x=>x.w+"\t"+(x.ctx||"")).join("\n"))}catch(e){}toast("Đã copy – dán vào Quizlet/Excel được luôn")};
@@ -273,3 +273,66 @@ function wxSubmit(t){const w1=wcount(WX.t1),w2=wcount(WX.t2);if(w1+w2<30){toast(
  P.wr=(P.wr||[]).concat([{id:"W"+t.n,kind:"real",title:"Writing · Đề thật "+t.n,t:WX.at,t1:WX.t1.trim(),t2:WX.t2.trim(),w1,w2,min:WX.min}]).slice(-20);
  if(!P.days.includes(today()))P.days.push(today());P.last={k:"W"+t.n,t:Date.now(),title:"Writing · Đề thật "+t.n};saveLocal();queueSave();
  try{localStorage.removeItem(wxKey(t.n))}catch(e){}toast("Đã nộp – xem bài mẫu và tự chấm nhé");WX.view="q";rWriteReal()}
+/* =================== SỔ TỪ · FLASHCARD =================== */
+const VIV=[1,3,7,16,35],DAY=864e5;
+const vList=()=>(P.vocab||[]);
+const vDue=()=>vList().filter(x=>(x.due||0)<=Date.now()&&(x.box||0)<5);
+function vSay(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function vSave(){saveLocal();queueSave()}
+function vCtxHTML(x,blank){const c=esc(x.ctx||""),w=x.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return c.replace(new RegExp("\\b("+w+")\\b","i"),blank?'<b class="vbl">______</b>':"<b>$1</b>")}
+let VF="all";
+function rVocab(){const L=vList().slice().reverse(),due=vDue().length,known=L.filter(x=>(x.box||0)>=3).length,noM=L.filter(x=>!x.mean).length,cl=L.filter(x=>x.ctx).length;
+ const F=VF==="nomean"?L.filter(x=>!x.mean):VF==="known"?L.filter(x=>(x.box||0)>=3):VF==="learn"?L.filter(x=>(x.box||0)<3):L;
+ $("#root").innerHTML=`<div class="top"><div class="trow"><button class="back" id="vBk">‹</button><span style="flex:1"></span>${avHTML()}</div><div class="hi" style="font-size:1.45rem">📒 Sổ từ của em</div><div class="sub">Từ em lưu khi đọc bài + từ tự thêm · ôn lại cách quãng 1–3–7–16–35 ngày</div>
+ <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="tile"><b style="font-size:1.4rem">${L.length}</b><span>Tổng số từ</span></div><div class="tile"><b style="font-size:1.4rem">${due}</b><span>Đến hạn ôn</span></div><div class="tile"><b style="font-size:1.4rem">${known}</b><span>Đã thuộc</span></div></div></div><main>
+ <div class="card wide vact">${L.length?`<button class="btn" data-vr="due" ${due?"":"disabled"}>🔁 Ôn ${due} từ đến hạn</button><button class="btn lt" data-vr="all">🃏 Lật thẻ tất cả</button><button class="btn lt" data-vr="cloze" ${cl?"":"disabled"}>✍️ Điền từ vào câu</button>`:`<div class="mut">Chưa có từ nào. Khi làm đề thật Reading, em <b>bôi đen một từ</b> rồi bấm <b>＋ Sổ từ</b> – hoặc thêm từ ở ô bên dưới.</div>`}</div>
+ <div class="card wide"><b>＋ Thêm từ</b><div class="vadd"><input id="vW" placeholder="từ / cụm từ tiếng Anh"><input id="vM" placeholder="nghĩa tiếng Việt"><button class="btn sm" id="vAdd">Thêm</button></div></div>
+ ${L.length?`<div class="card wide"><div class="trow" style="flex-wrap:wrap;gap:6px"><b style="flex:1">Danh sách từ</b>${[["all","Tất cả"],["learn","Đang học"],["nomean","Chưa có nghĩa ("+noM+")"],["known","Đã thuộc"]].map(([k,l])=>`<button class="pill ${VF===k?"":"off"}" data-vf="${k}">${l}</button>`).join("")}</div>
+  ${noM?`<div class="mut" style="font-size:.82rem;margin:6px 0">💡 Gõ nghĩa tiếng Việt cho từng từ để thẻ ôn có mặt sau đầy đủ.</div>`:""}
+  ${F.map(x=>`<div class="vrow"><div class="vtop"><button class="vsp" data-sp="${esc(x.w)}">🔊</button><b>${esc(x.w)}</b><span class="vbox">${[0,1,2,3,4].map(i=>`<i class="${i<(x.box||0)?"on":""}"></i>`).join("")}</span><button class="vdel" data-del="${x.t}" title="Xoá">🗑</button></div>
+   <input class="vmean" data-mean="${x.t}" value="${esc(x.mean||"")}" placeholder="✏️ gõ nghĩa…">${x.ctx?`<div class="vctx">${vCtxHTML(x)}</div>`:""}${x.src?`<div class="vsrc">${esc(x.src)}</div>`:""}</div>`).join("")||'<div class="mut">Không có từ nào ở mục này.</div>'}
+  <div class="btnrow"><button class="btn sm lt" id="vCopy">📋 Copy cả sổ (dán vào Quizlet)</button></div></div>`:""}</main>`;
+ $("#vBk").onclick=()=>{TAB="read";paintNav();go({s:"read"})};
+ document.querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>vStart(b.dataset.vr));
+ document.querySelectorAll("[data-vf]").forEach(b=>b.onclick=()=>{VF=b.dataset.vf;rVocab()});
+ document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>vSay(b.dataset.sp));
+ document.querySelectorAll("[data-mean]").forEach(i=>i.onchange=()=>{const x=vList().find(v=>v.t===+i.dataset.mean);if(x){x.mean=i.value.trim();x.u=Date.now();vSave();toast("Đã lưu nghĩa")}});
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const x=vList().find(v=>v.t===+b.dataset.del);if(!x)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Xoá?";setTimeout(()=>{b.textContent="🗑";delete b.dataset.ok},2500);return}P.vocab=vList().filter(v=>v.t!==x.t);vSave();rVocab()});
+ $("#vAdd").onclick=()=>{const w=$("#vW").value.trim(),m=$("#vM").value.trim();if(!w){toast("Em gõ từ trước nhé");return}if(vList().some(x=>x.w.toLowerCase()===w.toLowerCase())){toast("Từ này đã có trong sổ");return}P.vocab=vList().concat([{w,mean:m,ctx:"",src:"Tự thêm",t:Date.now(),box:0,due:Date.now()}]);vSave();rVocab()};
+ $("#vM").onkeydown=e=>{if(e.key==="Enter")$("#vAdd").click()};
+ const cp=$("#vCopy");if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(vList().map(x=>x.w+"\t"+(x.mean||"")+(x.ctx?" — "+x.ctx:"")).join("\n"))}catch(e){}toast("Đã copy – mở Quizlet › Nhập (Import) › dán vào")}}
+let VR=null;
+function vStart(kind){let L=kind==="due"?vDue():kind==="cloze"?vList().filter(x=>x.ctx):vList().slice();L=L.sort(()=>Math.random()-.5).slice(0,20);if(!L.length){toast("Chưa có từ để ôn");return}
+ VR={kind,L:L.map(x=>x.t),i:0,flip:false,res:{ok:0,mid:0,no:0},again:[]};go({s:"vrev"})}
+function vRate(x,r){x.n=(x.n||0)+1;x.u=Date.now();if(r===0){x.box=0;x.due=Date.now();VR.again.push(x.t);VR.res.no++}else{x.box=Math.min(5,(x.box||0)+(r===2?2:1));x.due=Date.now()+VIV[Math.min(4,x.box-1)]*DAY;r===2?VR.res.ok++:VR.res.mid++}vSave()}
+function rVocabRev(){if(!VR){go({s:"vocab"});return}
+ if(VR.i>=VR.L.length&&VR.again.length){VR.L=VR.L.concat(VR.again);VR.again=[]}
+ if(VR.i>=VR.L.length){const r=VR.res;$("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" id="vBk">‹</button><b style="flex:1">Ôn từ xong!</b></div></div><main><div class="card wide" style="text-align:center"><div style="font-size:3rem">🎉</div><b style="font-size:1.2rem">Em vừa ôn ${new Set(VR.L).size} từ</b><div class="mut" style="margin:6px 0 12px">😎 Dễ: ${r.ok} · 🙂 Nhớ: ${r.mid} · 😕 Chưa nhớ (đã ôn lại): ${r.no}</div><div class="mut" style="font-size:.85rem">Từ nhớ rồi sẽ quay lại sau 1 → 3 → 7 → 16 → 35 ngày.</div><div class="btnrow" style="justify-content:center"><button class="btn" id="vEnd">Về Sổ từ</button></div></div></main>`;$("#vBk").onclick=$("#vEnd").onclick=()=>go({s:"vocab"});return}
+ const x=vList().find(v=>v.t===VR.L[VR.i]);if(!x){VR.i++;return rVocabRev()}
+ const n=VR.L.length,pct=Math.round(VR.i/n*100),cl=VR.kind==="cloze";
+ $("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" id="vBk">‹</button><div style="flex:1"><div class="mut">${cl?"Điền từ vào câu":"Lật thẻ"} · ${VR.i+1}/${n}</div><div class="bar" style="margin-top:4px"><i style="width:${pct}%"></i></div></div></div></div><main>
+ ${cl?`<div class="card wide vcz"><div class="mut" style="font-size:.78rem;font-weight:800;letter-spacing:.06em">ĐIỀN TỪ CÒN THIẾU</div><div class="vctx big">${vCtxHTML(x,true)}</div>${x.mean?`<div class="mut">Gợi ý nghĩa: <b>${esc(x.mean)}</b></div>`:`<div class="mut">Gợi ý: bắt đầu bằng “${esc(x.w[0])}”, ${x.w.length} chữ cái</div>`}
+  <div class="vadd" style="margin-top:12px"><input id="vIn" placeholder="gõ từ…" autocomplete="off" autocapitalize="off" ${VR.flip?"disabled":""} value="${esc(VR.typed||"")}"><button class="btn sm" id="vChk" ${VR.flip?"disabled":""}>Kiểm tra</button></div>
+  ${VR.flip?`<div class="fb ${VR.okc?"ok":"no"}" style="margin-top:10px">${VR.okc?"✓ Chính xác!":"✗ Đáp án: <b>"+esc(x.w)+"</b>"} <button class="vsp" data-sp="${esc(x.w)}">🔊</button></div><div class="vrate">${VR.okc?`<button class="btn" data-r="2">Tiếp ›</button>`:`<button class="btn" data-r="0">Tiếp ›</button>`}</div>`:""}</div>`
+ :`<div class="vcard wide ${VR.flip?"flip":""}" id="vCard"><div class="vf vff"><button class="vsp" data-sp="${esc(x.w)}">🔊</button><div class="vw">${esc(x.w)}</div><div class="mut">${esc(x.src||"")}</div><div class="vtap">Chạm để lật thẻ</div></div>
+  <div class="vf vfb"><div class="vw sm">${esc(x.w)}</div>${x.mean?`<div class="vm">${esc(x.mean)}</div>`:`<input class="vmean" id="vMe" placeholder="✏️ chưa có nghĩa – gõ nghĩa vào đây">`}${x.ctx?`<div class="vctx">${vCtxHTML(x)}</div>`:""}</div></div>
+  ${VR.flip?`<div class="vrate wide"><button class="btn lt r0" data-r="0">😕 Chưa nhớ</button><button class="btn lt r1" data-r="1">🙂 Nhớ rồi</button><button class="btn lt r2" data-r="2">😎 Quá dễ</button></div><div class="mut wide" style="text-align:center;font-size:.78rem">Phím tắt: 1 · 2 · 3</div>`:`<div class="mut wide" style="text-align:center;font-size:.8rem;margin-top:10px">Nghĩ nghĩa của từ trước, rồi chạm thẻ (hoặc phím Space)</div>`}`}
+ </main>`;
+ $("#vBk").onclick=()=>go({s:"vocab"});
+ document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=e=>{e.stopPropagation();vSay(b.dataset.sp)});
+ const card=$("#vCard");if(card)card.onclick=e=>{if(e.target.tagName==="INPUT")return;if(!VR.flip){VR.flip=true;rVocabRev();vSay(x.w)}};
+ const me=$("#vMe");if(me)me.onchange=()=>{x.mean=me.value.trim();x.u=Date.now();vSave()};
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const m=$("#vMe");if(m&&m.value.trim()){x.mean=m.value.trim()}vRate(x,+b.dataset.r);VR.i++;VR.flip=false;VR.typed="";rVocabRev()});
+ const ck=$("#vChk"),inp=$("#vIn");if(ck){const chk=()=>{const v=inp.value.trim().toLowerCase().replace(/[^\w\s'-]/g,"");if(!v)return;VR.typed=inp.value;VR.okc=v===x.w.toLowerCase().replace(/[^\w\s'-]/g,"");VR.flip=true;rVocabRev();vSay(x.w)};ck.onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()};setTimeout(()=>inp.focus(),50)}}
+document.addEventListener("keydown",e=>{if(!V||V.s!=="vrev"||!VR||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key===" "&&!VR.flip&&VR.kind!=="cloze"){e.preventDefault();const c=$("#vCard");if(c)c.click()}
+ else if(VR.flip&&"123".includes(e.key)){const b=document.querySelector(`[data-r="${+e.key-1}"]`)||document.querySelector("[data-r]");if(b)b.click()}
+ else if(VR.flip&&e.key==="Enter"){const b=document.querySelector("[data-r]");if(b)b.click()}});
+/* =================== CÀI APP (PWA) =================== */
+let BIP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;document.querySelectorAll(".instBtn").forEach(b=>b.hidden=false)});
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function installCard(){if(isStandalone())return"";const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return `<div class="card wide inst"><div class="trow"><div class="ic" style="background:#EEEBFF;color:var(--v)">📲</div><div style="flex:1"><b>Cài “B1 của em” lên màn hình điện thoại</b><div class="mut" style="font-size:.84rem">Mở nhanh như app, toàn màn hình, bài đang làm vẫn lưu khi mạng yếu.</div></div></div>
+ ${ios?`<div class="mut" style="font-size:.85rem;margin-top:8px">Trên iPhone: mở bằng <b>Safari</b> → bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) → <b>Thêm vào MH chính</b> → <b>Thêm</b>.</div>`:`<div class="btnrow"><button class="btn sm instBtn" ${BIP?"":"hidden"} onclick="doInstall()">📲 Cài app</button></div><div class="mut" style="font-size:.82rem;margin-top:6px">Nếu không thấy nút: mở menu ⋮ của Chrome → <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>.</div>`}</div>`}
+async function doInstall(){if(!BIP)return;BIP.prompt();try{const r=await BIP.userChoice;if(r.outcome==="accepted")toast("Đã cài – app nằm trên màn hình chính")}catch(e){}BIP=null}
+if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

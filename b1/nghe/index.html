@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4B3BCB">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="B1 của em"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>B1 của em · Nghe – Đọc – Nói VSTEP · Ms. Ngọc Huyền</title>
 <meta name="description" content="Luyện nghe B1 (VSTEP) 12 tuần: bài nghe có audio, câu hỏi tự chấm, điền từ khoá, lời thoại và đề thi thử. Đăng nhập Gmail để lưu tiến độ.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="phong.css?v=2">
+<link rel="stylesheet" href="phong.css?v=4">
 <style>
 :root{--v:#4B3BCB;--v2:#6A57F0;--v3:#8C7BFF;--sky:#3FA9E8;--navy:#1E2557;--bg:#E9ECF4;--card:#F5F6FB;--ink:#1E2240;--mut:#7B809E;--ok:#1E9E5A;--no:#D2384A;--sh:0 10px 30px rgba(40,44,90,.10),0 2px 6px rgba(40,44,90,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
@@ -152,7 +153,7 @@ iframe.full{width:100%;height:calc(100vh - 170px);border:0;border-radius:22px;ba
  <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Của em</button>
 </nav>
 <div id="toast"></div>
-<script src="phong.js?v=2"></script>
+<script src="phong.js?v=4"></script>
 <script>
 "use strict";
 const BASE="../luyen-noi/",ZALO="0779 693 605",ZALO_URL="https://zalo.me/0779693605";
@@ -183,7 +184,7 @@ function mergeP(a,b){const o=emptyP();a=a||emptyP();b=b||emptyP();
  for(const k of new Set([...Object.keys(a.mocks||{}),...Object.keys(b.mocks||{})])){const m=[...(a.mocks?.[k]||[]),...(b.mocks?.[k]||[])],seen={};o.mocks[k]=m.filter(x=>!seen[x.t]&&(seen[x.t]=1)).sort((x,y)=>x.t-y.t).slice(-10)}
  o.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-200);
  for(const k of new Set([...Object.keys(a.wrong||{}),...Object.keys(b.wrong||{})])){const x=(a.wrong||{})[k],y=(b.wrong||{})[k];o.wrong[k]=!x?y:!y?x:((x.u||0)>=(y.u||0)?x:y)}
- {const sv={};o.vocab=[...(a.vocab||[]),...(b.vocab||[])].filter(x=>!sv[x.w.toLowerCase()]&&(sv[x.w.toLowerCase()]=1)).slice(-300)}
+ {const sv={};[...(a.vocab||[]),...(b.vocab||[])].forEach(x=>{const k=x.w.toLowerCase(),y=sv[k];if(!y||(x.u||x.t)>(y.u||y.t))sv[k]=x});o.vocab=Object.values(sv).sort((x,y)=>x.t-y.t).slice(-300)}
  {const sw={};o.wr=[...(a.wr||[]),...(b.wr||[])].filter(x=>!sw[x.t]&&(sw[x.t]=1)).sort((x,y)=>x.t-y.t).slice(-20)}
  {const seen={};o.hist=[...(a.hist||[]),...(b.hist||[])].filter(h=>{const id=h.t+h.k;return !seen[id]&&(seen[id]=1)}).sort((x,y)=>x.t-y.t).slice(-400)}o.last=[a.last,b.last].filter(Boolean).sort((x,y)=>y.t-x.t)[0]||null;return o}
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=()=>ymd(new Date());
@@ -233,7 +234,7 @@ function speakSum(){try{const S=JSON.parse(localStorage.getItem("spk_st")||"null
 function rdSum(){if(!RD||!RD.sets.length)return null;const sc=RD.sets.map((x,i)=>prog("R-"+i)).filter(v=>v!=null);return{done:sc.length,total:RD.sets.length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null}}
 function summary(){const items=allItems(),done=items.filter(it=>prog("L-"+it.id)!=null),sc=done.map(it=>prog("L-"+it.id)),mocks={};
  allTests().forEach(t=>{const b=bestMock(t.id);if(b!=null)mocks[t.id]=b});
- return{done:done.length,total:items.length,kw:items.filter(it=>prog("LK-"+it.id)!=null).length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null,mocks,weeks:NG.weeks.map(w=>w.items.filter(it=>prog("L-"+it.id)!=null).length),streak:streak(),lastDay:P.days[P.days.length-1]||"",week:weekNow(),last:P.last,err:errCount(),due:dueList().length,wk:weekAct(),speak:speakSum(),read:rdSum(),wr:(P.wr||[]).length}}
+ return{done:done.length,total:items.length,kw:items.filter(it=>prog("LK-"+it.id)!=null).length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null,mocks,weeks:NG.weeks.map(w=>w.items.filter(it=>prog("L-"+it.id)!=null).length),streak:streak(),lastDay:P.days[P.days.length-1]||"",week:weekNow(),last:P.last,err:errCount(),due:dueList().length,wk:weekAct(),speak:speakSum(),read:rdSum(),wr:(P.wr||[]).length,voc:(P.vocab||[]).length,vknown:(P.vocab||[]).filter(x=>(x.box||0)>=3).length}}
 /* ============ Firebase ============ */
 async function loadFb(){if(FB)return FB;const get=async n=>{let last;for(let k=0;k<3;k++){try{return await import(G+n+(k?"?r="+k:""))}catch(e){last=e;await new Promise(r=>setTimeout(r,700*(k+1)))}}const er=new Error("load");er.code="b1/load";throw er};
  const [Ap,U,F]=await Promise.all([get("firebase-app.js"),get("firebase-auth.js"),get("firebase-firestore.js")]);
@@ -295,7 +296,7 @@ function paintNav(){document.querySelectorAll("#nav button").forEach(b=>b.classL
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;paintNav();go({s:TAB})});
 function go(v,push=true){if(typeof rdStop==="function"&&v.s!=="rset")rdStop();if(v.s!=="item"&&v.s!=="mock")au.pause();V=v;if(push)history.pushState(v,"");render();scrollTo(0,0)}
 addEventListener("popstate",e=>{if(!USER)return;V=e.state||{s:TAB};au.pause();render()});
-function render(){if(!USER)return;hideNav(V.s==="mock"&&MK&&!MK.sub);document.body.classList.toggle("task",["wpara","wframe"].includes(V.s));if(!["rreal","wreal"].includes(V.s))document.body.classList.remove("xopen");({home:rHome,plan:rPlan,tests:rTests,me:rMe,item:rItem,mock:rMock,speak:rSpeak,review:rReview,errs:rErrs,read:rRead,rset:rReadSet,rtype:rReadType,rreal:rReadReal,write:rWrite,wreal:rWriteReal,wpara:rWritePara,wframe:rWFrame}[V.s]||rHome)();
+function render(){if(!USER)return;hideNav(V.s==="mock"&&MK&&!MK.sub);document.body.classList.toggle("task",["wpara","wframe"].includes(V.s));if(!["rreal","wreal"].includes(V.s))document.body.classList.remove("xopen");({home:rHome,plan:rPlan,tests:rTests,me:rMe,item:rItem,mock:rMock,speak:rSpeak,review:rReview,errs:rErrs,read:rRead,rset:rReadSet,rtype:rReadType,rreal:rReadReal,write:rWrite,vocab:rVocab,vrev:rVocabRev,wreal:rWriteReal,wpara:rWritePara,wframe:rWFrame}[V.s]||rHome)();
  document.querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>{const g=el.dataset.go;TAB=g;paintNav();go({s:g})})}
 function nextItem(){for(let w=SEL;w<NG.weeks.length;w++){const i=NG.weeks[w].items.findIndex(it=>prog("L-"+it.id)==null);if(i>=0)return{w,i}}for(let w=0;w<NG.weeks.length;w++){const i=NG.weeks[w].items.findIndex(it=>prog("L-"+it.id)==null);if(i>=0)return{w,i}}return null}
 /* ============ TRANG CHỦ ============ */
@@ -310,11 +311,12 @@ function rHome(){const S=summary(),wk=NG.weeks[weekNow()-1],left=wk.items.filter
  <div class="tile"><b>${S.kw}</b><span>Bài điền từ khoá</span></div><div class="tile tall"><b>${Object.keys(S.mocks).length}/${T.length}</b><span>Đề thi đã làm</span></div></div></div>
  <main>${FEED&&FEED.text?`<div class="card" style="border:2px solid #CFC8FF"><b>💬 Nhận xét của cô</b>${FEED.week?` <span class="chip">Tuần ${FEED.week}</span>`:""}<div style="margin-top:6px;white-space:pre-wrap">${esc(FEED.text)}</div><div class="mut" style="margin-top:6px">${FEED.at&&FEED.at.toDate?FEED.at.toDate().toLocaleDateString("vi-VN"):""}</div></div>`:""}
  ${S.due?`<div class="card" id="goRev" style="cursor:pointer;background:linear-gradient(160deg,#2F9BDC,#1E73C0);color:#fff"><b style="font-size:1.05rem">🔁 Ôn lại hôm nay: ${S.due} câu</b><div style="opacity:.9;font-size:.85rem">Những câu em từng sai, đến hạn ôn. Khoảng 3–5 phút.</div></div>`:""}
+ ${vDue().length?`<div class="card" id="goVoc" style="cursor:pointer;background:linear-gradient(160deg,#7B6BFF,#4B3BCB);color:#fff"><b style="font-size:1.05rem">📒 Ôn từ vựng: ${vDue().length} từ đến hạn</b><div style="opacity:.9;font-size:.85rem">Lật thẻ các từ em lưu khi đọc bài. Khoảng 2–3 phút.</div></div>`:""}
  ${RD&&RD.sets.length?(()=>{const rs=rdSum(),ix=rdWeek(wk.w),nxt=RD.sets.findIndex((x,i)=>prog("R-"+i)==null);return `<div class="card" id="goRead" style="cursor:pointer"><div class="trow"><div class="ic" style="background:#FFF1DB;color:#A56300">📖</div><div style="flex:1"><b>Đọc hiểu · ${rs.done}/${rs.total} bài</b><div class="mut">${nxt>=0?"Bài tiếp: "+esc(RD.sets[nxt].title):"Đã làm hết – luyện theo dạng nhé"}</div></div><b style="color:var(--v)">›</b></div></div>`})():""}
  <div class="sect">Tuần ${wk.w} · ${esc(wk.title)}</div><div class="card"><div class="mut">${fd(wStart(wk.w))} – ${fd(new Date(wStart(wk.w).getTime()+6*864e5))} · trọng tâm ${esc(wk.focus)}</div><div class="bar"><i style="width:${wk.items.length?(wk.items.length-left)/wk.items.length*100:0}%"></i></div>
  <ul style="margin-top:10px">${wk.tips.slice(0,2).map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="btnrow"><button class="btn sm" data-go="plan">Xem lịch tuần ›</button></div></div>
- <div class="card flat"><b>🔥 ${S.streak} ngày liên tiếp</b><div class="mut">Mỗi ngày nghe 20–30 phút. Hôm nay em ${P.days.includes(today())?"đã học rồi ✓":"chưa học"}.</div></div></main>`;
- const grd=$("#goRead");if(grd)grd.onclick=()=>{const n=RD.sets.findIndex((x,i)=>prog("R-"+i)==null);if(n>=0)go({s:"rset",si:n});else{TAB="read";paintNav();go({s:"read"})}};const gr=$("#goRev");if(gr)gr.onclick=()=>startReview();const gn=$("#goNext");if(gn)gn.onclick=()=>go({s:"item",w:nx.w,i:nx.i});const gt=$("#goTest");if(gt)gt.onclick=()=>openMock(tNow.id)}
+ <div class="card flat"><b>🔥 ${S.streak} ngày liên tiếp</b><div class="mut">Mỗi ngày nghe 20–30 phút. Hôm nay em ${P.days.includes(today())?"đã học rồi ✓":"chưa học"}.</div></div>${installCard()}</main>`;
+ const grd=$("#goRead");if(grd)grd.onclick=()=>{const n=RD.sets.findIndex((x,i)=>prog("R-"+i)==null);if(n>=0)go({s:"rset",si:n});else{TAB="read";paintNav();go({s:"read"})}};const gr=$("#goRev");if(gr)gr.onclick=()=>startReview();const gv=$("#goVoc");if(gv)gv.onclick=()=>vStart("due");const gn=$("#goNext");if(gn)gn.onclick=()=>go({s:"item",w:nx.w,i:nx.i});const gt=$("#goTest");if(gt)gt.onclick=()=>openMock(tNow.id)}
 /* ============ LỘ TRÌNH ============ */
 function sessions(w){const L=w.items.map((it,i)=>({it,i})),byP=p=>L.filter(o=>o.it.part===p),S=[],T=allTests().filter(t=>t.week===w.w),own=T.find(t=>!t.real),real=T.find(t=>t.real);
  if(w.mock){S.push({n:1,t:"Làm cả đề như thi thật",test:own});S.push({n:2,t:"Luyện lại Part 1",items:byP(1)});S.push({n:3,t:"Luyện lại Part 2",items:byP(2)});S.push({n:4,t:"Luyện lại Part 3",items:byP(3)});S.push({n:5,t:"Điền từ khoá · gửi kết quả cho cô",kw:true,items:L})}
@@ -363,7 +365,7 @@ function openMock(id){const t=testById(id);if(t&&t.locked){toast("Đề thật c
 /* ============ CỦA EM ============ */
 function rMe(){const S=summary();
  const wk=NG.weeks.map((w,i)=>`<div class="row" data-wk="${i}"><div class="ic ${S.weeks[i]===w.items.length?"ok":""}">${w.w}</div><div class="t"><b>${esc(w.title)}</b><div class="bar"><i style="width:${S.weeks[i]/w.items.length*100}%"></i></div></div><span class="sc">${S.weeks[i]}/${w.items.length}</span></div>`).join("");
- $("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" data-go="home">‹</button><span style="flex:1"></span></div></div><main>
+ $("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" data-go="home">‹</button><span style="flex:1"></span></div></div><main>${installCard()}<div class="card wide" style="cursor:pointer" onclick="go({s:'vocab'})"><b>📒 Sổ từ của em · ${(P.vocab||[]).length} từ</b><div class="mut" style="font-size:.85rem">${vDue().length?vDue().length+" từ đến hạn ôn hôm nay – bấm để ôn":"Lật thẻ, điền từ vào câu, ôn lại cách quãng"}</div></div>
  <div class="card"><div class="trow">${avHTML()}<div style="flex:1;min-width:0"><b>${esc(USER.name)}</b><div class="mut" style="overflow:hidden;text-overflow:ellipsis">${esc(USER.email)}</div></div></div><div class="mut" id="sync" style="margin-top:10px"></div>${USER.teacher?`<div class="btnrow"><a class="btn sm lt" href="quan-ly.html">👩‍🏫 Trang giáo viên</a></div>`:""}</div>
  ${errCard()}
  ${RD&&RD.sets.length?`<div class="card"><b>📖 Đọc hiểu</b><div class="bar"><i style="width:${(rdSum().done/rdSum().total)*100}%"></i></div><div class="mut" style="margin-top:4px">${rdSum().done}/${rdSum().total} bài · điểm TB ${rdSum().avg??"–"}/10</div></div>`:""}
@@ -486,7 +488,7 @@ function rReadType(){if(!RD){loadRD().then(render);return}const g=V.g,G=RD.G[g],
 /* ============ ĐỀ THẬT READING ============ */
 const realList=()=>(REAL?REAL.tests:(NG.real||[]));
 function realReadCard(){const L=realList();if(!L.length)return"";return `<div class="card wide" style="border:2px solid #CDE6FA"><div class="trow"><b style="flex:1">📘 Đề thật Reading · VSTEP Collection</b><span class="chip b">40 câu · 60 phút</span></div><div class="mut" style="margin:4px 0 6px">4 bài đọc làm ngay trên trang: tô màu từ khoá, lưu từ mới, chấm từng câu hoặc thi thử 60 phút, xem vị trí đáp án sau khi nộp.</div>
- ${L.map(t=>{const b=bestMock("RR"+t.n);return `<div class="row" data-rr="${t.n}"><div class="ic ${b!=null?"ok":"r"}">${t.n}</div><div class="t"><b>Reading · Đề ${t.n}</b><span class="mut">${REAL?"Sách VSTEP Collection":"🔒 Cô chưa mở"}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/40":"›"}</span></div>`}).join("")}<button class="btn sm lt" style="margin-top:10px" onclick="vocabDrawer()">📒 Sổ từ của em (${(P.vocab||[]).length})</button></div>`}
+ ${L.map(t=>{const b=bestMock("RR"+t.n);return `<div class="row" data-rr="${t.n}"><div class="ic ${b!=null?"ok":"r"}">${t.n}</div><div class="t"><b>Reading · Đề ${t.n}</b><span class="mut">${REAL?"Sách VSTEP Collection":"🔒 Cô chưa mở"}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/40":"›"}</span></div>`}).join("")}<button class="btn sm lt" style="margin-top:10px" onclick="go({s:'vocab'})">📒 Sổ từ & flashcard (${(P.vocab||[]).length} từ${vDue().length?" · "+vDue().length+" đến hạn":""})</button></div>`}
 function bindRR(){document.querySelectorAll("[data-rr]").forEach(el=>el.onclick=()=>{openRX(+el.dataset.rr)})}
 /* ============ VIẾT ============ */
 let WP=null;async function loadWP(){if(WP)return WP;try{WP=await (await fetch("../viet/prompts.json?v=1")).json()}catch(e){WP={docde:[],types:{},linkers:[],rubric:[]}}return WP}
