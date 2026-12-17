@@ -6,7 +6,7 @@
 <meta name="description" content="Luyện nghe B1 (VSTEP) 12 tuần: bài nghe có audio, câu hỏi tự chấm, điền từ khoá, lời thoại và đề thi thử. Đăng nhập Gmail để lưu tiến độ.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="phong.css?v=4">
+<link rel="stylesheet" href="phong.css?v=5">
 <style>
 :root{--v:#4B3BCB;--v2:#6A57F0;--v3:#8C7BFF;--sky:#3FA9E8;--navy:#1E2557;--bg:#E9ECF4;--card:#F5F6FB;--ink:#1E2240;--mut:#7B809E;--ok:#1E9E5A;--no:#D2384A;--sh:0 10px 30px rgba(40,44,90,.10),0 2px 6px rgba(40,44,90,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
@@ -153,7 +153,7 @@ iframe.full{width:100%;height:calc(100vh - 170px);border:0;border-radius:22px;ba
  <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Của em</button>
 </nav>
 <div id="toast"></div>
-<script src="phong.js?v=4"></script>
+<script src="phong.js?v=5"></script>
 <script>
 "use strict";
 const BASE="../luyen-noi/",ZALO="0779 693 605",ZALO_URL="https://zalo.me/0779693605";
@@ -225,7 +225,7 @@ function reviewAnswer(key,ok){const w=P.wrong[key];if(!w)return;const now=Date.n
  if(ok){w.box=(w.box||0)+1;if(w.box>=IV.length){w.done=true;w.due=0}else w.due=now+IV[w.box]*864e5}else{w.box=0;w.n=(w.n||0)+1;w.due=now+IV[0]*864e5}
  w.u=now;if(!P.days.includes(today()))P.days.push(today());saveLocal();queueSave()}
 function itemById(id){if(/^rd\d+$/.test(id)&&RD&&RD.sets[+id.slice(2)])return rdItem(+id.slice(2));for(const w of NG.weeks)for(const it of w.items)if(it.id===id)return it;for(const t of NG.tests)for(const it of (t.items||[]))if(it.id===id)return it;
- if(REAL)for(const t of REAL.tests)for(const p of t.parts)for(const b of p.blocks)if(b.id===id)return{...b,audio:p.audio,real:true};return null}
+ if(REAL)for(const t of REAL.tests)for(const p of (t.parts||[]))for(const b of p.blocks)if(b.id===id)return{...b,audio:p.audio,real:true};return null}
 const wrongList=()=>Object.entries(P.wrong||{}).filter(([k,w])=>!w.done).map(([k,w])=>({k,...w}));
 const dueList=()=>wrongList().filter(w=>w.due<=Date.now()&&itemById(w.id)&&ET[w.ty]);
 function errCount(){const c={};wrongList().forEach(w=>{if(ET[w.ty])c[w.ty]=(c[w.ty]||0)+1});return c}
@@ -233,7 +233,7 @@ function weekAct(){const since=Date.now()-7*864e5;return(P.hist||[]).filter(h=>h
 function speakSum(){try{const S=JSON.parse(localStorage.getItem("spk_st")||"null");if(!S)return null;return{xp:S.xp||0,done:S.done||0,days:(S.days||[]).length,last:(S.days||[]).slice(-1)[0]||""}}catch(e){return null}}
 function rdSum(){if(!RD||!RD.sets.length)return null;const sc=RD.sets.map((x,i)=>prog("R-"+i)).filter(v=>v!=null);return{done:sc.length,total:RD.sets.length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null}}
 function summary(){const items=allItems(),done=items.filter(it=>prog("L-"+it.id)!=null),sc=done.map(it=>prog("L-"+it.id)),mocks={};
- allTests().forEach(t=>{const b=bestMock(t.id);if(b!=null)mocks[t.id]=b});
+ allTests().forEach(t=>{const b=bestMock(t.id);if(b!=null)mocks[t.id]=b});Object.keys(P.mocks||{}).filter(k=>/^RR/.test(k)).forEach(k=>{const b=bestMock(k);if(b!=null)mocks[k]=b});
  return{done:done.length,total:items.length,kw:items.filter(it=>prog("LK-"+it.id)!=null).length,avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null,mocks,weeks:NG.weeks.map(w=>w.items.filter(it=>prog("L-"+it.id)!=null).length),streak:streak(),lastDay:P.days[P.days.length-1]||"",week:weekNow(),last:P.last,err:errCount(),due:dueList().length,wk:weekAct(),speak:speakSum(),read:rdSum(),wr:(P.wr||[]).length,voc:(P.vocab||[]).length,vknown:(P.vocab||[]).filter(x=>(x.box||0)>=3).length}}
 /* ============ Firebase ============ */
 async function loadFb(){if(FB)return FB;const get=async n=>{let last;for(let k=0;k<3;k++){try{return await import(G+n+(k?"?r="+k:""))}catch(e){last=e;await new Promise(r=>setTimeout(r,700*(k+1)))}}const er=new Error("load");er.code="b1/load";throw er};
@@ -246,7 +246,7 @@ addEventListener("pagehide",()=>{if(saveT)pushSave()});document.addEventListener
 /* ============ giải mã đề thật ============ */
 async function keyFrom(code){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("b1n:"+code));return crypto.subtle.importKey("raw",h,"AES-GCM",false,["decrypt"])}
 async function decBuf(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},KEY,u.slice(12))}
-async function loadReal(code){try{KEY=await keyFrom(code);const r=await fetch("real/data.bin?v="+(NG.realv||1));const pt=await decBuf(await r.arrayBuffer());REAL=JSON.parse(new TextDecoder().decode(pt))}catch(e){KEY=null;REAL=null;console.warn("real",e)}}
+async function loadReal(code){try{KEY=await keyFrom(code);const r=await fetch("real/data.bin?v="+(NG.realv||1));const pt=await decBuf(await r.arrayBuffer());REAL=JSON.parse(new TextDecoder().decode(pt));try{const r2=await fetch("real/b7.bin?v="+(NG.b7v||1));if(r2.ok)REAL.b7=JSON.parse(new TextDecoder().decode(await decBuf(await r2.arrayBuffer()))).tests}catch(e){console.warn("b7",e)}}catch(e){KEY=null;REAL=null;console.warn("real",e)}}
 async function decUrl(src,type){if(BLOB[src])return BLOB[src];if(!KEY)throw new Error("nokey");const r=await fetch(src.slice(4));const pt=await decBuf(await r.arrayBuffer());return BLOB[src]=URL.createObjectURL(new Blob([pt],{type}))}
 async function loadPages(root){for(const im of root.querySelectorAll("img[data-enc]")){try{im.src=await decUrl(im.dataset.enc,"image/jpeg")}catch(e){im.alt="Không tải được trang"}}}
 async function srcUrl(src){if(!src.startsWith("enc:"))return BASE+src;if(BLOB[src])return BLOB[src];if(!KEY)throw new Error("nokey");toast("Đang tải audio đề…");const r=await fetch(src.slice(4));const pt=await decBuf(await r.arrayBuffer());return BLOB[src]=URL.createObjectURL(new Blob([pt],{type:"audio/mpeg"}))}
@@ -486,9 +486,10 @@ function rReadType(){if(!RD){loadRD().then(render);return}const g=V.g,G=RD.G[g],
  $("#rbk").onclick=()=>history.back();
  document.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>{const [si,j,k]=b.dataset.rq.split(":").map(Number),key=si+":"+j;if(T[key]!=null)return;T[key]=k;const q=rdQs(si)[j];noteOne("rd"+si,j,q,k);if(!P.days.includes(today()))P.days.push(today());saveLocal();queueSave();const y=scrollY;render();scrollTo(0,y)})}
 /* ============ ĐỀ THẬT READING ============ */
-const realList=()=>(REAL?REAL.tests:(NG.real||[]));
+const realList=()=>(REAL?REAL.tests:(NG.real||[]));const b7List=()=>(REAL&&REAL.b7?REAL.b7:(NG.b7||[]));
 function realReadCard(){const L=realList();if(!L.length)return"";return `<div class="card wide" style="border:2px solid #CDE6FA"><div class="trow"><b style="flex:1">📘 Đề thật Reading · VSTEP Collection</b><span class="chip b">40 câu · 60 phút</span></div><div class="mut" style="margin:4px 0 6px">4 bài đọc làm ngay trên trang: tô màu từ khoá, lưu từ mới, chấm từng câu hoặc thi thử 60 phút, xem vị trí đáp án sau khi nộp.</div>
- ${L.map(t=>{const b=bestMock("RR"+t.n);return `<div class="row" data-rr="${t.n}"><div class="ic ${b!=null?"ok":"r"}">${t.n}</div><div class="t"><b>Reading · Đề ${t.n}</b><span class="mut">${REAL?"Sách VSTEP Collection":"🔒 Cô chưa mở"}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/40":"›"}</span></div>`}).join("")}<button class="btn sm lt" style="margin-top:10px" onclick="go({s:'vocab'})">📒 Sổ từ & flashcard (${(P.vocab||[]).length} từ${vDue().length?" · "+vDue().length+" đến hạn":""})</button></div>`}
+ <div class="sect" style="margin:6px 0 2px">VSTEP Collection · 5 đề</div>${L.map(t=>{const b=bestMock("RR"+t.n);return `<div class="row" data-rr="${t.n}"><div class="ic ${b!=null?"ok":"r"}">${t.n}</div><div class="t"><b>Reading · Đề ${t.n}</b><span class="mut">${REAL?"Sách VSTEP Collection":"🔒 Cô chưa mở"}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/40":"›"}</span></div>`}).join("")}
+ ${b7List().length?`<div class="sect" style="margin:12px 0 2px">7 VSTEP Tests (B1–B2–C1) · 7 đề</div>${b7List().map(t=>{const b=bestMock("RR"+t.n);return `<div class="row" data-rr="${t.n}"><div class="ic ${b!=null?"ok":""}" style="${b!=null?"":"background:#FFF1DB;color:#A56300"}">${t.sn}</div><div class="t"><b>Reading · Đề ${t.sn}</b><span class="mut">${REAL?"Sách 7 VSTEP Tests · có đánh số dòng":"🔒 Cô chưa mở"}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/40":"›"}</span></div>`}).join("")}`:""}<button class="btn sm lt" style="margin-top:10px" onclick="go({s:'vocab'})">📒 Sổ từ & flashcard (${(P.vocab||[]).length} từ${vDue().length?" · "+vDue().length+" đến hạn":""})</button></div>`}
 function bindRR(){document.querySelectorAll("[data-rr]").forEach(el=>el.onclick=()=>{openRX(+el.dataset.rr)})}
 /* ============ VIẾT ============ */
 let WP=null;async function loadWP(){if(WP)return WP;try{WP=await (await fetch("../viet/prompts.json?v=1")).json()}catch(e){WP={docde:[],types:{},linkers:[],rubric:[]}}return WP}
@@ -498,7 +499,8 @@ function rWrite(){if(!WP){loadWP().then(()=>{if(V.s==="write")render()})}const W
  $("#root").innerHTML=`<div class="top"><div class="trow"><div class="logo">⫽ B1</div><span style="flex:1"></span>${avHTML()}</div><div class="hi" style="font-size:1.45rem">Viết B1</div><div class="sub">Thư/email 120 từ · bài luận 250 từ · đoạn văn · tự soát và nộp cô</div>
  <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="tile"><b style="font-size:1.4rem">${W.length}</b><span>Bài đã nộp</span></div><div class="tile"><b style="font-size:1.4rem">${W.filter(x=>x.kind==="real").length}</b><span>Đề thật đã viết</span></div><div class="tile"><b style="font-size:1.4rem">${W.length?Math.round(W.reduce((a,x)=>a+(x.w1||0)+(x.w2||0),0)/W.length):0}</b><span>Số từ TB/bài</span></div></div></div><main>
  <div class="card wide" style="border:2px solid #CDE6FA"><div class="trow"><b style="flex:1">📘 Đề thật Writing · VSTEP Collection</b><span class="chip b">2 task · 60 phút</span></div><div class="mut" style="margin:4px 0 6px">Viết ngay trên trang: email hiện như hộp thư, checklist ý cần trả lời, đếm từ – từ nối – lỗi bố cục tự động, cụm câu hay bấm là chèn. Nộp xong so sánh với bài mẫu và tự chấm theo 4 tiêu chí.</div>
- ${realList().map(t=>{const d=(P.wr||[]).filter(x=>x.id==="W"+t.n).length;return `<div class="row" data-wr="${t.n}"><div class="ic ${d?"ok":"r"}">${t.n}</div><div class="t"><b>Writing · Đề ${t.n}</b><span class="mut">${REAL?(d?"Đã nộp "+d+" lần":"Chưa làm"):"🔒 Cô chưa mở"}</span></div><span class="sc">›</span></div>`}).join("")}</div>
+ ${realList().map(t=>{const d=(P.wr||[]).filter(x=>x.id==="W"+t.n).length;return `<div class="row" data-wr="${t.n}"><div class="ic ${d?"ok":"r"}">${t.n}</div><div class="t"><b>Writing · Đề ${t.n}</b><span class="mut">${REAL?(d?"Đã nộp "+d+" lần":"Chưa làm"):"🔒 Cô chưa mở"}</span></div><span class="sc">›</span></div>`}).join("")}
+ ${b7List().length?`<div class="sect" style="margin:12px 0 2px">7 VSTEP Tests (B1–B2–C1) · bài mẫu 3 mức B1/B2/C1</div>${b7List().map(t=>{const d=(P.wr||[]).filter(x=>x.id==="W"+t.n).length;return `<div class="row" data-wr="${t.n}"><div class="ic ${d?"ok":""}" style="${d?"":"background:#FFF1DB;color:#A56300"}">${t.sn}</div><div class="t"><b>Writing · Đề ${t.sn}</b><span class="mut">${REAL?(d?"Đã nộp "+d+" lần":"Chưa làm"):"🔒 Cô chưa mở"}</span></div><span class="sc">›</span></div>`}).join("")}`:""}</div>
  <div class="card"><b>✍️ Từng bước viết đoạn văn</b><div class="mut" style="margin:4px 0 10px">7 bước từ A2 lên B1+: câu đúng → khung đoạn văn → nối câu → mở rộng ý → từ vựng → câu phức. Có bài mẫu tiến hoá qua từng bước.</div><button class="btn sm" data-wf="tung-buoc">Mở bài học ›</button></div>
  <div class="card"><b>🔁 Bài tập 1 · Viết lại câu & viết câu theo gợi ý</b><div class="mut" style="margin:4px 0 10px">10 câu, 20 phút, nộp xong có bảng chữa chi tiết từng lỗi.</div><button class="btn sm" data-wf="bai-tap-1">Làm bài ›</button></div>
  <div class="card wide"><b>📝 Luyện viết theo đề</b><div class="mut" style="margin:4px 0 8px">Chọn đề, có dàn ý gợi ý, đếm từ và từ nối tự động, nộp cho cô.</div><div id="wpList">${WP?`<div class="sect" style="margin-top:6px">Bài luận 250 từ</div>${ESSAYS.map((e,i)=>`<div class="row" data-wp="e${i}"><div class="ic">E${i+1}</div><div class="t"><b>${esc(e[0])}</b></div><span class="sc">›</span></div>`).join("")}<div class="sect">Đoạn văn 120–150 từ</div>${WP.docde.map((d,i)=>`<div class="row" data-wp="p${i}"><div class="ic">${i+1}</div><div class="t"><b>${esc(d[0])}</b><span class="mut">${esc((WP.types[d[1]]||{}).name||"")}</span></div><span class="sc">›</span></div>`).join("")}`:'<div class="mut">Đang tải đề…</div>'}</div></div>
