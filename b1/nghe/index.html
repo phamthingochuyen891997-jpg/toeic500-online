@@ -79,9 +79,43 @@ ul,ol{padding-left:1.2rem;margin:.35rem 0}li{margin:.25rem 0}.big{font-size:2.6r
 .syncdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2BB673;margin-right:5px}.syncdot.w{background:#F2B33D}.syncdot.e{background:#E0475A}
 .chart{display:flex;align-items:flex-end;gap:8px;height:130px;margin:10px 2px 4px}.chart div{flex:1;text-align:center;font-size:.68rem;color:var(--mut)}.chart i{display:block;border-radius:10px 10px 5px 5px;background:linear-gradient(180deg,var(--v2),var(--v));margin:4px auto 4px;width:75%;min-height:4px}.chart i.r{background:linear-gradient(180deg,#4FB7EE,#1E73C0)}.chart i.e{background:#E3E5F0}
 details summary{cursor:pointer;font-weight:700;color:var(--v);margin-top:6px}
+/* ============ MÁY TÍNH ============ */
+.navbrand{display:none}
+.kbd{display:none;font-size:.72rem;color:var(--mut);margin-top:6px}.kbd b{border:1px solid #D6D8E6;border-bottom-width:2px;border-radius:6px;padding:0 5px;background:#fff;font-weight:700}
+
+@media(min-width:900px){
+ body{background:linear-gradient(180deg,#E9ECF4,#E2E6F2) fixed}
+ .nav{left:24px;top:24px;bottom:24px;transform:none;width:220px;flex-direction:column;justify-content:flex-start;gap:6px;padding:22px 14px;border-radius:30px}
+ .nav button{flex-direction:row;gap:12px;font-size:.92rem;padding:12px 14px;width:100%;justify-content:flex-start}
+ .nav button svg{width:22px;height:22px}
+ .navbrand{display:block;color:#fff;font-weight:900;font-size:1.3rem;letter-spacing:-.5px;padding:0 10px 14px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}.navbrand small{display:block;font-weight:600;font-size:.72rem;opacity:.75;letter-spacing:0}
+ .navfoot{margin-top:auto;color:rgba(255,255,255,.7);font-size:.72rem;padding:0 10px;line-height:1.5}
+ .wrap{max-width:1180px;margin:0 0 0 268px;padding:24px 32px 40px 0}
+ body.nonav .wrap{margin:0 auto;padding:0}
+ .top{border-radius:30px;padding:24px 30px 28px}.top.light{padding:0 0 8px}
+ .hi{font-size:2.1rem}
+ main{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;align-items:start}
+ main>.sect,main>.sticky,main>.btnrow,main>.mhead,main>.strip,main>.h2,main>.mut,main>.wide{grid-column:1/-1}
+ main>.card{margin:11px 0}
+ .tiles{grid-template-columns:repeat(4,1fr)}
+ .top .tiles{max-width:880px}
+ .sticky{bottom:20px}
+ #toast{bottom:40px}
+ .gl{display:inline-block;width:calc(50% - 8px);vertical-align:top;margin-right:8px}
+ .ob{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:40px max(40px,calc(50vw - 560px))}
+ body.nonav .wrap{max-width:none}.ob .art{max-width:420px;margin:0 auto}
+ .ob h1{font-size:2.8rem}.obt{max-width:460px}
+ .q h4{font-size:1rem}
+ .kbd{display:inline-block}
+ .stick{position:sticky;top:20px;z-index:2}
+ .partwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}.pside{position:sticky;top:20px}.pmain>.card:first-child{margin-top:20px}
+ main>.partwrap{grid-column:1/-1}
+}
+
 </style></head><body>
 <div class="wrap" id="root"><div class="wait">Đang tải…</div></div>
 <nav class="nav hide" id="nav">
+ <div class="navbrand">⫽ B1 của em<small>Ms. Ngọc Huyền · VSTEP</small></div>
  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</button>
  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Lộ trình</button>
  <button data-tab="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Nói</button>
@@ -186,12 +220,12 @@ function errMsg(e){const c=e&&e.code||"";if(c==="auth/popup-closed-by-user"||c==
  if(c==="auth/web-storage-unsupported"||c==="auth/operation-not-supported-in-this-environment"||INAPP)return"Trình duyệt này không cho đăng nhập Google. Em mở bằng Chrome hoặc Safari nhé.";
  return"Chưa đăng nhập được (mã lỗi: "+esc(c||"không rõ")+"). Em chụp màn hình gửi cô qua Zalo nhé."}
 /* ============ đăng nhập ============ */
-function hideNav(h){$("#nav").classList.toggle("hide",h)}
-function loginView(msg,force){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art">${ART}</div><h1>Luyện nghe B1<br>mỗi ngày</h1><p>Lộ trình 12 tuần theo đề VSTEP: bài nghe có audio, câu hỏi tự chấm, điền từ khoá và đề thi thật. Em chỉ cần đăng nhập bằng <b>Gmail của em</b> – tiến độ tự lưu, đổi máy không mất bài.</p>${inappHTML(force)}
+function hideNav(h){$("#nav").classList.toggle("hide",h);document.body.classList.toggle("nonav",h)}
+function loginView(msg,force){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art">${ART}</div><div class="obt"><h1>Luyện nghe B1<br>mỗi ngày</h1><p>Lộ trình 12 tuần theo đề VSTEP: bài nghe có audio, câu hỏi tự chấm, điền từ khoá và đề thi thật. Em chỉ cần đăng nhập bằng <b>Gmail của em</b> – tiến độ tự lưu, đổi máy không mất bài.</p>${inappHTML(force)}
  <button class="gbtn" id="gg">${G_ICON}<span>Bắt đầu với Gmail</span></button><div class="err" id="err">${msg||""}</div>
- <div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Cần hỗ trợ? Nhắn Zalo cô ${ZALO}</a></div></div>`;$("#gg").onclick=()=>signIn();wireCopy()}
-function deniedView(email,reason){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art" style="max-width:220px">${ART}</div><h1 style="font-size:1.5rem">Chưa mở được bài</h1><p>Em đang đăng nhập: <b>${esc(email)}</b></p><p>${reason} Nhắn Zalo cô (<b>${ZALO}</b>) kèm Gmail ở trên để được mở lại. Nếu em dùng Gmail khác, bấm nút dưới.</p>
- <button class="gbtn" id="sw">${G_ICON}<span>Đăng nhập Gmail khác</span></button><div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Mở Zalo cô Huyền</a></div></div>`;
+ <div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Cần hỗ trợ? Nhắn Zalo cô ${ZALO}</a></div></div></div>`;$("#gg").onclick=()=>signIn();wireCopy()}
+function deniedView(email,reason){hideNav(true);$("#root").innerHTML=`<div class="ob"><div class="art" style="max-width:220px">${ART}</div><div class="obt"><h1 style="font-size:1.5rem">Chưa mở được bài</h1><p>Em đang đăng nhập: <b>${esc(email)}</b></p><p>${reason} Nhắn Zalo cô (<b>${ZALO}</b>) kèm Gmail ở trên để được mở lại. Nếu em dùng Gmail khác, bấm nút dưới.</p>
+ <button class="gbtn" id="sw">${G_ICON}<span>Đăng nhập Gmail khác</span></button><div class="alt"><a href="${ZALO_URL}" target="_blank" rel="noopener">Mở Zalo cô Huyền</a></div></div></div>`;
  $("#sw").onclick=async()=>{try{await FB.U.signOut(FB.auth)}catch(e){}signIn(true)}}
 async function signIn(){const b=$("#gg")||$("#sw");if(b)b.disabled=true;
  if(WEBVIEW&&$("#gg")){loginView("Em mở link bằng "+(IOS?"Safari":"Chrome")+" theo hướng dẫn ở trên rồi đăng nhập nhé.",true);return}
@@ -259,9 +293,9 @@ function rPlan(){const w=NG.weeks[SEL],ws=wStart(w.w),now=weekNow(),S=sessions(w
  $("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" data-go="home">‹</button><span style="flex:1"></span>${avHTML()}</div></div><main>
  <div class="mhead"><button id="pw">‹ Tuần trước</button><b>Tuần ${w.w}</b><button id="nw">Tuần sau ›</button></div><div class="strip" id="strip">${strip}</div>
  <div class="h2">${esc(w.title)}</div><div class="mut">${fd(ws)} – ${fd(new Date(ws.getTime()+6*864e5))} · ${esc(w.focus)}</div>
- <div class="card flat"><b>💡 Chiến thuật</b><ul>${w.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
- <div class="sect">Lịch học tuần ${w.w}</div><div>${slots}</div>
- <div class="btnrow"><button class="btn" id="send" style="width:100%">📨 Gửi kết quả tuần ${w.w} cho cô</button></div></main>`;
+ <div class="stick"><div class="card flat"><b>💡 Chiến thuật</b><ul>${w.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+ <div class="btnrow"><button class="btn" id="send" style="width:100%">📨 Gửi kết quả tuần ${w.w} cho cô</button></div></div>
+ <div><div class="sect">Lịch học tuần ${w.w}</div>${slots}</div></main>`;
  const st=$("#strip"),on=st.querySelector(".on");if(on)st.scrollLeft=on.offsetLeft-st.clientWidth/2+31;
  st.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{SEL=+b.dataset.sel;render()});
  $("#pw").onclick=()=>{if(SEL>0){SEL--;render()}};$("#nw").onclick=()=>{if(SEL<11){SEL++;render()}};
@@ -323,7 +357,7 @@ function rItem(){const w=NG.weeks[V.w],it=w.items[V.i],id=it.id,st=STEP[id]||1,a
  if(st===2)body=`<div class="mut" style="margin-bottom:6px">Nghe lại và điền từ còn thiếu. Bấm ⏪ 5s để nghe lại đoạn vừa qua; gõ số hay chữ đều được.</div><div class="ts">${ts}</div><div class="btnrow">${kc?`<b style="color:var(--v)">Đúng ${ks.filter((k,j)=>good(kd[j],k)).length}/${ks.length}</b><button class="btn lt sm" id="kre">↺ Làm lại</button><button class="btn sm" data-st="3">③ Lời thoại ›</button>`:`<button class="btn lt" id="hint">💡 ${HINT[id]?"Ẩn":"Gợi ý"} chữ đầu</button><button class="btn" id="kchk">✔ Chấm từ khoá</button>`}</div>`;
  if(st===3)body=`<div class="mut" style="margin-bottom:6px">Từ <mark>tô vàng</mark> là từ khoá. Nghe lại và đọc to theo (shadowing).</div><div class="ts" style="line-height:1.85">${ts}</div><div class="btnrow"><button class="btn lt" id="viB">🇻🇳 ${VI[id]?"Ẩn":"Hiện"} bản dịch</button>${V.i<w.items.length-1?`<button class="btn" id="next">Bài tiếp ›</button>`:`<button class="btn" id="toWeek">Xong tuần ›</button>`}</div>${VI[id]?`<div class="vi">${esc(it.vi)}</div>`:""}<div class="voc">${it.vocab.map(v=>`<span><b>${esc(v[0])}</b> ${esc(v[1])}</span>`).join("")}</div>`;
  $("#root").innerHTML=`<div class="top light"><div class="trow"><button class="back" id="bk">‹</button><div style="flex:1;min-width:0"><div class="mut">Tuần ${w.w} · ${PN[it.part]}</div><b style="font-size:1.05rem">${esc(it.title)}</b></div></div></div><main>
- <div class="card">${player(it.audio)}</div><div class="card"><div class="steps"><button data-st="1" class="${st===1?"on":""}">① Câu hỏi${chk?" ✓":""}</button><button data-st="2" class="${st===2?"on":""}">② Điền từ${kc?" ✓":""}</button><button data-st="3" class="${st===3?"on":""}">③ Lời thoại</button></div>${body}</div></main>`;
+ <div class="card stick">${player(it.audio)}<div class="kbd">Phím tắt: <b>Space</b> nghe/dừng · <b>←</b> lùi 5 giây · <b>A–D</b> chọn đáp án · <b>Enter</b> chấm</div></div><div class="card"><div class="steps"><button data-st="1" class="${st===1?"on":""}">① Câu hỏi${chk?" ✓":""}</button><button data-st="2" class="${st===2?"on":""}">② Điền từ${kc?" ✓":""}</button><button data-st="3" class="${st===3?"on":""}">③ Lời thoại</button></div>${body}</div></main>`;
  bindPlayer();$("#bk").onclick=()=>history.back();
  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{STEP[id]=+b.dataset.st;rItem()});
  document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(chk)return;const [j,k]=b.dataset.o.split(":").map(Number);A[id]=A[id]||{a:{}};A[id].a[j]=k;rItem()});
@@ -339,10 +373,10 @@ function rItem(){const w=NG.weeks[V.w],it=w.items[V.i],id=it.id,st=STEP[id]||1,a
 /* ============ ĐỀ THI THỬ ============ */
 function rMock(){const t=testById(MK.id);if(!t){go({s:"tests"});return}let qn=0;const tot=totQ(t);
  const sec=t.parts.map(pt=>{const partPlayer=pt.audio?`<div class="card" style="background:#F3F1FF;box-shadow:none">${player(pt.audio,MK.sub?{noload:1,label:"Audio "+PS[pt.p]}:{once:true,lock:MK.played[pt.audio],noload:1,label:"Nghe "+PS[pt.p]+" (1 lần)"})}</div>`:"";
-  return `<div class="sect">${PN[pt.p]}</div>${partPlayer}`+pt.blocks.map(bk=>{const from=qn+1;
+  return `<div class="partwrap wide"><div class="pside"><div class="sect">${PN[pt.p]}</div>${partPlayer}</div><div class="pmain">`+pt.blocks.map(bk=>{const from=qn+1;
    const qs=bk.qs.map((q,j)=>{qn++;const key=bk.id+":"+j,sel=MK.a[key];return `<div class="q"><h4>${q.n||qn}. ${esc(q.t)}</h4>${q.o.map((o,k)=>{let c="o";if(MK.sub){if(k===q.a)c+=" ok";else if(k===sel)c+=" no"}else if(sel===k)c+=" sel";return `<button class="${c}" data-mo="${key}:${k}"><i>${"ABCD"[k]}</i><span>${esc(o)}</span></button>`}).join("")}${MK.sub&&q.ex?`<div class="ex">✅ <b>${"ABCD"[q.a]}</b> — ${esc(q.ex)}</div>`:MK.sub?`<div class="ex">✅ Đáp án: <b>${"ABCD"[q.a]}</b></div>`:""}</div>`}).join("");
    const rev=MK.sub?(bk.lines?`<details><summary>📜 Lời thoại</summary><div class="ts" style="line-height:1.8">${linesHTML(bk)}</div><div class="vi">${esc(bk.vi)}</div></details>`:bk.script?`<details><summary>📜 Lời thoại (script)</summary><div class="script">${esc(bk.script)}</div></details>`:""):"";
-   return `<div class="card">${bk.title?`<b>${bk.qs.length>1?`Câu ${from}–${qn}`:`Câu ${from}`}</b> <span class="mut">${esc(String(bk.title).replace(/^Câu [\d–]+ · /,""))}</span>`:""}${bk.audio?`<div style="margin:10px 0 4px">${player(bk.audio,MK.sub?{noload:1}:{once:true,lock:MK.played[bk.audio],noload:1})}</div>`:""}${bk.intro?`<div class="mut">${esc(bk.intro)}</div>`:""}${qs}${rev}</div>`}).join("")}).join("");
+   return `<div class="card">${bk.title?`<b>${bk.qs.length>1?`Câu ${from}–${qn}`:`Câu ${from}`}</b> <span class="mut">${esc(String(bk.title).replace(/^Câu [\d–]+ · /,""))}</span>`:""}${bk.audio?`<div style="margin:10px 0 4px">${player(bk.audio,MK.sub?{noload:1}:{once:true,lock:MK.played[bk.audio],noload:1})}</div>`:""}${bk.intro?`<div class="mut">${esc(bk.intro)}</div>`:""}${qs}${rev}</div>`}).join("")+`</div></div>`}).join("");
  const ans=Object.keys(MK.a).length;let res="";
  if(MK.sub){const r=MK.res,p10=r.s/tot*10;res=`<div class="top" style="text-align:center"><div class="trow"><button class="back" id="mkBack">‹</button><span style="flex:1"></span>${avHTML()}</div><div class="sub" style="margin-top:10px">Kết quả ${esc(t.title)}</div><div class="big" style="margin:6px 0">${r.s}/${tot}</div><div>≈ <b>${p10.toFixed(1)}/10</b> điểm nghe · ${p10>=7.5?"🌟 Vững B1, hướng tới B2":p10>=4?"✅ Đạt mức B1 (từ 4.0)":"⚠️ Chưa đạt B1 – cần ôn thêm"}</div>
   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:14px">${[1,2,3].map(p=>`<div class="tile"><b style="font-size:1.3rem">${r.p[p][0]}/${r.p[p][1]}</b><span>Part ${p}</span></div>`).join("")}</div>
@@ -395,6 +429,15 @@ function rSpeak(){const S=speakSum()||{xp:0,done:0,days:0,last:""};const U="../l
  <div class="card flat" style="margin-top:14px"><b>Nghe xong thì nói</b><div class="mut" style="margin-top:4px">Sau mỗi bài Part 3, em mở <b>20 chủ đề</b> và chọn chủ đề gần nhất, nói 1 phút ý kiến của em về bài vừa nghe. Nghe và nói cùng chủ đề sẽ nhớ từ lâu hơn.</div></div>
  <div class="mut" style="text-align:center;margin:8px 0">Mở phần Nói xong, bấm <b>‹ B1 của em</b> ở góc trên để quay lại đây.</div></main>`;
  try{if(!localStorage.getItem("spk_name"))localStorage.setItem("spk_name",JSON.stringify(USER.name))}catch(e){}}
+/* ============ phím tắt máy tính ============ */
+document.addEventListener("keydown",e=>{if(!USER||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/INPUT|TEXTAREA|SELECT/.test(tg.tagName))return;
+ const k=e.key;
+ if(k===" "){const b=document.querySelector("[data-play]:not([disabled])");if(b&&(V.s==="item"||V.s==="review"||(V.s==="mock"&&MK&&MK.sub))){e.preventDefault();b.click()}return}
+ if(k==="ArrowLeft"&&(V.s==="item"||V.s==="review")){const b=document.querySelector("[data-back]");if(b){e.preventDefault();b.click()}return}
+ const L="abcd".indexOf(k.toLowerCase());
+ if(L>=0&&V.s==="review"){const b=document.querySelector(`[data-ro="${L}"]`);if(b)b.click();return}
+ if(L>=0&&V.s==="item"&&(STEP[NG.weeks[V.w].items[V.i].id]||1)===1){const qs=[...document.querySelectorAll(".q")];const it=NG.weeks[V.w].items[V.i],a=(A[it.id]||{}).a||{};let j=qs.findIndex((q,x)=>a[x]==null);if(j<0)j=qs.length-1;const b=document.querySelector(`[data-o="${j}:${L}"]`);if(b)b.click();return}
+ if(k==="Enter"){const b=$("#chk")||$("#rvChk")||$("#rvNext");if(b){e.preventDefault();b.click()}}});
 /* ============ khởi động ============ */
 (async()=>{try{NG=await (await fetch(BASE+"nghe/data.json?v="+Math.floor(Date.now()/36e5))).json()}catch(e){$("#root").innerHTML='<div class="wait">Không tải được bài nghe. Em kiểm tra mạng rồi tải lại trang nhé.</div>';return}
  if(DEMO){USER={email:"demo@local",name:"Học viên Demo",photo:"",teacher:true};P=loadLocal();const k=new URLSearchParams(location.search).get("key");if(k)await loadReal(k);start();return}
