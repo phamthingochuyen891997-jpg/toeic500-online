@@ -194,7 +194,8 @@ function streak(){const set=new Set(P.days);let n=0;const d=new Date();if(!set.h
 const allItems=()=>NG.weeks.flatMap(w=>w.items);
 function bestMock(id){const m=(P.mocks||{})[id]||[];return m.length?Math.max(...m.map(x=>x.s)):null}
 function allTests(){const own=NG.tests.map(t=>{const L=t.ref!=null?NG.weeks[t.ref].items:t.items;return{id:t.id,n:t.n,title:t.title,note:t.note,week:t.week,real:false,ref:t.ref,parts:[1,2,3].map(p=>({p,blocks:L.filter(x=>x.part===p)}))}});
- const real=(REAL?REAL.tests:(NG.real||[])).map(t=>({...t,real:true,locked:!REAL,parts:t.parts||[]}));return[...own,...real]}
+ const real=(REAL?REAL.tests:(NG.real||[])).map(t=>({...t,real:true,locked:!REAL,parts:t.parts||[]}));
+ const b7=(REAL&&REAL.b7?REAL.b7.filter(t=>t.parts&&t.parts.length):(NG.b7||[]).filter(t=>NG.b7l)).map(t=>({...t,id:"v"+t.sn,n:t.sn,title:`Đề ${t.sn} · 7 VSTEP Tests`,real:true,b7:true,week:null,locked:!REAL,parts:t.parts||[]}));return[...own,...real,...b7]}
 const testById=id=>allTests().find(t=>t.id===id);
 const totQ=t=>t.parts.reduce((s,p)=>s+(p.blocks||[]).reduce((a,b)=>a+b.qs.length,0),0)||35;
 /* ============ đọc: dữ liệu ============ */
@@ -352,11 +353,12 @@ function sendWeek(w){const L=w.items.map(it=>`• ${PS[it.part]} · ${it.title}:
  copyZalo(`🎧 NGHE B1 · TUẦN ${w.w} · ${w.title}\nHọc viên: ${USER.name} (${USER.email})\n${t.length?t.join("\n")+"\n":""}${L.join("\n")}`)}
 function copyZalo(msg){try{navigator.clipboard.writeText(msg).catch(()=>{})}catch(e){}toast("Đã copy – mở Zalo cô, dán rồi gửi nhé");setTimeout(()=>window.open(ZALO_URL,"_blank"),700)}
 /* ============ ĐỀ THI ============ */
-function rTests(){const T=allTests(),row=t=>{const m=(P.mocks||{})[t.id]||[],b=bestMock(t.id),last=m[m.length-1];return `<div class="row" data-test="${t.id}"><div class="ic ${b!=null?"ok":t.real?"r":""}">${t.n}</div><div class="t"><b>${esc(t.title)}</b><span class="mut">Tuần ${t.week} · ${fd(wStart(t.week))}${last?` · lần gần nhất ${last.s}/35`:""}${t.locked?" · 🔒":""}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/35":"›"}</span></div>`};
- const own=T.filter(t=>!t.real),real=T.filter(t=>t.real);
- const ch=[...T].sort((a,b)=>a.week-b.week).map(t=>{const b=bestMock(t.id);return `<div>${b!=null?`<b style="color:var(--navy)">${(b/35*10).toFixed(1)}</b>`:"–"}<i class="${b==null?"e":t.real?"r":""}" style="height:${b!=null?Math.max(6,b/35*90):6}px"></i>${t.real?"T":"Đ"}${t.n}</div>`}).join("");
+function rTests(){const T=allTests(),row=t=>{const m=(P.mocks||{})[t.id]||[],b=bestMock(t.id),last=m[m.length-1];return `<div class="row" data-test="${t.id}"><div class="ic ${b!=null?"ok":t.real?"r":""}">${t.n}</div><div class="t"><b>${esc(t.title)}</b><span class="mut">${t.week!=null?`Tuần ${t.week} · ${fd(wStart(t.week))}`:"Sách 7 VSTEP Tests"}${last?` · lần gần nhất ${last.s}/35`:""}${t.locked?" · 🔒":""}</span></div><span class="sc ${b!=null?"g":""}">${b!=null?b+"/35":"›"}</span></div>`};
+ const own=T.filter(t=>!t.real),real=T.filter(t=>t.real&&!t.b7),b7=T.filter(t=>t.b7);
+ const ch=[...T].filter(t=>t.week!=null).sort((a,b)=>a.week-b.week).map(t=>{const b=bestMock(t.id);return `<div>${b!=null?`<b style="color:var(--navy)">${(b/35*10).toFixed(1)}</b>`:"–"}<i class="${b==null?"e":t.real?"r":""}" style="height:${b!=null?Math.max(6,b/35*90):6}px"></i>${t.real?"T":"Đ"}${t.n}</div>`}).join("");
  $("#root").innerHTML=`<div class="top"><div class="trow"><div class="logo">⫽ B1</div><span style="flex:1"></span>${avHTML()}</div><div class="hi" style="font-size:1.45rem">Ngân hàng đề</div><div class="sub">Đề nghe VSTEP · 35 câu · khoảng 40 phút</div></div>
  <main>${real.length?`<div class="sect">📘 Đề thật · VSTEP Collection <span class="chip b">${real.length} đề</span></div><div class="card">${real.map(row).join("")}<div class="mut" style="margin-top:8px">Trích từ sách VSTEP Collection – 20 Mock Tests (NXB ĐH Sư phạm TP.HCM), chỉ dùng cho lớp của cô.</div></div>`:""}
+ ${b7.length?`<div class="sect">📗 Đề thật · 7 VSTEP Tests (B1–B2–C1) <span class="chip b">${b7.length} đề</span></div><div class="card">${b7.map(row).join("")}<div class="mut" style="margin-top:8px">Câu hỏi và lời thoại lấy từ sách 7 VSTEP Tests; phần âm thanh được đọc bằng giọng máy theo lời thoại của sách.</div></div>`:""}
  <div class="sect">✍️ Đề cô soạn</div><div class="card">${own.map(row).join("")}</div>
  <div class="card"><b>📈 Điểm nghe quy đổi /10</b><div class="chart">${ch}</div><div class="mut">Xếp theo tuần · Đ = đề cô soạn, T = đề thật. B1 cần khoảng 4.0 trở lên.</div></div>
  <div class="card flat"><b>Cách làm đề</b><ul><li>Đeo tai nghe, làm một mạch khoảng 40 phút.</li><li>Mỗi phần chỉ nghe 1 lần, không dừng, không tua.</li><li>Nộp bài xong xem đáp án và lời thoại, ghi lại lỗi sai.</li></ul></div></main>`;
