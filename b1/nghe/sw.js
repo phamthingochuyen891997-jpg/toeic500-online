@@ -1,5 +1,5 @@
 /* B1 của em – service worker: mở nhanh, dùng được khi mạng yếu */
-const V="b1n-v4",CORE=["./","index.html","phong.js?v=6","phong.css?v=5","icon-192.png","icon-512.png","manifest.webmanifest"];
+const V="b1n-v5",CORE=["./","index.html","phong.js?v=7","phong.css?v=5","icon-192.png","icon-512.png","manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin)return;

@@ -21,7 +21,7 @@ function xqType(q){if(q.ty==="ins")return"ins";if(q.ty==="hl")return"hl";const t
  if(/infer|impl|probably|most likely|course/i.test(t))return"inf";
  return"det"}
 const L4="ABCD";
-const rwAll=()=>[...((typeof RD!=="undefined"&&RD&&RD.easy)||[]),...(REAL?[...REAL.tests,...(REAL.b7||[])]:[])];const rwGet=n=>rwAll().find(x=>x.n===n);const tNm=t=>t.sn?`Đề ${t.sn}`:`Đề ${t.n}`;const tSrc=t=>t.src||"VSTEP Collection";
+const rwAll=()=>[...((typeof RD!=="undefined"&&RD&&RD.easy)||[]),...((typeof RD!=="undefined"&&RD&&RD.b1p)||[]),...(REAL?[...REAL.tests,...(REAL.b7||[])]:[])];const rwGet=n=>rwAll().find(x=>x.n===n);const tNm=t=>t.sn?`Đề ${t.sn}`:`Đề ${t.n}`;const tSrc=t=>t.src||"VSTEP Collection";
 let RX=null,RXT=null;
 const rxKey=n=>"b1rx_"+((USER&&USER.email)||"x")+"_"+n;
 function rxSave(){if(!RX||RX.stage!=="room"||RX.sub)return;try{const o={...RX};delete o.rev;localStorage.setItem(rxKey(RX.n),JSON.stringify(o))}catch(e){}}
