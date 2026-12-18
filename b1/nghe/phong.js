@@ -21,25 +21,25 @@ function xqType(q){if(q.ty==="ins")return"ins";if(q.ty==="hl")return"hl";const t
  if(/infer|impl|probably|most likely|course/i.test(t))return"inf";
  return"det"}
 const L4="ABCD";
-const rwAll=()=>REAL?[...REAL.tests,...(REAL.b7||[])]:[];const rwGet=n=>rwAll().find(x=>x.n===n);const tNm=t=>t.sn?`Đề ${t.sn}`:`Đề ${t.n}`;const tSrc=t=>t.src||"VSTEP Collection";
+const rwAll=()=>[...((typeof RD!=="undefined"&&RD&&RD.easy)||[]),...(REAL?[...REAL.tests,...(REAL.b7||[])]:[])];const rwGet=n=>rwAll().find(x=>x.n===n);const tNm=t=>t.sn?`Đề ${t.sn}`:`Đề ${t.n}`;const tSrc=t=>t.src||"VSTEP Collection";
 let RX=null,RXT=null;
 const rxKey=n=>"b1rx_"+((USER&&USER.email)||"x")+"_"+n;
 function rxSave(){if(!RX||RX.stage!=="room"||RX.sub)return;try{const o={...RX};delete o.rev;localStorage.setItem(rxKey(RX.n),JSON.stringify(o))}catch(e){}}
 function rxSaved(n){try{return JSON.parse(localStorage.getItem(rxKey(n))||"null")}catch(e){return null}}
 function rxDrop(n){try{localStorage.removeItem(rxKey(n))}catch(e){}}
-const rxT=()=>REAL&&rwGet(RX.n);
+const rxT=()=>rwGet(RX.n);
 function rxQs(t){const L=[];t.rx.forEach((p,pi)=>p.qs.forEach(q=>L.push({pi,q})));return L}
 function rxFind(t,n){for(let pi=0;pi<t.rx.length;pi++){const q=t.rx[pi].qs.find(x=>x.n===n);if(q)return{pi,q}}return null}
-function openRX(n){if(!REAL){toast("Đề thật chưa mở – cô cần bật mã trên trang giáo viên");return}const t=rwGet(n);if(!t||!t.rx){toast("Đề này chưa có bản tương tác");return}RX={n,stage:"start"};go({s:"rreal"})}
+function openRX(n){const t=rwGet(n);if(!t&&!REAL){toast("Đề thật chưa mở – cô cần bật mã trên trang giáo viên");return}if(!t||!t.rx){toast("Đề này chưa có bản tương tác");return}RX={n,stage:"start"};go({s:"rreal"})}
 function rxStart(mode,only){RX={n:RX.n,stage:"room",mode,a:{},fl:{},h:{},cur:0,qcur:null,t0:Date.now(),sub:false,fs:18,focus:false,view:"p",only:only||null};const t=rxT();if(only){const f=rxFind(t,only[0]);RX.cur=f.pi;RX.qcur=only[0]}else RX.qcur=t.rx[0].qs[0].n;rxSave();rReadReal()}
 function xClose(){clearInterval(RXT);clearInterval(WXT);xPopOff();history.back()}
 /* ---------- màn bắt đầu ---------- */
-function rReadReal(){document.body.classList.add("xopen");const t=RX&&rxT();if(!t||!t.rx){document.body.classList.remove("xopen");go({s:"read"});return}
+function rReadReal(){if(typeof RD!=="undefined"&&!RD){loadRD().then(()=>{if(V.s==="rreal")rReadReal()});return}document.body.classList.add("xopen");const t=RX&&rxT();if(!t||!t.rx){document.body.classList.remove("xopen");go({s:"read"});return}
  if(RX.stage==="start")return rxStartView(t);
  const sv=RX.stage==="room";
  $("#root").innerHTML=`<div class="xr" id="xr">
  <div class="xh"><button class="xback" id="xBk" aria-label="Thoát">‹</button>
-  <div class="xtitle"><small>${tSrc(t)} · Đề thật</small><b>Reading · ${tNm(t)}</b></div>
+  <div class="xtitle"><small>${tSrc(t)}${t.own?" · Đề luyện":" · Đề thật"}</small><b>Reading · ${tNm(t)}</b></div>
   <span class="xmode ${RX.mode==="prac"?"prac":""}">${RX.mode==="prac"?(RX.only?"Làm lại câu sai":"Luyện tập · chấm từng câu"):"Thi thử · 60 phút"}</span>
   <div class="xtools"><button class="xt hm" data-x="fs-" title="Chữ nhỏ hơn">A−</button><button class="xt hm" data-x="fs+" title="Chữ to hơn">A+</button><button class="xt hm ${RX.focus?"on":""}" data-x="focus" title="Chế độ tập trung: làm mờ các đoạn khác">👁</button><button class="xt" data-x="vocab" title="Sổ từ của em">📒<span class="hm">Sổ từ</span></button></div>
   <span class="xclock" id="xClk">⏱</span>${RX.sub?"":`<button class="xsub" id="xSub">${RX.mode==="prac"?"Xem kết quả":"Nộp bài"}</button>`}</div>
@@ -48,9 +48,9 @@ function rReadReal(){document.body.classList.add("xopen");const t=RX&&rxT();if(!
  <div class="xf" id="xF"></div></div>`;
  rxPass();rxRight();rxFoot();rxBind();rxClock()}
 function rxStartView(t){const sv=rxSaved(t.n),hist=((P.mocks||{})["RR"+t.n]||[]).slice(-5);
- $("#root").innerHTML=`<div class="xr xr2"><div class="xh"><button class="xback" id="xBk">‹</button><div class="xtitle"><small>${tSrc(t)} · Đề thật</small><b>Reading · ${tNm(t)}</b></div></div>
+ $("#root").innerHTML=`<div class="xr xr2"><div class="xh"><button class="xback" id="xBk">‹</button><div class="xtitle"><small>${tSrc(t)}${t.own?" · Đề luyện":" · Đề thật"}</small><b>Reading · ${tNm(t)}</b></div></div>
  <div class="xs"><div class="in">
-  <div class="xhero"><small>PHÒNG ĐỌC · ${tSrc(t).toUpperCase()} · ${tNm(t).toUpperCase()}</small><h1>4 bài đọc · 40 câu</h1><p>Đề trong sách ${tSrc(t)}, làm trực tiếp trên trang: tô màu từ khoá, lưu từ mới, đánh dấu câu cần xem lại và xem vị trí đáp án sau khi nộp.</p>
+  <div class="xhero"><small>PHÒNG ĐỌC · ${tSrc(t).toUpperCase()} · ${tNm(t).toUpperCase()}</small><h1>4 bài đọc · 40 câu</h1><p>${t.own?"Đề luyện dạng VSTEP B1, mức dễ hơn đề thật – cô soạn để em làm quen trước":"Đề trong sách "+tSrc(t)}, làm trực tiếp trên trang: tô màu từ khoá, lưu từ mới, đánh dấu câu cần xem lại và xem vị trí đáp án sau khi nộp.</p>
    <div class="chips">${t.rx.map(p=>`<span>Passage ${p.k} · ${p.paras.join(" ").split(/\s+/).length} từ</span>`).join("")}</div></div>
   ${sv&&!sv.sub?`<button class="mc" id="xResume" style="width:100%;margin-top:16px;flex-direction:row;align-items:center;border-color:#D9D3FF"><span class="ic">⏯</span><span style="flex:1"><b style="display:block;color:var(--ink)">Làm tiếp bài đang dở</b>${sv.mode==="prac"?"Luyện tập":"Thi thử"} · đã làm ${Object.keys(sv.a).length}/40 câu</span><em>Tiếp tục ›</em></button>`:""}
   <div class="mcards">
@@ -83,7 +83,7 @@ function rxPass(){const t=rxT(),pi=RX.cur,P=t.rx[pi],M=rxMarks(P),H=(RX.h||{})[p
 function rxVisible(t,pi){return t.rx[pi].qs.filter(q=>!RX.only||RX.only.includes(q.n))}
 function rxCard(q){const ty=xqType(q),a=RX.a[q.n],done=a!=null,prac=RX.mode==="prac",lock=RX.sub||(prac&&done),loc=q.wp||q.hl||q.ty==="ins"||/paragraph \d|lines? \d/.test(q.t);
  const oc=k=>{if(!lock)return a===k?"sel":"";if(k===q.a)return"ok";if(a===k)return"no";return RX.sub?"":"x"};
- let fb="";if(prac&&done&&!RX.sub)fb=a===q.a?`<div class="fb ok">✓ <b>Chính xác!</b> ${esc(XTIP[ty].split(".")[0])}.</div>`:`<div class="fb no">✗ <b>Chưa đúng</b> – đáp án đúng là <b>${L4[q.a]}</b>. ${esc(XTIP[ty])}${loc?`<button data-loc="${q.n}">🔎 Xem trong bài</button>`:""}</div>`;
+ let fb="";if(prac&&done&&!RX.sub)fb=a===q.a?`<div class="fb ok">✓ <b>Chính xác!</b> ${esc(XTIP[ty].split(".")[0])}.</div>`:`<div class="fb no">✗ <b>Chưa đúng</b> – đáp án đúng là <b>${L4[q.a]}</b>. ${q.ex?esc(q.ex)+" ":""}${esc(XTIP[ty])}${loc?`<button data-loc="${q.n}">🔎 Xem trong bài</button>`:""}</div>`;
  return `<div class="qc ${RX.qcur===q.n?"cur":""} ${done?"ans":""}" id="qc${q.n}" data-qc="${q.n}"><div class="qt"><b>${q.n}</b><div style="flex:1"><span class="qtag">${XQT[ty]}</span><div>${esc(q.t)}</div>${q.ins?`<span class="ins">“${esc(q.ins)}”</span>`:""}${q.hl?`<span class="hlq">${esc(q.hl)}</span>`:""}${q.img?`<img class="qimg" src="${q.img}" alt="Hình minh hoạ câu ${q.n}">`:""}</div>
   <div class="qa"><button data-fl="${q.n}" class="${RX.fl[q.n]?"on":""}" title="Đánh dấu xem lại">🚩</button>${loc?`<button data-loc="${q.n}" title="Tìm trong bài">🔎</button>`:""}</div></div>
   <div class="ops">${q.o.map((x,k)=>`<button class="op ${oc(k)}" data-op="${q.n}:${k}"${lock?" disabled":""}><i>${L4[k]}</i><span>${esc(x)}</span></button>`).join("")}</div>${fb}</div>`}
@@ -149,7 +149,7 @@ function rxResult(){const t=rxT(),r=RX.sc||rxScore(t),pct=Math.round(r.s/r.tot*1
  <div class="xdet"><div class="qt" style="display:flex;gap:10px;font-weight:700"><b style="flex:none;width:30px;height:30px;border-radius:10px;background:${a===q.a?"var(--ok)":"var(--no)"};color:#fff;display:grid;place-items:center;font-size:.8rem">${q.n}</b><div><span class="qtag" style="font-size:.66rem;font-weight:800;color:var(--mut);background:#F1F2F8;border-radius:6px;padding:2px 7px">${XQT[ty]}</span><div>${esc(q.t)}</div>${q.ins?`<span class="ins" style="display:block;margin-top:6px;font-style:italic">“${esc(q.ins)}”</span>`:""}${q.img?`<img class="qimg" src="${q.img}" alt="">`:""}</div></div>
   <div class="ops" style="margin-top:10px">${q.o.map((x,k)=>`<div class="op ${k===q.a?"ok":a===k?"no":""}" style="cursor:default"><i>${L4[k]}</i><span>${esc(x)}</span></div>`).join("")}</div>
   <div class="two"><div class="${a===q.a?"ok":""}">Em chọn<b>${a==null?"(bỏ trống)":L4[a]+". "+esc(q.o[a])}</b></div><div class="ok">Đáp án<b>${L4[q.a]}. ${esc(q.o[q.a])}</b></div></div>
-  <div class="tip">💡 <b>Mẹo dạng “${XQT[ty]}”:</b> ${esc(XTIP[ty])}</div>
+  ${q.ex?`<div class="tip" style="background:#EAF7EF">📝 <b>Giải thích:</b> ${esc(q.ex)}</div>`:""}<div class="tip">💡 <b>Mẹo dạng “${XQT[ty]}”:</b> ${esc(XTIP[ty])}</div>
   <div class="rbtn" style="margin-top:10px"><button data-rvp="-1">‹ Câu trước</button>${(q.wp||q.hl||q.ty==="ins"||/paragraph \d|lines? \d/.test(q.t))?`<button class="pri" data-loc="${q.n}">🔎 Xem chỗ cần đọc</button>`:""}<button data-rvp="1">Câu sau ›</button></div></div>`;
  const Q=$("#xQ");
  Q.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>rxGoQ(+b.dataset.rv));
