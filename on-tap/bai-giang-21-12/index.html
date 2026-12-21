@@ -176,6 +176,51 @@ mark.ev{background:#FFF1A8;padding:0 .15em;border-radius:4px}
 .blur{filter:blur(6px);transition:filter .2s}.blur:hover{filter:none}
 @media(max-width:1000px){.p6,.p4{grid-template-columns:1fr}.doc{position:static}.qq .opts{grid-template-columns:1fr}}
 .wug{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.wq{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(34,18,26,.05)}.wq h5{margin:0 0 .4em;font-size:1.02em}.wq h5 small{color:var(--mut);font-weight:600;margin-right:.3em}.wq .opts{grid-template-columns:1fr 1fr;gap:6px}.wq .opt{padding:.4em .6em;font-size:.95em}.wq .ex2{display:none;font-size:.85em;color:#4A3540;margin-top:.4em;font-style:italic}.wq.done .ex2{display:block}@media(max-width:1000px){.wug{grid-template-columns:1fr}}
+#game{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,#8E1652 0%,#4A0C30 55%,#2A0820 100%);color:#fff;border-radius:24px;padding:22px 24px 24px;min-height:560px;box-shadow:0 18px 40px rgba(74,12,48,.25)}
+#game h1{font:700 clamp(40px,6vw,64px)/1.05 Lora,serif;margin:.15em 0 .2em;color:#fff}
+.gbadge{display:inline-block;background:#FFD54A;color:#4A0C30;font-weight:800;border-radius:30px;padding:5px 14px;font-size:.85em;letter-spacing:.04em}
+.gstart,.gend{text-align:center;padding:24px 8px}.gstart p{font-size:1.15em;opacity:.9;margin:.2em 0 1em}
+.gtypes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1.2em}.gtypes span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:6px 14px;font-weight:600}
+.gstart .go{margin-top:4px}.grule{display:inline-block;text-align:left;margin:0 auto 1.4em;padding-left:1.3em;line-height:1.8;font-size:1.05em;opacity:.95}
+.gbtn{font:700 1em Inter,system-ui;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 18px;cursor:pointer;min-height:46px}
+.gbtn:hover{background:rgba(255,255,255,.2)}.gbtn.pri{background:#FFD54A;border-color:#FFD54A;color:#4A0C30}.gbtn.big{font-size:1.25em;padding:14px 34px}
+.gstart .gbtn.big{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.ghead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.gtag{background:#FFD54A;color:#4A0C30;font-weight:800;border-radius:30px;padding:5px 14px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.d{background:#23A26D}.dots i.c{background:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.3)}
+.gcnt{font-weight:700;opacity:.9}
+.gtime{display:flex;align-items:center;gap:12px;margin:16px 0 6px}.gtrack{flex:1;height:14px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
+.gbar{height:100%;width:100%;background:linear-gradient(90deg,#23A26D,#7BD88F);border-radius:10px;transition:width 1s linear}.gbar.hot{background:linear-gradient(90deg,#E2465B,#FF8A72)}
+.gtime b{font-size:2em;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.gq{text-align:center;padding:18px 10px 22px}.gsub{opacity:.8;margin-bottom:10px;font-weight:600}
+.gp{font:700 clamp(30px,4.6vw,52px)/1.15 Lora,serif}.gp.en{font-family:Inter,system-ui;letter-spacing:.01em}.gp.fi{font:600 clamp(24px,3.4vw,38px)/1.3 Inter,system-ui}.gp.fi u{color:#FFD54A;text-decoration:none;border-bottom:4px solid #FFD54A}
+.gls{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:#FFD54A;color:#4A0C30;border:0;border-radius:50%;width:150px;height:150px;font-size:56px;cursor:pointer;box-shadow:0 0 0 12px rgba(255,213,74,.18)}.gls span{font-size:13px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:18px 20px;min-height:92px;color:#fff;font:700 clamp(18px,2.2vw,26px)/1.2 Inter,system-ui;text-align:left;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s,opacity .3s,filter .3s}
+.tile:active{transform:translateY(3px)}.t0{background:#E2465B}.t1{background:#2F7DE1}.t2{background:#E8A317}.t3{background:#23A26D}
+.tile .sh{font-size:1.1em;opacity:.9;width:1.2em;text-align:center}.tile .tk{background:rgba(0,0,0,.2);border-radius:10px;padding:2px 10px;font-size:.8em}
+.tile.dim{opacity:.25;filter:grayscale(.6)}.tile.win{transform:scale(1.03);box-shadow:0 0 0 5px #fff,0 10px 30px rgba(0,0,0,.35);animation:pop .5s}
+.tile .chk{margin-left:auto;background:#fff;color:#23A26D;border-radius:50%;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:.9em}
+@keyframes pop{40%{transform:scale(1.08)}}
+.grev{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.gw{font-size:1.3em}.gw b{color:#FFD54A}.gex{opacity:.92;margin-top:4px;font-style:italic}
+#game .say{position:static;margin:0 4px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer;vertical-align:middle}
+.gaw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.gaw span{font-weight:700;color:#FFD54A}
+#gname{font:16px Inter;border:0;border-radius:12px;padding:10px 14px;min-width:220px;min-height:44px}
+.gaw .chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:30px;padding:6px 12px;cursor:pointer;font:600 .95em Inter;min-height:38px}
+.gwon{margin-top:10px;font-size:1.15em;color:#FFD54A}
+.gnav{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.gnav .sp{flex:1}.gkey{opacity:.6;font-size:.85em}
+.gend .gnav{justify-content:center}
+.lb{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,0,0,.22);border-radius:16px;padding:10px 14px;font-size:.95em}
+.lb>b{color:#FFD54A;margin-right:6px}.lr{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border-radius:30px;padding:4px 12px}.ln{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp{font-weight:800;color:#FFD54A}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:26px 0 10px}
+.pod>div{width:170px;text-align:center}.pn{font-weight:800;font-size:1.2em}.pp{opacity:.85;margin-bottom:8px}
+.pb{border-radius:16px 16px 0 0;font:700 44px Lora,serif;display:flex;align-items:center;justify-content:center;color:#4A0C30}
+.pc1 .pb{height:170px;background:#FFD54A}.pc2 .pb{height:120px;background:#E6E9EE}.pc3 .pb{height:90px;background:#E8A86B}
+.rest{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.rest span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+.cf{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{top:110%;transform:rotate(720deg)}}
+@media(max-width:700px){.tiles{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gstart .gbtn.big,.tile.win{animation:none}.gbar{transition:none}}
 
 .hk tr{cursor:pointer}.hk tr.cov td.a{filter:blur(7px)}
 .qq h5 .tag{margin-right:.5em}
@@ -216,12 +261,9 @@ mark.ev{background:#FFF1A8;padding:0 .15em;border-radius:4px}
   <div class="agenda" id="coverAg"></div>
 </section>
 
-<section class="slide" data-t="20:00" data-n="Khởi động · từ vựng cũ" data-p="tr. 89 · từ Part 6" data-m="5">
+<section class="slide game" data-t="20:00" data-n="Khởi động · Game từ vựng" data-p="tr. 89 · từ Part 6" data-m="5">
   <div class="kick">20:00 · 5 phút · Ôn từ vựng buổi trước · Sách tr. 89 và từ trong bài Part 6</div>
-  <h2>Khởi động · Ai nhanh hơn?</h2>
-  <p style="color:var(--mut);font-size:.92em;margin:.2em 0">Cô đọc nghĩa tiếng Việt → học viên gõ đáp án vào khung chat Meet (A/B/C/D) → bấm đáp án đúng. Bấm 🔊 để cả lớp đọc theo.</p>
-  <div class="sbar" style="margin:.4em 0 .8em"><b id="wuSc" style="color:var(--pk)"></b><span style="flex:1"></span><button class="btn" data-wure>↺ Làm lại</button></div>
-  <div id="wu" class="wug"></div>
+  <div id="game"></div>
 </section>
 
 <section class="slide" data-t="20:05" data-n="Chữa BTVN · Part 6 Mini Test 01" data-p="tr. 92–95" data-m="12">
@@ -414,7 +456,7 @@ const fmt=s=>{const n=Math.abs(s);return (s<0?'−':'')+Math.floor(n/60)+':'+Str
 const paint=()=>{$('#timer').textContent=fmt(tLeft);$('#timer').classList.toggle('over',tLeft<0)};
 const stopT=()=>{clearInterval(tRun);tRun=null;$('#tBtn').textContent='⏱ Bắt đầu'};
 const startT=()=>{if(tRun){stopT();return}tRun=setInterval(()=>{tLeft--;paint()},1000);$('#tBtn').textContent='⏸ Dừng'};
-function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+function go(i){try{gstop()}catch(e){}cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
  document.querySelectorAll('#ag li').forEach((li,k)=>{li.classList.toggle('on',k===cur);li.classList.toggle('done',k<cur)});
  const s=S[cur];$('#stepLbl').textContent=cur?`Bước ${cur}/${S.length-1} · ${s.dataset.t}`:'Mở đầu';$('#bookLbl').textContent='📖 '+s.dataset.p;
  stopT();tLeft=+s.dataset.m*60;paint();$('#stage').scrollTop=0;ls.s('cur',cur);try{speechSynthesis.cancel()}catch(e){}}
@@ -445,12 +487,61 @@ function full(){document.body.classList.toggle('full');try{if(!document.fullscre
 $('#fullBtn').onclick=full;
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);else if(e.key==='f'||e.key==='F')full();else if(e.key==='t'||e.key==='T')startT()});
 
-/* ---------- KHỞI ĐỘNG ---------- */
-let wuA={};try{wuA=JSON.parse(ls.g('wuA')||'{}')}catch(e){}
-function renderWU(){let ok=0,dn=0;$('#wu').innerHTML=D.WU.map((w,i)=>{const a=wuA[i],done=a!==undefined;if(done){dn++;if(a===w.a)ok++}
- return `<div class="wq ${done?'done':''}"><h5><small>${i+1}.</small>${esc(w.vi)}</h5><div class="opts">${w.o.map((o,k)=>{let c='opt';if(done){if(k===w.a)c+=' ok';else if(k===a)c+=' no'}return `<button class="${c}" data-wu="${i}:${k}"><i>${L[k]}</i>${esc(o)}</button>`}).join('')}</div><div class="ex2">${done?`<button class="say" data-say="${esc(w.o[w.a])}">🔊</button> `:''}${esc(w.ex)}</div></div>`}).join('');
- $('#wuSc').textContent=dn?`Lớp đúng ${ok}/${dn} câu`:`${D.WU.length} câu · chưa làm`}
-document.addEventListener('click',e=>{const w=e.target.closest('[data-wu]');if(w){const [i,k]=w.dataset.wu.split(':').map(Number);if(wuA[i]===undefined){wuA[i]=k;ls.s('wuA',JSON.stringify(wuA));renderWU();say(D.WU[i].o[D.WU[i].a],.85)}return}if(e.target.closest('[data-wure]')){wuA={};ls.s('wuA','{}');renderWU()}});
+/* ---------- KHỞI ĐỘNG: GAME ---------- */
+const GQ=[
+ {t:'vi',p:'Thông báo (chính thức, công khai)',o:['announce','apologize','attach','notify'],a:0,w:'announce',m:'thông báo',ex:'We are pleased to announce a new wellness program.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['notice','notify','nullify','notary'],a:1,w:'notify',m:'báo cho (ai) biết',ex:'Oakridge authorities were notified yesterday.'},
+ {t:'en',p:'regarding',o:['về việc, liên quan đến','theo đó, cho phù hợp','sắp tới','có hiệu lực'],a:0,w:'regarding',m:'về việc, liên quan đến',ex:'We received feedback regarding our support team.'},
+ {t:'vi',p:'Được đính kèm',o:['upcoming','attached','effective','announced'],a:1,w:'attached',m:'được đính kèm',ex:'Please see the attached schedule.'},
+ {t:'fi',p:'I need your help with my ______ trip to Osaka.',o:['upcoming','effective','attached','regarding'],a:0,w:'upcoming',m:'sắp tới',ex:'I need your help with my upcoming trip.'},
+ {t:'en',p:'effective (from December 1)',o:['bất tiện','đính kèm','có hiệu lực','xin lỗi'],a:2,w:'effective',m:'có hiệu lực',ex:'The new policy is effective December 1.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['according','accordingly','accordance','accord'],a:1,w:'accordingly',m:'theo đó, cho phù hợp',ex:'Prices will be adjusted accordingly.'},
+ {t:'fi',p:'We ______ for the inconvenience.',o:['announce','notify','apologize','attach'],a:2,w:'apologize',m:'xin lỗi',ex:'We apologize again for the inconvenience.'},
+ {t:'vi',p:'Bất tiện (tính từ)',o:['inconvenience','inconvenient','inconveniently','convenient'],a:1,w:'inconvenient',m:'bất tiện',ex:'This may be inconvenient for early arrivals.'},
+ {t:'fi',p:'Thank you for your ______.',o:['patient','patiently','patients','patience'],a:3,w:'patience',m:'sự kiên nhẫn',ex:'Thank you for your patience.'},
+ {t:'en',p:'warranty',o:['hoá đơn','bảo hành','biên lai','hoàn tiền'],a:1,w:'warranty',m:'bảo hành',ex:'Your blender is still covered by our one-year warranty.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['repayment','requirement','replacement','reimbursement'],a:2,w:'replacement',m:'đồ thay thế',ex:'A replacement will be sent at no cost.'}];
+const TL={vi:'Nghĩa → Từ',en:'Từ → Nghĩa',ls:'Nghe → Chọn từ',fi:'Điền vào câu'},SEC=15,SH=['▲','◆','●','■'];
+let G={i:-1,ph:'start',pts:{},hist:[]};try{G=Object.assign(G,JSON.parse(ls.g('game')||'{}'))}catch(e){}
+let gT=null,gLeft=SEC,AC=null;
+const gsave=()=>ls.s('game',JSON.stringify(G));
+function beep(f,d,t='sine',v=.08){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const chime=()=>{beep(660,.15);setTimeout(()=>beep(880,.15),120);setTimeout(()=>beep(1320,.35),240)};
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=$('#game');const c=['#E2465B','#2F7DE1','#E8A317','#23A26D','#C41F63'];for(let k=0;k<70;k++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=c[k%5];s.style.animationDelay=(Math.random()*.4)+'s';s.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+function rank(){return Object.entries(G.pts).sort((a,b)=>b[1]-a[1])}
+function gstop(){clearInterval(gT);gT=null}
+function gtimer(){gstop();gLeft=SEC;gpaint();gT=setInterval(()=>{gLeft--;gpaint();if(gLeft<=3&&gLeft>0)beep(520,.12,'square',.05);if(gLeft<=0){gstop();beep(220,.4,'sawtooth',.05);greveal()}},1000)}
+function gpaint(){const b=$('#gbar'),n=$('#gnum');if(b){b.style.width=(gLeft/SEC*100)+'%';b.classList.toggle('hot',gLeft<=5)}if(n)n.textContent=gLeft}
+function gstart(){G={i:0,ph:'q',pts:{},hist:[]};gsave();renderWU();gtimer();if(GQ[0].t==='ls')say(GQ[0].w,.8)}
+function greveal(){gstop();G.ph='rev';gsave();renderWU();chime();say(GQ[G.i].w,.85)}
+function gnext(){if(G.i>=GQ.length-1){G.ph='end';gsave();renderWU();chime();confetti();return}G.i++;G.ph='q';gsave();renderWU();gtimer();if(GQ[G.i].t==='ls')setTimeout(()=>say(GQ[G.i].w,.8),300)}
+function gaward(name){name=name.trim();if(!name)return;const bonus=Math.max(0,G.lastLeft||0)*10;G.pts[name]=(G.pts[name]||0)+100+bonus;G.hist.push({i:G.i,n:name,p:100+bonus});gsave();renderWU();confetti()}
+function renderWU(){const box=$('#game');if(!box)return;const r=rank();
+ const board=r.length?`<div class="lb"><b>🏆 Bảng điểm</b>${r.slice(0,5).map(([n,p],k)=>`<div class="lr"><span class="md">${['🥇','🥈','🥉','4','5'][k]}</span><span class="ln">${esc(n)}</span><span class="lp">${p}</span></div>`).join('')}</div>`:'';
+ if(G.ph==='start'){box.innerHTML=`<div class="gstart"><div class="gbadge">⚡ GAME KHỞI ĐỘNG</div><h1>Ai nhanh hơn?</h1><p>12 câu · 4 kiểu câu hỏi · ${SEC} giây mỗi câu</p>
+  <div class="gtypes">${Object.entries(TL).map(([k,v])=>`<span>${{vi:'🇻🇳',en:'🔤',ls:'🎧',fi:'✍️'}[k]} ${v}</span>`).join('')}</div>
+  <ol class="grule"><li>Cô hiện câu hỏi, đồng hồ chạy ${SEC} giây.</li><li>Học viên gõ <b>A, B, C hoặc D</b> vào chat Meet.</li><li>Em <b>đúng và nhanh nhất</b> được <b>100 điểm + thưởng tốc độ</b>.</li></ol>
+  <div class="go"><button class="gbtn pri big" data-g="start">▶ Bắt đầu</button></div></div>`;return}
+ if(G.ph==='end'){const p=r.slice(0,3);box.innerHTML=`<div class="gend"><div class="gbadge">🎉 KẾT QUẢ</div><h1>Bảng vàng khởi động</h1>
+  ${p.length?`<div class="pod">${[1,0,2].filter(k=>p[k]).map(k=>`<div class="pc${k+1}"><div class="pn">${esc(p[k][0])}</div><div class="pp">${p[k][1]} điểm</div><div class="pb">${k+1}</div></div>`).join('')}</div>`:'<p>Chưa ai ghi điểm.</p>'}
+  ${r.length>3?`<div class="rest">${r.slice(3).map(([n,s],k)=>`<span>${k+4}. ${esc(n)} · ${s}</span>`).join('')}</div>`:''}
+  <div class="gnav"><button class="gbtn" data-g="again">↺ Chơi lại</button><button class="gbtn pri" data-go="2">Vào bài: Chữa Part 6 →</button></div></div>`;return}
+ const q=GQ[G.i],rev=G.ph==='rev',won=G.hist.find(h=>h.i===G.i);
+ const prompt=q.t==='ls'?`<button class="gls" data-say="${esc(q.w)}">🔊<span>Bấm để nghe lại</span></button>`:q.t==='fi'?`<div class="gp fi">${esc(q.p).replace('______','<u>______</u>')}</div>`:`<div class="gp ${q.t==='en'?'en':''}">${esc(q.p)}</div>`;
+ box.innerHTML=`<div class="ghead"><span class="gtag">${{vi:'🇻🇳',en:'🔤',ls:'🎧',fi:'✍️'}[q.t]} ${TL[q.t]}</span><div class="dots">${GQ.map((_,k)=>`<i class="${k<G.i?'d':k===G.i?'c':''}"></i>`).join('')}</div><span class="gcnt">Câu ${G.i+1}/${GQ.length}</span></div>
+ <div class="gtime"><div class="gtrack"><div id="gbar" class="gbar"></div></div><b id="gnum">${rev?'✓':gLeft}</b></div>
+ <div class="gq">${q.t==='ls'?`<div class="gsub">${esc(q.p)}</div>`:''}${prompt}</div>
+ <div class="tiles">${q.o.map((o,k)=>`<button class="tile t${k} ${rev?(k===q.a?'win':'dim'):''}" data-g="pick" ${rev?'disabled':''}><span class="sh">${SH[k]}</span><span class="tk">${L[k]}</span><span class="tt">${esc(o)}</span>${rev&&k===q.a?'<span class="chk">✓</span>':''}</button>`).join('')}</div>
+ ${rev?`<div class="grev"><div class="gw"><button class="say" data-say="${esc(q.w)}">🔊</button><b>${esc(q.w)}</b> = ${esc(q.m)}</div><div class="gex">“${esc(q.ex)}” <button class="say" data-say="${esc(q.ex)}">🔊</button></div>
+  ${won?`<div class="gwon">⭐ <b>${esc(won.n)}</b> +${won.p} điểm</div>`:`<div class="gaw"><span>Ai đúng nhanh nhất?</span><input id="gname" placeholder="Gõ tên học viên rồi Enter" autocomplete="off">${r.slice(0,6).map(([n])=>`<button class="chip" data-gn="${esc(n)}">${esc(n)}</button>`).join('')}<button class="gbtn" data-g="addname">+ Cộng điểm</button></div>`}</div>`:''}
+ <div class="gnav">${rev?`<button class="gbtn pri big" data-g="next">${G.i>=GQ.length-1?'🏆 Xem bảng vàng':'Câu tiếp →'}</button>`:`<button class="gbtn" data-g="pause">${gT?'⏸ Dừng giờ':'▶ Chạy giờ'}</button><button class="gbtn pri" data-g="reveal">👀 Hiện đáp án</button>`}<span class="sp"></span><span class="gkey">Phím cách: ${rev?'câu tiếp':'hiện đáp án'}</span></div>
+ ${board}`;
+ if(rev){$('#gbar').style.width='0%'}else gpaint();
+ const inp=$('#gname');if(inp){inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();gaward(inp.value)}})}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){const a=g.dataset.g;
+ if(a==='start'||a==='again')gstart();else if(a==='reveal'){G.lastLeft=gLeft;greveal()}else if(a==='next')gnext();else if(a==='pause'){if(gT)gstop();else gtimer();renderWU()}else if(a==='addname'){gaward(($('#gname')||{}).value||'')}else if(a==='pick'){beep(440,.08)}return}
+ const n=e.target.closest('[data-gn]');if(n)gaward(n.dataset.gn)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(S[cur]&&S[cur].querySelector('#game')&&e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(G.ph==='q'){G.lastLeft=gLeft;greveal()}else if(G.ph==='rev')gnext();else if(G.ph==='start')gstart()}},true);
 renderWU();renderRD('p6');renderRD('p7');renderP3();renderSum();go(cur);
 
 </script>
