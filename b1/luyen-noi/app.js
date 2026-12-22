@@ -336,7 +336,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!LS.g("noIns
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- boot ---------- */
 if(!SR)$("#noSR").hidden=false;
-(async function(){try{D=await (await fetch("data.json?v=8")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
+(async function(){try{D=await (await fetch("data.json?v=9")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
  renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000);pullSync();setInterval(()=>{if(syncDirty)pushSync()},60000)})();

@@ -6,7 +6,7 @@ const when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMon
 const ago=t=>{if(!t)return"–";const h=(Date.now()-t)/36e5;return h<1?"vừa xong":h<24?Math.floor(h)+" giờ trước":Math.floor(h/24)+" ngày trước"};
 const num=s=>{const m=String(s).match(/[\d.]+/);return m?+m[0]:NaN};
 const cls=v=>v>=7?"s-ok":v>=5?"s-mid":"s-bad";
-(async()=>{try{const d=await (await fetch("data.json?v=8")).json();FULL=d;try{FULL.nghe=await (await fetch("nghe/data.json?v=2")).json()}catch(e){FULL.nghe={weeks:[]}}API=(d.api||"").trim();ROSTER=d.roster||[];TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
+(async()=>{try{const d=await (await fetch("data.json?v=9")).json();FULL=d;try{FULL.nghe=await (await fetch("nghe/data.json?v=2")).json()}catch(e){FULL.nghe={weeks:[]}}API=(d.api||"").trim();ROSTER=d.roster||[];TOPICS=d.topics.map(t=>({name:t.name,emo:t.emo,p2:t.tasks.filter(x=>x.k==="p2").map(x=>x.q),p3:t.tasks.filter(x=>x.k==="p3").map(x=>x.q)}))}catch(e){}
  const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(q.get("demo")){DEMO=true;makeDemo();$("#login").hidden=true;$("#dash").hidden=false;$("#demoNote").hidden=false;render();return}
  try{PASS=localStorage.getItem("spk_gvpass")||""}catch(e){}$("#pw").value=PASS;
