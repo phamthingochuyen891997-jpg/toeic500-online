@@ -8,7 +8,7 @@
 </head><body><div class="app">
 
 <section class="scr on" id="s-home">
- <div class="top"><div class="trow"><div><small id="hello">Xin chào 👋</small><h1>Hôm nay mình luyện nói nhé!</h1></div><span class="aib" id="aiBadge" hidden>🤖 AI chấm</span></div></div>
+ <div class="top"><div class="trow"><div><small id="hello">Xin chào 👋</small><h1>Hôm nay mình luyện nói nhé!</h1><button id="adT" type="button" style="margin-top:6px;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;font-weight:700;background:#fff;color:#c41f63;cursor:pointer" title="Đổi bộ bài mẫu">👔 Bài mẫu: người đi làm</button></div><span class="aib" id="aiBadge" hidden>🤖 AI chấm</span></div></div>
  <div class="stats"><div class="stat"><b id="stStreak">0🔥</b><span>Ngày liên tiếp</span></div><div class="stat"><b id="stXP">0</b><span>Điểm XP</span></div><div class="stat"><b id="stDone">0</b><span>Lượt luyện</span></div></div>
  <div class="warn" id="noSR" hidden>⚠️ Trình duyệt này chưa nghe được giọng nói. Mở link bằng <b>Chrome</b> (Android/máy tính) hoặc <b>Safari</b> (iPhone), không mở trong Zalo/Facebook, và cho phép dùng <b>micro</b>.</div>
  <div class="install" id="install" hidden><div>📲 <b>Cài Speak B1 lên màn hình điện thoại</b><br><span id="installTxt"></span></div><button class="pill" id="installBtn" hidden>Cài đặt</button><button class="x" id="installX">✕</button></div>
@@ -108,7 +108,7 @@
 <nav class="nav"><button class="on" data-tab="home"><i>🏠</i>Học</button><button data-tab="hist"><i>📈</i>Lịch sử</button><button data-tab="me"><i>👤</i>Gửi cô</button></nav>
 <div class="toast" id="toast"></div>
 </div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="vs.js?v=13"></script>
 <script src="nghe.js?v=14"></script>
 <script>(function(){var q=new URLSearchParams(location.search);if(q.get("from")==="b1")try{sessionStorage.setItem("b1hub","1")}catch(e){}

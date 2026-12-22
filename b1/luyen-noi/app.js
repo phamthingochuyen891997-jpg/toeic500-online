@@ -1,3 +1,10 @@
+/* Bài mẫu cho người đi làm (mặc định) / học sinh – sinh viên */
+var AD=(function(){try{return localStorage.getItem("b1sp_ad")!=="0"}catch(e){return true}})();
+function applyAd(){if(!AD)return;(D.topics||[]).forEach(function(t){t.tasks.forEach(function(k){if(k.am){k.sm=k.m;k.m=k.am;if(k.avi)k.vi=k.avi}})});
+ if(D.p1&&D.p1.am){D.p1.m=D.p1.am;D.p1.vi=D.p1.avi;if(D.p1.atpl)D.p1.tpl=D.p1.atpl}
+ (D.vstep||[]).forEach(function(v){v.p1.forEach(function(p){p.qs.forEach(function(q){if(q.am)q.m=q.am})})})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#adT");if(!b)return;try{localStorage.setItem("b1sp_ad",AD?"0":"1")}catch(x){}location.reload()});
+function adLbl(){var b=document.getElementById("adT");if(b)b.textContent=AD?"👔 Bài mẫu: người đi làm":"🎓 Bài mẫu: học sinh – SV"}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",adLbl);else adLbl();
 /* Speak B1 · Ms. Ngọc Huyền */
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -336,7 +343,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&!LS.g("noIns
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- boot ---------- */
 if(!SR)$("#noSR").hidden=false;
-(async function(){try{D=await (await fetch("data.json?v=9")).json()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
+(async function(){try{D=await (await fetch("data.json?v=10")).json();applyAd()}catch(e){document.body.innerHTML="<p style='padding:2rem'>Không tải được dữ liệu. Em kiểm tra mạng rồi tải lại trang nhé.</p>";return}
  T=D.topics;AUD=D.aud||{};API=(D.api||"").trim();const q=new URLSearchParams(location.search);if(q.get("api"))API=q.get("api");
  if(API){$("#aiBadge").hidden=false;try{const p=await (await fetch(API+"?action=ping")).json();if(!p.ok)throw 0}catch(e){API="";$("#aiBadge").hidden=true}}
  renderHome();checkBadges();if(!name()&&(D.roster||[]).length)pickName();if(!sessionStorage.getItem("spk_open")){sessionStorage.setItem("spk_open",1);logAct("Mở app","","",null)}flushLogs();setInterval(flushLogs,60000);pullSync();setInterval(()=>{if(syncDirty)pushSync()},60000)})();

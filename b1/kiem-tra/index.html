@@ -99,6 +99,7 @@ Promise.all([fetch('../luyen-noi/nghe/data.json').then(r=>r.json()),fetch('../do
 <script>
 {
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let AD=(()=>{try{return localStorage.getItem('b1sp_ad')!=='0'}catch(e){return true}})();window.__ad=()=>{try{localStorage.setItem('b1sp_ad',AD?'0':'1')}catch(e){}location.reload()};
 let SP=null,player=null,rec=null,recKey=null,chunks=[],tick=null;const RECS={};
 function say(txt){try{player&&player.pause();speechSynthesis.cancel()}catch(e){}
  const h=SP&&SP.aud[txt];if(h){player=new Audio('../luyen-noi/audio/'+h+'.mp3');player.play().catch(()=>{});return}
@@ -121,10 +122,11 @@ const model=(m,vi)=>`<button class="tg" onclick="__tg(this)">👀 Xem câu trả
 const card=h=>`<div class="card">${h}</div>`;
 const qBlock=(key,q,m,vi,lim)=>card(`<div class="sp-q">${SB(q)}<h3>${esc(q)}</h3></div>${recUI(key,lim)}${m?model(m,vi):''}`);
 function page(sub,title,note,html,prev,next){$('#sub').textContent=sub;$('#ttl').textContent=title;$('#note').textContent=note;
- $('#m').innerHTML=html+`<div class="nav">${prev?`<a href="#${prev}">‹ Bài trước</a>`:'<span></span>'}<a href="../luyen-noi/">Mở app Luyện nói</a>${next?`<a href="#${next}">Bài sau ›</a>`:'<span></span>'}</div>`;window.scrollTo(0,0)}
+ $('#m').innerHTML=`<div style="text-align:right;margin:0 0 10px"><button class="tg" style="margin:0" onclick="__ad()">${AD?'👔 Bài mẫu: người đi làm · đổi':'🎓 Bài mẫu: học sinh – SV · đổi'}</button></div>`+html+`<div class="nav">${prev?`<a href="#${prev}">‹ Bài trước</a>`:'<span></span>'}<a href="../luyen-noi/">Mở app Luyện nói</a>${next?`<a href="#${next}">Bài sau ›</a>`:'<span></span>'}</div>`;window.scrollTo(0,0)}
 function order(){return ['s-p1',...SP.topics.map(t=>'s-'+t.id),...SP.mp.map((m,i)=>'s-mp'+i),...SP.vstep.map(v=>'v-'+v.n)]}
 async function renderS(h){try{player&&player.pause()}catch(e){}
- if(!SP){try{SP=await fetch('../luyen-noi/data.json').then(r=>r.json())}catch(e){$('#ttl').textContent='Không tải được bài';return}}
+ if(!SP){try{SP=await fetch('../luyen-noi/data.json?v=10').then(r=>r.json())}catch(e){$('#ttl').textContent='Không tải được bài';return}
+  if(AD){SP.topics.forEach(t=>t.tasks.forEach(k=>{if(k.am){k.m=k.am;if(k.avi)k.vi=k.avi}}));if(SP.p1.am){SP.p1.m=SP.p1.am;SP.p1.vi=SP.p1.avi;SP.p1.tpl=SP.p1.atpl||SP.p1.tpl}SP.vstep.forEach(v=>v.p1.forEach(p=>p.qs.forEach(q=>{if(q.am)q.m=q.am})))}}
  const O=order(),i=O.indexOf(h),prev=O[i-1],next=O[i+1];const N='Bấm 🔊 nghe mẫu · 🎙 ghi âm rồi nghe lại · so với câu trả lời mẫu.';
  if(h==='s-p1'){const P=SP.p1;return page('B1 SPEAKING · PART 1','Giới thiệu bản thân',N,P.qs.map((q,k)=>qBlock('p1-'+k,q,[P.m[k]],[P.vi[k]],30)).join('')+card(`<b>Khung tự giới thiệu</b><p class="mut">${esc(P.tpl)}</p>${recUI('p1-all',60)}`),prev,next)}
  if(h.startsWith('s-mp')){const k=+h.slice(4),M=SP.mp[k];if(!M)return;return page('B1 SPEAKING · PHÁT ÂM',M.name,M.tip,card(`<div class="chips">${M.items.map(p=>`<button onclick="__say(${esc(JSON.stringify(p.join(' – ')))})">🔊 <b>${esc(p[0])}</b> → <b>${esc(p[1])}</b></button>`).join('')}</div>`)+M.sent.map((x,j)=>qBlock('mp'+k+'-'+j,x)).join(''),prev,next)}
