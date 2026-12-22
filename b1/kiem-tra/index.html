@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra bài · B1 của em</title>
+<meta name="theme-color" content="#4B3BCB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--v:#4B3BCB;--v2:#7B6BFF;--soft:#EEEBFF;--bg:#F3F4FA;--ink:#1E2240;--mut:#6B7091;--ok:#14965A;--okb:#E3F5EC;--no:#D33A4E;--nob:#FDE7EA;--key:#FFE36E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{background:linear-gradient(135deg,var(--v2),var(--v));color:#fff;padding:18px 16px 26px;border-radius:0 0 26px 26px}
+.top small{opacity:.85;font-weight:700;font-size:.75rem;letter-spacing:.04em}
+.top h1{margin:4px 0 2px;font-size:1.35rem;line-height:1.25}
+.top p{margin:0;opacity:.9;font-size:.9rem}
+main{max-width:720px;margin:-14px auto 0;padding:0 12px 80px}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px -16px rgba(40,44,90,.45)}
+.pl{display:flex;gap:10px;align-items:center}
+.play{width:54px;height:54px;border-radius:50%;border:0;background:var(--v);color:#fff;font-size:20px;flex:none}
+.bar{flex:1;height:8px;border-radius:9px;background:#E6E7F1;position:relative;cursor:pointer}.bar i{position:absolute;inset:0 auto 0 0;background:var(--v);border-radius:9px}
+.tm{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt{border:1px solid #E3E5F0;background:#fff;border-radius:10px;padding:6px 9px;font-weight:700;font-size:.8rem}
+.q{padding:12px 0;border-top:1px dashed #E3E5F0}.q:first-child{border-top:0;padding-top:0}
+.q h3{margin:0 0 8px;font-size:.98rem;line-height:1.4}.q h3 b{color:var(--v);margin-right:4px}
+.ops{display:grid;gap:6px}
+.op{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid #ECEDF4;background:#fff;border-radius:13px;padding:9px 11px;font-size:.93rem;line-height:1.4;min-height:44px}
+.op i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #B9BDD3;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:800;color:var(--mut)}
+.op.sel{border-color:var(--v);background:#F5F3FF}.op.sel i{background:var(--v);border-color:var(--v);color:#fff}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.no{border-color:var(--no);background:var(--nob)}.op.no i{background:var(--no);border-color:var(--no);color:#fff}
+.ex{margin-top:8px;font-size:.88rem;background:#F7F6FF;border-radius:12px;padding:9px 12px}
+.go{position:sticky;bottom:10px;display:flex;gap:8px;margin-top:6px}
+.btn{flex:1;border:0;border-radius:14px;padding:13px;font-weight:800;background:var(--v);color:#fff;box-shadow:0 8px 18px rgba(75,59,203,.3)}
+.btn.lt{background:#fff;color:var(--v);box-shadow:0 6px 16px -10px rgba(40,44,90,.5)}
+.score{display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--v) calc(var(--p)*1%),#ECEDF4 0);display:grid;place-items:center;flex:none}
+.ring b{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.2rem}
+.scr p{margin:0 0 10px;font:16px/1.7 "Source Serif 4",Georgia,serif}.scr .sp{font:800 .75rem "Plus Jakarta Sans";color:var(--v);display:block}
+.scr .k{background:var(--key);border-radius:4px;padding:0 2px}
+.vi{color:var(--mut);font-size:.9rem;border-top:1px dashed #E3E5F0;padding-top:8px;margin-top:4px}
+.voc{display:flex;flex-wrap:wrap;gap:6px}.voc span{border:1px solid #E3E5F0;border-radius:999px;padding:3px 10px;font-size:.85rem}.voc b{color:var(--v)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.nav a{color:var(--v);font-weight:700;text-decoration:none;padding:8px 4px}
+details summary{font-weight:800;cursor:pointer;padding:4px 0}
+.mut{color:var(--mut);font-size:.85rem}
+</style></head><body>
+<div class="top"><small id="sub">B1 CỦA EM · KIỂM TRA BÀI</small><h1 id="ttl">Đang tải bài…</h1><p id="note">Quét mã QR trên tài liệu để mở đúng bài.</p></div>
+<main id="m"></main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCD',au=$('#au');let NG=null,RD=null,cur=null,ans={},done=false;
+const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const load=k=>{try{return JSON.parse(localStorage.getItem('kt_'+k)||'null')}catch(e){return null}},keep=()=>{try{localStorage.setItem('kt_'+cur.key,JSON.stringify({ans,done}))}catch(e){}};
+function lineHTML(l){const s=(l.s||[]).map(x=>typeof x==='string'?esc(x):`<span class="k">${esc(x.k)}</span>`).join('');return `<p>${l.sp?`<span class="sp">${esc(l.sp)}</span>`:''}${s}</p>`}
+function listeningList(){const L=[];NG.weeks.forEach(w=>w.items.forEach(it=>L.push({it,grp:`Tuần ${w.w} · ${w.title}`})));NG.tests.forEach(t=>(t.items||[]).forEach(it=>L.push({it,grp:t.title})));return L}
+function find(h){
+ if(h.startsWith('n-')){const id=h.slice(2),A=listeningList(),i=A.findIndex(x=>x.it.id===id);if(i<0)return null;const {it,grp}=A[i];
+  return{key:h,kind:'n',sub:'B1 LISTENING · '+grp,title:it.title,audio:'../luyen-noi/'+it.audio,qs:it.qs.map(q=>({t:q.t,o:q.o,a:q.a,ex:q.ex})),script:(it.lines||[]).map(lineHTML).join(''),vi:it.vi,voc:it.vocab||[],prev:A[i-1]&&'n-'+A[i-1].it.id,next:A[i+1]&&'n-'+A[i+1].it.id}}
+ if(h.startsWith('r-')){const i=+h.slice(2),s=RD.sets[i];if(!s)return null;
+  return{key:h,kind:'r',sub:'B1 READING · '+s.code,title:s.title,qs:s.items.map(q=>({t:q.stem,o:q.opts,a:q.ans,ex:q.ex,tip:q.tip})),paras:s.paras,voc:s.vocab||[],prev:RD.sets[i-1]&&'r-'+(i-1),next:RD.sets[i+1]&&'r-'+(i+1)}}
+ if(h.startsWith('e-')){const [n,k]=h.slice(2).split('-').map(Number),T=[...(RD.easy||[]),...(RD.b1p||[])],ti=T.findIndex(x=>x.n===n),t=T[ti];if(!t)return null;const p=t.rx.find(x=>x.k===k);if(!p)return null;
+  const flat=[];T.forEach(tt=>tt.rx.forEach(pp=>flat.push('e-'+tt.n+'-'+pp.k)));const fi=flat.indexOf(h);
+  return{key:h,kind:'r',sub:`B1 READING · Đề ${t.sn} · Passage ${k}`,title:p.title,qs:p.qs.map(q=>({t:q.t,o:q.o,a:q.a,ex:q.ex,n:q.n})),paras:p.paras,voc:[],prev:flat[fi-1],next:flat[fi+1]}}
+ return null}
+function render(){const h=location.hash.slice(1);cur=find(h);window.scrollTo(0,0);au.pause();
+ if(!cur){$('#ttl').textContent='Không tìm thấy bài';$('#note').textContent='Em quét lại mã QR trên tài liệu nhé.';$('#m').innerHTML=`<div class="card"><p>Mã này không khớp bài nào. <a href="../nghe/">Mở app B1 của em</a></p></div>`;return}
+ const sv=load(cur.key)||{};ans=sv.ans||{};done=!!sv.done;
+ $('#sub').textContent=cur.sub;$('#ttl').textContent=cur.title;$('#note').textContent=cur.kind==='n'?'Nghe audio, chọn đáp án, rồi bấm Chấm bài.':'Đọc bài trên giấy, chọn đáp án ở đây, rồi bấm Chấm bài.';
+ const ok=cur.qs.filter((q,i)=>ans[i]===q.a).length;
+ $('#m').innerHTML=`${cur.kind==='n'?`<div class="card"><div class="pl"><button class="play" id="pb" aria-label="Phát">▶</button><div class="bar" id="br"><i id="bi" style="width:0"></i></div><span class="tm" id="tm">0:00</span><button class="rt" id="rt">1×</button></div></div>`:''}
+ ${done?`<div class="card score"><div class="ring" style="--p:${ok/cur.qs.length*100}"><b>${ok}/${cur.qs.length}</b></div><div><b>${ok===cur.qs.length?'Tuyệt vời! Đúng hết 🎉':ok>=cur.qs.length*.6?'Khá tốt – xem lại câu sai nhé':'Em xem giải thích rồi làm lại nhé'}</b><div class="mut">Câu xanh là đáp án đúng, câu đỏ là em chọn sai.</div></div></div>`:''}
+ <div class="card">${cur.qs.map((q,i)=>`<div class="q"><h3><b>${q.n||i+1}.</b>${esc(q.t)}</h3><div class="ops">${q.o.map((o,k)=>{let c='';if(done){if(k===q.a)c='ok';else if(ans[i]===k)c='no'}else if(ans[i]===k)c='sel';return `<button class="op ${c}" data-q="${i}" data-k="${k}" ${done?'disabled':''}><i>${L[k]}</i><span>${esc(o)}</span></button>`}).join('')}</div>${done?`<div class="ex">💡 ${esc(q.ex||'')}${q.tip?`<br><b>Mẹo:</b> ${esc(q.tip)}`:''}</div>`:''}</div>`).join('')}</div>
+ ${done?(cur.kind==='n'?`<div class="card"><details open><summary>📜 Lời thoại (từ khoá tô vàng)</summary><div class="scr">${cur.script}</div>${cur.vi?`<div class="vi">${esc(cur.vi)}</div>`:''}</details></div>`:`<div class="card"><details><summary>📄 Bài đọc</summary><div class="scr">${(cur.paras||[]).map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></div>`):''}
+ ${done&&cur.voc.length?`<div class="card"><b>Từ vựng</b><div class="voc" style="margin-top:8px">${cur.voc.map(v=>`<span><b>${esc(v[0])}</b> · ${esc(v[1])}</span>`).join('')}</div></div>`:''}
+ <div class="go">${done?`<button class="btn lt" id="again">↺ Làm lại</button>`:''}<button class="btn" id="chk" ${done?'hidden':''}>✔ Chấm bài (${Object.keys(ans).length}/${cur.qs.length})</button>${done&&cur.next?`<button class="btn" id="nx">Bài sau ›</button>`:''}</div>
+ <div class="nav">${cur.prev?`<a href="#${cur.prev}">‹ Bài trước</a>`:'<span></span>'}<a href="../nghe/">Mở app B1 của em</a>${cur.next?`<a href="#${cur.next}">Bài sau ›</a>`:'<span></span>'}</div>`;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,k=+b.dataset.k;ans[i]=k;keep();document.querySelectorAll(`.op[data-q="${i}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.k===k));$('#chk').textContent=`✔ Chấm bài (${Object.keys(ans).length}/${cur.qs.length})`});
+ $('#chk').onclick=()=>{done=true;keep();render()};$('#again')&&($('#again').onclick=()=>{ans={};done=false;keep();render()});$('#nx')&&($('#nx').onclick=()=>location.hash=cur.next);
+ if(cur.kind==='n'){au.src=cur.audio;au.playbackRate=1;$('#pb').onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+  $('#rt').onclick=e=>{const r=au.playbackRate===1?.8:au.playbackRate===.8?1.2:1;au.playbackRate=r;e.target.textContent=r+'×'};
+  $('#br').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration}}}
+au.ontimeupdate=()=>{const b=$('#bi'),t=$('#tm');if(b)b.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';if(t)t.textContent=fmt(au.currentTime)+' / '+fmt(au.duration)};
+au.onplay=au.onpause=()=>{const p=$('#pb');if(p)p.textContent=au.paused?'▶':'❚❚'};
+Promise.all([fetch('../luyen-noi/nghe/data.json').then(r=>r.json()),fetch('../doc/data.json').then(r=>r.json())]).then(([a,b])=>{NG=a;RD=b;render();addEventListener('hashchange',render)}).catch(()=>{$('#ttl').textContent='Không tải được bài';$('#note').textContent='Kiểm tra mạng rồi tải lại trang nhé.'});
+}
+</script></body></html>
