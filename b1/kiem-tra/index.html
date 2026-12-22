@@ -42,6 +42,17 @@ main{max-width:720px;margin:-14px auto 0;padding:0 12px 80px}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:4px}.nav a{color:var(--v);font-weight:700;text-decoration:none;padding:8px 4px}
 details summary{font-weight:800;cursor:pointer;padding:4px 0}
 .mut{color:var(--mut);font-size:.85rem}
+.sp-q{display:flex;gap:10px;align-items:flex-start}.sp-q h3{flex:1;margin:0;font-size:1rem}
+.ib{border:0;background:var(--soft);color:var(--v);border-radius:12px;min-width:40px;height:40px;font-size:16px;flex:none}
+.rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rb{border:0;border-radius:999px;padding:9px 16px;font-weight:800;background:#FFE3EA;color:#C2185B}.rb.on{background:#C2185B;color:#fff;animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.75}}.rec audio{height:36px;max-width:100%}
+.tmr{font-variant-numeric:tabular-nums;font-weight:800;color:#C2185B}
+.mdl{margin-top:10px;border-left:4px solid var(--v);background:#F7F6FF;border-radius:0 12px 12px 0;padding:8px 12px}
+.mdl p{margin:0 0 8px;display:flex;gap:8px}.mdl p span{flex:1}.mdl small{display:block;color:var(--mut)}
+.tg{border:1.5px dashed #C9C3F2;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;color:var(--v);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid #E3E5F0;background:#fff;border-radius:999px;padding:5px 11px;font-size:.88rem}.chips b{color:var(--v)}
+.pts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pts span{background:#FFF4CC;border-radius:10px;padding:4px 10px;font-weight:700;font-size:.88rem}
 </style></head><body>
 <div class="top"><small id="sub">B1 CỦA EM · KIỂM TRA BÀI</small><h1 id="ttl">Đang tải bài…</h1><p id="note">Quét mã QR trên tài liệu để mở đúng bài.</p></div>
 <main id="m"></main>
@@ -63,7 +74,7 @@ function find(h){
   const flat=[];T.forEach(tt=>tt.rx.forEach(pp=>flat.push('e-'+tt.n+'-'+pp.k)));const fi=flat.indexOf(h);
   return{key:h,kind:'r',sub:`B1 READING · Đề ${t.sn} · Passage ${k}`,title:p.title,qs:p.qs.map(q=>({t:q.t,o:q.o,a:q.a,ex:q.ex,n:q.n})),paras:p.paras,voc:[],prev:flat[fi-1],next:flat[fi+1]}}
  return null}
-function render(){const h=location.hash.slice(1);cur=find(h);window.scrollTo(0,0);au.pause();
+function render(){const h=location.hash.slice(1);if(/^(s|v)-/.test(h))return renderS(h);cur=find(h);window.scrollTo(0,0);au.pause();
  if(!cur){$('#ttl').textContent='Không tìm thấy bài';$('#note').textContent='Em quét lại mã QR trên tài liệu nhé.';$('#m').innerHTML=`<div class="card"><p>Mã này không khớp bài nào. <a href="../nghe/">Mở app B1 của em</a></p></div>`;return}
  const sv=load(cur.key)||{};ans=sv.ans||{};done=!!sv.done;
  $('#sub').textContent=cur.sub;$('#ttl').textContent=cur.title;$('#note').textContent=cur.kind==='n'?'Nghe audio, chọn đáp án, rồi bấm Chấm bài.':'Đọc bài trên giấy, chọn đáp án ở đây, rồi bấm Chấm bài.';
@@ -83,5 +94,51 @@ function render(){const h=location.hash.slice(1);cur=find(h);window.scrollTo(0,0
 au.ontimeupdate=()=>{const b=$('#bi'),t=$('#tm');if(b)b.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';if(t)t.textContent=fmt(au.currentTime)+' / '+fmt(au.duration)};
 au.onplay=au.onpause=()=>{const p=$('#pb');if(p)p.textContent=au.paused?'▶':'❚❚'};
 Promise.all([fetch('../luyen-noi/nghe/data.json').then(r=>r.json()),fetch('../doc/data.json').then(r=>r.json())]).then(([a,b])=>{NG=a;RD=b;render();addEventListener('hashchange',render)}).catch(()=>{$('#ttl').textContent='Không tải được bài';$('#note').textContent='Kiểm tra mạng rồi tải lại trang nhé.'});
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SP=null,player=null,rec=null,recKey=null,chunks=[],tick=null;const RECS={};
+function say(txt){try{player&&player.pause();speechSynthesis.cancel()}catch(e){}
+ const h=SP&&SP.aud[txt];if(h){player=new Audio('../luyen-noi/audio/'+h+'.mp3');player.play().catch(()=>{});return}
+ try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+window.__say=say;
+const SB=t=>`<button class="ib" onclick="__say(${esc(JSON.stringify(t))})" aria-label="Nghe">🔊</button>`;
+function recUI(key,lim){return `<div class="rec" data-k="${key}" data-l="${lim||0}">${lim>=60?`<button class="tg" style="margin:0" onclick="__prep(this)">⏱ Chuẩn bị 1 phút</button>`:''}<button class="rb" onclick="__rec(this)">🎙 Ghi âm</button><span class="tmr"></span>${RECS[key]?`<audio controls src="${RECS[key]}"></audio>`:''}</div>`}
+window.__prep=b=>{let n=60;b.disabled=true;const iv=setInterval(()=>{b.textContent='⏱ Chuẩn bị: '+n+'s';if(--n<0){clearInterval(iv);b.textContent='⏱ Hết giờ chuẩn bị – nói!';b.parentNode.querySelector('.rb').click()}},1000)};
+window.__rec=async b=>{const box=b.parentNode,key=box.dataset.k,lim=+box.dataset.l;
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);chunks=[];recKey=key;
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{clearInterval(tick);st.getTracks().forEach(x=>x.stop());RECS[key]=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+   b.classList.remove('on');b.textContent='🎙 Ghi lại';const a=box.querySelector('audio')||box.appendChild(document.createElement('audio'));a.controls=true;a.src=RECS[key]};
+  rec.start();b.classList.add('on');b.textContent='⏹ Dừng';let s=0;const tm=box.querySelector('.tmr');tm.textContent='0:00';
+  tick=setInterval(()=>{s++;tm.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+(lim?' / '+Math.floor(lim/60)+':'+String(lim%60).padStart(2,'0'):'');if(lim&&s>=lim)rec.stop()},1000)
+ }catch(e){alert('Em cho phép dùng micro để ghi âm nhé.')}};
+window.__tg=b=>{const m=b.nextElementSibling;m.hidden=!m.hidden;b.textContent=m.hidden?'👀 Xem câu trả lời mẫu':'🙈 Ẩn câu trả lời mẫu'};
+const model=(m,vi)=>`<button class="tg" onclick="__tg(this)">👀 Xem câu trả lời mẫu</button><div class="mdl" hidden>${m.map((x,i)=>`<p>${SB(x)}<span>${esc(x)}${vi&&vi[i]?`<small>${esc(vi[i])}</small>`:''}</span></p>`).join('')}</div>`;
+const card=h=>`<div class="card">${h}</div>`;
+const qBlock=(key,q,m,vi,lim)=>card(`<div class="sp-q">${SB(q)}<h3>${esc(q)}</h3></div>${recUI(key,lim)}${m?model(m,vi):''}`);
+function page(sub,title,note,html,prev,next){$('#sub').textContent=sub;$('#ttl').textContent=title;$('#note').textContent=note;
+ $('#m').innerHTML=html+`<div class="nav">${prev?`<a href="#${prev}">‹ Bài trước</a>`:'<span></span>'}<a href="../luyen-noi/">Mở app Luyện nói</a>${next?`<a href="#${next}">Bài sau ›</a>`:'<span></span>'}</div>`;window.scrollTo(0,0)}
+function order(){return ['s-p1',...SP.topics.map(t=>'s-'+t.id),...SP.mp.map((m,i)=>'s-mp'+i),...SP.vstep.map(v=>'v-'+v.n)]}
+async function renderS(h){try{player&&player.pause()}catch(e){}
+ if(!SP){try{SP=await fetch('../luyen-noi/data.json').then(r=>r.json())}catch(e){$('#ttl').textContent='Không tải được bài';return}}
+ const O=order(),i=O.indexOf(h),prev=O[i-1],next=O[i+1];const N='Bấm 🔊 nghe mẫu · 🎙 ghi âm rồi nghe lại · so với câu trả lời mẫu.';
+ if(h==='s-p1'){const P=SP.p1;return page('B1 SPEAKING · PART 1','Giới thiệu bản thân',N,P.qs.map((q,k)=>qBlock('p1-'+k,q,[P.m[k]],[P.vi[k]],30)).join('')+card(`<b>Khung tự giới thiệu</b><p class="mut">${esc(P.tpl)}</p>${recUI('p1-all',60)}`),prev,next)}
+ if(h.startsWith('s-mp')){const k=+h.slice(4),M=SP.mp[k];if(!M)return;return page('B1 SPEAKING · PHÁT ÂM',M.name,M.tip,card(`<div class="chips">${M.items.map(p=>`<button onclick="__say(${esc(JSON.stringify(p.join(' – ')))})">🔊 <b>${esc(p[0])}</b> → <b>${esc(p[1])}</b></button>`).join('')}</div>`)+M.sent.map((x,j)=>qBlock('mp'+k+'-'+j,x)).join(''),prev,next)}
+ if(h.startsWith('s-')){const T=SP.topics.find(t=>'s-'+t.id===h);if(!T){$('#ttl').textContent='Không tìm thấy bài';return}
+  const ti=SP.topics.indexOf(T)+1;let html=card(`<b>Từ vựng</b><div class="chips" style="margin-top:8px">${T.vocab.map(v=>`<button onclick="__say(${esc(JSON.stringify(v[2]||v[0]))})">🔊 <b>${esc(v[0])}</b> · ${esc(v[1])}</button>`).join('')}</div>`);
+  T.tasks.forEach((k,j)=>{if(k.k==='p3')html+=card(`<div class="sp-q">${SB(k.q)}<h3>🎤 Nói 1 chủ đề: ${esc(k.q)}</h3></div><div class="pts">${(k.pts||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${recUI(T.id+'-'+j,180)}${model(k.m,k.vi)}`);
+   else html+=qBlock(T.id+'-'+j,k.q,k.m,k.vi,45)});
+  return page(`B1 SPEAKING · CHỦ ĐỀ ${ti}`,`${T.emo} ${T.name} – ${T.vi}`,N,html,prev,next)}
+ if(h.startsWith('v-')){const V=SP.vstep.find(v=>'v-'+v.n===h.slice(2)||String(v.n)===h.slice(2));if(!V)return;let html='';
+  V.p1.forEach((pt,a)=>{html+=`<div class="card"><b>Part 1 · ${esc(pt.topic)}</b></div>`;pt.qs.forEach((q,b)=>html+=qBlock(`v${V.n}-1-${a}-${b}`,q.q,q.m,null,30))});
+  const S=V.sol;html+=card(`<b>Part 2 · Thảo luận giải pháp</b><div class="sp-q" style="margin-top:6px">${SB(S.sit)}<h3>${esc(S.sit)}</h3></div><ol>${S.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><p class="mut">Chọn 1 phương án tốt nhất và giải thích vì sao không chọn 2 phương án còn lại (chuẩn bị 1 phút, nói 2 phút).</p>${recUI('v'+V.n+'-2',120)}${model(S.m)}`);
+  const P=V.p3;html+=card(`<b>Part 3 · Phát triển chủ đề</b><div class="sp-q" style="margin-top:6px">${SB(P.topic)}<h3>${esc(P.topic)}</h3></div><div class="pts">${P.ideas.map(x=>`<span>${esc(x)}</span>`).join('')}<span>your own idea</span></div><p class="mut">Chuẩn bị 1 phút, nói 3 phút.</p>${recUI('v'+V.n+'-3',180)}${model(P.m)}<p style="margin-top:10px"><b>Câu hỏi mở rộng</b></p>${P.fu.map((q,c)=>`<div class="sp-q" style="margin:6px 0">${SB(q)}<h3 style="font-weight:600">${esc(q)}</h3></div>${recUI('v'+V.n+'-fu'+c,45)}`).join('')}`);
+  return page('B1 SPEAKING · ĐỀ THI THỬ',`Đề nói VSTEP B1 · Đề ${V.n}`,'Làm như thi thật: bấm giờ, ghi âm, rồi so với bài mẫu.',html,prev,next)}
+}
+window.renderS=renderS;
 }
 </script></body></html>
