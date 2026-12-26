@@ -1,0 +1,32 @@
+# Nói được ngay · Tiếng Anh giao tiếp
+
+App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và người đi làm từ 16 tuổi, trình độ A2 đến B1+. Có 12 chặng, 48 bài, 12 thử thách nói 60 giây, 240 mẫu câu và 24 câu cứu nguy, tất cả có giọng đọc.
+
+## Bật trang
+
+1. Thư mục này chạy sẵn trên GitHub Pages của repo `toeic500-online`.
+2. Trang giáo viên: `quan-ly.html` trong cùng thư mục.
+3. Link học: `https://phamthingochuyen891997-jpg.github.io/toeic500-online/giao-tiep/`
+4. Mở `quan-ly.html`, làm phần **Cài đặt một lần** để tiến độ lưu theo Gmail.
+
+## Cách lưu tiến độ
+
+Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Tiến độ lưu ở Firestore `gt_progress/{email}` và trong máy. Bảng tuần lưu ở `gt_board/{uid}`, chỉ gồm biệt danh và điểm của người tự chọn tham gia. Bản ghi âm chỉ nằm trong máy người học.
+
+## Các tệp
+
+- `index.html`, `app.css`, `app.js`: app học
+- `cloud.js`: đăng nhập và lưu Firebase
+- `data.js`: nội dung bài học
+- `audio/`: giọng đọc, mỗi bài một tệp
+- `quan-ly.html`: giáo viên theo dõi học viên
+- `firestore.rules.txt`: Rules cần dán vào Firebase
+- `sw.js`: mở app khi không có mạng
+
+Khi sửa `app.js`, `app.css`, `cloud.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+
+## Nguồn
+
+Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Be Vietnam Pro (SIL OFL). Nội dung bài học biên soạn riêng cho app.
+
+© Ms. Ngọc Huyền

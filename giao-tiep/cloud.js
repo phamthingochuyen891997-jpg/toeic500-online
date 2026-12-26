@@ -1,0 +1,26 @@
+/* Đăng nhập Google và lưu tiến độ lên Firebase. Không có mạng hoặc chưa đăng nhập thì app vẫn chạy và lưu trên máy. */
+const CLOUD=(()=>{
+  const CFG={apiKey:"AIzaSyACo9wh9u1VZdBKh3cNVfdO7L3qZ_aOIsI",authDomain:"my-english-workspace-cf8d7.firebaseapp.com",projectId:"my-english-workspace-cf8d7",storageBucket:"my-english-workspace-cf8d7.firebasestorage.app",messagingSenderId:"989721870907",appId:"1:989721870907:web:e25d3c69a8e682d399d21e"};
+  const G="https://www.gstatic.com/firebasejs/10.12.2/";
+  let fb=null;
+  async function load(){
+    if(fb)return fb;
+    const get=async n=>{for(let k=0;;k++)try{return await import(G+n+(k?"?r="+k:""))}catch(e){if(k>1){e.code="gt/load";throw e}await new Promise(r=>setTimeout(r,700*(k+1)))}};
+    const [A,U,F]=await Promise.all(["firebase-app.js","firebase-auth.js","firebase-firestore.js"].map(get));
+    const app=A.getApps().length?A.getApp():A.initializeApp(CFG),auth=U.getAuth(app),db=F.getFirestore(app);
+    auth.languageCode="vi";
+    return fb={U,F,auth,db};
+  }
+  const mail=u=>(u&&u.email||"").toLowerCase();
+  const who=u=>u?{mail:mail(u),name:u.displayName||mail(u).split("@")[0],uid:u.uid}:null;
+  return{
+    load,
+    async user(){const f=await load();await f.auth.authStateReady();return who(f.auth.currentUser)},
+    async signIn(){const f=await load(),p=new f.U.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});return who((await f.U.signInWithPopup(f.auth,p)).user)},
+    async signOut(){const f=await load();await f.U.signOut(f.auth)},
+    async pull(me){const f=await load(),x=await f.F.getDoc(f.F.doc(f.db,"gt_progress",me.mail));return x.exists()?JSON.parse(x.data().j):null},
+    async push(me,S,sum){const f=await load();await f.F.setDoc(f.F.doc(f.db,"gt_progress",me.mail),{email:me.mail,name:me.name,j:JSON.stringify(S),...sum,updatedAt:f.F.serverTimestamp()})},
+    async board(me,row){const f=await load(),r=f.F.doc(f.db,"gt_board",me.uid);return row?f.F.setDoc(r,{...row,at:f.F.serverTimestamp()}):f.F.deleteDoc(r)},
+    async top(w){const f=await load(),q=await f.F.getDocs(f.F.query(f.F.collection(f.db,"gt_board"),f.F.where("w","==",w),f.F.limit(200)));return q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.xp-a.xp)}
+  };
+})();

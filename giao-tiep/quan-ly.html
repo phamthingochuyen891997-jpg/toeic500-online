@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Theo dõi học viên · Nói được ngay</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap"><link rel="stylesheet" href="app.css?v=1">
+<style>table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{color:var(--dim);font-weight:700}.sc{overflow-x:auto}.late{color:var(--no);font-weight:700}input{width:100%;min-height:50px;border:2px solid var(--rule);border-radius:14px;background:var(--soft);padding:8px 14px}form{display:grid;gap:12px;max-width:430px}label{font-weight:700;display:grid;gap:4px}.wrap{max-width:980px}ol{padding-left:22px}li{margin:6px 0}td small{color:var(--dim)}</style></head><body>
+<div class="wrap stack"><div class="row sp"><h1>Theo dõi học viên</h1><button id="out" hidden>Đăng xuất</button></div>
+<form id="lf"><p>Đăng nhập bằng tài khoản giáo viên của My English Workspace.</p><label>Email<input id="le" type="email" required autocomplete="username"></label><label>Mật khẩu<input id="lp" type="password" required autocomplete="current-password"></label><button class="go">Đăng nhập</button><p id="lm" class="miss" role="alert"></p></form>
+<section id="ls" class="g" hidden><div class="nums" id="nu"></div><div class="row"><button id="re">Tải lại</button><button id="ma">Chép Gmail các bạn nghỉ từ 3 ngày</button></div><p id="st" role="status"></p><div class="sc"><table hidden><thead><tr><th>Học viên</th><th>Bài</th><th>Câu đã nói</th><th>Chuỗi</th><th>Học gần nhất</th></tr></thead><tbody></tbody></table></div></section>
+<section class="g"><h2>Cài đặt một lần: bật lưu theo Gmail</h2><ol><li>Bấm <b>Chép Rules</b> bên dưới.</li><li>Mở <a target="_blank" rel="noopener" href="https://console.firebase.google.com/project/my-english-workspace-cf8d7/firestore/rules">trang Rules của Firebase</a>, tìm dòng <b>match /ets_students/</b>, đặt con trỏ ngay trước dòng đó rồi dán. Các dòng cũ giữ nguyên.</li><li>Bấm <b>Publish</b>. Nếu hiện lỗi đỏ thì đừng Publish, chụp màn hình gửi Claude.</li></ol><div class="row"><button id="cr">Chép Rules</button><span id="cs" role="status"></span></div><details><summary>Xem Rules</summary><pre class="sc" id="ru" style="font-size:13px"></pre></details></section></div>
+<script src="cloud.js?v=1"></script>
+<script>{
+const $=s=>document.querySelector(s),day=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Ho_Chi_Minh"});let late=[];
+fetch("firestore.rules.txt?v=1").then(r=>r.text()).then(t=>$("#ru").textContent=t);
+const copy=async(t,e,ok)=>{try{await navigator.clipboard.writeText(t);e.textContent=ok}catch(x){e.textContent="Máy không cho chép. Bôi đen rồi chép tay giúp nhé: "+t.slice(0,300)}};
+$("#cr").onclick=()=>copy($("#ru").textContent,$("#cs"),"Đã chép.");
+const cell=(tr,t,s,c)=>{const d=tr.insertCell();d.textContent=t;if(c)d.className=c;if(s){const x=document.createElement("small");x.textContent=s;d.append(document.createElement("br"),x)}};
+async function show(){
+  const f=await CLOUD.load();await f.auth.authStateReady();const u=f.auth.currentUser;if(!u)return;
+  let role;try{role=(await f.F.getDoc(f.F.doc(f.db,"users",u.uid))).data()?.role}catch(e){}
+  if(role!=="teacher"){$("#lm").textContent="Tài khoản "+u.email+" không phải tài khoản giáo viên.";return}
+  $("#lf").hidden=true;$("#ls").hidden=$("#out").hidden=false;$("#st").textContent="Đang tải…";
+  try{const q=await f.F.getDocs(f.F.collection(f.db,"gt_progress")),t=day(),R=q.docs.map(d=>d.data()).sort((a,b)=>(b.last||"").localeCompare(a.last||"")||b.done-a.done),ago=r=>r.last?Math.round((Date.parse(t)-Date.parse(r.last))/864e5):null;
+    late=R.filter(r=>ago(r)>=3).map(r=>r.email);$("#nu").innerHTML=`<div><b>${R.length}</b>học viên</div><div><b>${R.filter(r=>r.last===t).length}</b>học hôm nay</div><div><b>${late.length}</b>nghỉ từ 3 ngày</div>`;
+    const b=$("tbody");b.textContent="";R.forEach(r=>{const tr=b.insertRow(),n=ago(r);cell(tr,r.name||"",r.email);cell(tr,(+r.done||0)+"/60");cell(tr,+r.said||0);cell(tr,n>2?0:(+r.streak||0)+" ngày");cell(tr,n===null?"Chưa học":n===0?"Hôm nay":n===1?"Hôm qua":n+" ngày trước","",n>=3?"late":"")});
+    $("table").hidden=!R.length;$("#st").textContent=R.length?"":"Chưa có học viên nào đăng nhập."}
+  catch(e){$("#st").textContent=e.code==="permission-denied"?"Chưa xem được. Bạn làm phần Cài đặt một lần bên dưới rồi bấm Tải lại.":"Chưa tải được, kiểm tra mạng rồi bấm Tải lại."}}
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lm").textContent="";try{const f=await CLOUD.load();await f.U.signInWithEmailAndPassword(f.auth,$("#le").value.trim(),$("#lp").value);await show()}catch(x){$("#lm").textContent=/credential|password|user/.test(x.code)?"Email hoặc mật khẩu chưa đúng.":"Chưa đăng nhập được, kiểm tra mạng rồi thử lại."}};
+$("#re").onclick=show;$("#ma").onclick=()=>late.length?copy(late.join(", "),$("#st"),"Đã chép "+late.length+" Gmail. Dán vào ô Bcc khi soạn mail nhé."):$("#st").textContent="Không có ai nghỉ từ 3 ngày.";
+$("#out").onclick=async()=>{await CLOUD.signOut();location.reload()};show().catch(()=>{});
+}</script></body></html>

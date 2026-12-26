@@ -1,0 +1,30 @@
+    // ===== Nói được ngay: lộ trình giao tiếp =====
+    function gtMail() {
+      return request.auth.token.email.lower();
+    }
+    function gtOwn(email) {
+      return request.auth != null && request.auth.token.email_verified == true && gtMail() == email;
+    }
+    function gtTeacher() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+    match /gt_progress/{email} {
+      allow get: if gtOwn(email) || gtTeacher();
+      allow list: if gtTeacher();
+      allow create, update: if gtOwn(email)
+        && request.resource.data.email == email
+        && request.resource.data.j is string
+        && request.resource.data.j.size() < 200000;
+      allow delete: if gtOwn(email) || gtTeacher();
+    }
+    match /gt_board/{uid} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['nick', 'w', 'xp', 'at'])
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 20
+        && request.resource.data.w is string && request.resource.data.w.size() == 10
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 20000;
+      allow delete: if gtTeacher() || (request.auth != null && request.auth.uid == uid);
+    }
