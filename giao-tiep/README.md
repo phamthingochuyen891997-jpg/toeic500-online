@@ -1,6 +1,6 @@
 # Nói được ngay · Tiếng Anh giao tiếp
 
-App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và người đi làm từ 16 tuổi, trình độ A2 đến B1+. Có 12 chặng, 48 bài, 12 thử thách nói 60 giây, 240 mẫu câu và 24 câu cứu nguy, tất cả có giọng đọc.
+App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và người đi làm từ 16 tuổi, trình độ A2 đến B1+. Có 12 chặng, 48 bài, 12 thử thách nói 60 giây, 240 mẫu câu 24 câu cứu nguy và 12 cuộc trò chuyện thật, tất cả có giọng đọc.
 
 ## Bật trang
 
@@ -18,12 +18,14 @@ Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Ti
 - `index.html`, `app.css`, `app.js`: app học
 - `cloud.js`: đăng nhập và lưu Firebase
 - `data.js`: nội dung bài học
+- `calls.js`: 12 cuộc trò chuyện thật (giọng đọc: `audio/c1.json` đến `c12.json`)
+- `art.js`: hình nhân vật và bối cảnh
 - `audio/`: giọng đọc, mỗi bài một tệp
 - `quan-ly.html`: giáo viên theo dõi học viên
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
