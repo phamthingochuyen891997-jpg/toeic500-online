@@ -84,6 +84,12 @@ let ac;const ding=(n=[660,990])=>{if(S.set.mute)return;try{ac??=new(window.Audio
 const sndBtns=(f,k)=>`<button data-p="${f}|${k}">${ic("play")}Nghe</button><button data-p="${f}|${k}|1">${ic("slow")}Chậm</button>`;
 app.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){const[f,k,s]=b.dataset.p.split("|");play(f,k,s)}});
 
+/* câu trả lời mẫu: bấm để nghe, có nghĩa tiếng Việt */
+const model=(p,f,k)=>`<button class="mdl" data-p="${f}|${k}">${ic("play")}<span><b lang="en">${esc(p[0])}</b><small>${esc(p[1])}</small></span></button>`;
+/* nút mở mẫu; mẫu nằm ngay trong khối .smp kế tiếp */
+app.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const x=$("#"+b.dataset.m),s=x.hidden;x.hidden=!s;b.setAttribute("aria-expanded",s);b.textContent=s?"Ẩn mẫu":b.dataset.t});
+const opener=(id,t)=>`<button class="mo" data-m="${id}" data-t="${t}" aria-expanded="false" aria-controls="${id}">${t}</button>`;
+
 /* ---------- Nói và chấm ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srBad=false;
 const NAMES=new Set("linh daniel minh nam trang an mai huy paul lan nguyen huyen brown karen oxford hanoi harris diana omar grace".split(" "));
@@ -309,7 +315,7 @@ function lesson(id){
         else{$(".said",m).innerHTML='<span class="miss">Chưa đúng thứ tự.</span> Bấm vào từ để gỡ ra.';play(id,"p"+i)}},true);
     const draw=()=>{$(".tray",m).innerHTML=pick.map(k=>`<button data-k="${k}">${esc(w[k])}</button>`).join("");$$(".bank button",m).forEach(x=>x.classList.toggle("used",pick.includes(+x.dataset.k)));b.disabled=pick.length<w.length};
     m.onclick=e=>{const t=e.target.closest("[data-k]");if(!t||b.dataset.ok)return;const k=+t.dataset.k;pick=pick.includes(k)?pick.filter(x=>x!==k):[...pick,k];$(".said",m).textContent="";draw()}}));
-  st.push((m,f,next)=>{const n=l.s.split("___").length-1;m.innerHTML=`<h2>Biến thành câu của bạn</h2><p>Điền thông tin thật của bạn, hoặc chọn một gợi ý.</p><div class="g">${Array.from({length:n},(_,i)=>`<input type="text" maxlength="60" autocomplete="off" autocapitalize="off" lang="en" aria-label="Chỗ trống ${i+1}" placeholder="Chỗ trống ${i+1}">`).join("")}</div><div class="chips">${l.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div><div class="big"><b lang="en"></b></div><div></div>`;
+  st.push((m,f,next)=>{const n=l.s.split("___").length-1;m.innerHTML=`<h2>Biến thành câu của bạn</h2><p>Điền thông tin thật của bạn, hoặc chọn một gợi ý để có ngay câu mẫu.</p><div class="g">${Array.from({length:n},(_,i)=>`<input type="text" maxlength="60" autocomplete="off" autocapitalize="off" lang="en" aria-label="Chỗ trống ${i+1}" placeholder="Chỗ trống ${i+1}">`).join("")}</div><div class="chips">${l.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div><div class="big"><b lang="en"></b></div><div></div>`;
     const ins=$$("input",m),out=$(".big b",m),box=m.lastChild;const ok=speakFoot(f,next);let t;const draw=()=>{let i=0;out.textContent=l.s.replace(/___/g,()=>ins[i++].value.trim()||"_____");clearTimeout(t);t=setTimeout(()=>{if(box.isConnected){cut();if(ins.every(x=>x.value.trim()))mic(box,out.textContent,ok);else box.innerHTML=""}},350)};
     ins.forEach(x=>x.oninput=draw);$$(".chips button",m).forEach((b,k)=>b.onclick=()=>{const v=n>1?l.o[k].split(", "):[l.o[k]];ins.forEach((x,i)=>x.value=i===n-1?v.slice(i).join(", "):v[i]);draw()});draw()});
   st.push((m,f,next)=>{m.innerHTML=`<h2>Nghe cả đoạn hội thoại</h2><div class="row"><button id="al">${ic("play")}Nghe từ đầu</button><button id="vi" aria-pressed="false">Hiện nghĩa</button></div><div class="chat">${l.d.map((d,i)=>`<button class="ln${i%2?" me":""}" data-l="${i}" lang="en">${esc(d[0])}<small lang="vi" hidden>${esc(d[1])}</small></button>`).join("")}</div>`;
@@ -321,7 +327,7 @@ function lesson(id){
     const d=l.d,shown=k===0?esc(d[i][0]):k===1?gap(d[i][0]):"";
     m.innerHTML=`<div><h2>${r[0]}</h2><p class="dim">${r[1]}</p></div><div class="chat">${i>1?`<div class="ln old" lang="en">${esc(d[i-3][0])}</div><div class="ln me old" lang="en">${esc(d[i-2][0])}</div>`:""}<div class="with">${ART.bust(who)}<button class="ln on" data-p="${id}|d${i-1}" lang="en">${esc(d[i-1][0])}<small lang="vi">${esc(d[i-1][1])}</small></button></div><div class="ln me"><span lang="en">${shown}</span><small lang="vi">${esc(d[i][1])}</small></div></div><div class="row">${k?'<button id="pk">Xem câu mẫu</button>':""}<button data-p="${id}|d${i}">${ic("play")}Nghe câu mẫu</button></div><div></div>`;
     const ok=speakFoot(f,next);if(k)$("#pk").onclick=()=>$(".ln.me:not(.old) span",m).textContent=d[i][0];mic(m.lastChild,d[i][0],ok,k===2);play(id,"d"+(i-1))})));
-  st.push((m,f,next)=>{m.innerHTML=`<h2>Mang ra đời thật</h2><div class="note wi">${em("1f4a1")}<h3>Mẹo nói tự nhiên</h3><p>${esc(l.tip)}</p></div><div class="note sunny wi">${em("1f3af")}<h3>Nhiệm vụ của bạn</h3><p>${esc(l.m)}</p></div><label class="ck"><input type="checkbox" ${S.m[id]?"checked":""}><span>Tôi đã làm nhiệm vụ này</span></label><p class="dim">Chưa làm được ngay thì cứ học xong bài, lúc nào làm rồi mở lại đánh dấu.</p>`;$("input",m).onchange=e=>{if(e.target.checked)S.m[id]=1;else delete S.m[id];save()};confBox(m,"Bây giờ bạn tự tin tới đâu?",v=>after=v);btn(f,"Hoàn thành bài",next)});
+  st.push((m,f,next)=>{m.innerHTML=`<h2>Mang ra đời thật</h2><div class="note wi">${em("1f4a1")}<h3>Mẹo nói tự nhiên</h3><p>${esc(l.tip)}</p></div><div class="note sunny wi">${em("1f3af")}<h3>Nhiệm vụ của bạn</h3><p>${esc(l.m)}</p>${opener("sm","Xem lời mẫu")}</div><div class="note smp" id="sm" hidden><p class="dim">Một cách nói mẫu. Bạn thay bằng chuyện của mình nhé.</p>${model(SAMPLE[a-1].m[b-1],"s"+a,"m"+b)}</div><label class="ck"><input type="checkbox" ${S.m[id]?"checked":""}><span>Tôi đã làm nhiệm vụ này</span></label><p class="dim">Chưa làm được ngay thì cứ học xong bài, lúc nào làm rồi mở lại đánh dấu.</p>`;$("input",m).onchange=e=>{if(e.target.checked)S.m[id]=1;else delete S.m[id];save()};confBox(m,"Bây giờ bạn tự tin tới đâu?",v=>after=v);btn(f,"Hoàn thành bài",next)});
   const old=won();
   session(st,{id,end(){
     const n=S.said-said0;S.done[id]={at:Date.now(),b:before||S.done[id]?.b||0,a:after||S.done[id]?.a||0};
@@ -347,7 +353,7 @@ async function brag(b,who,a,text){
 function challenge(id){
   const{u,a}=get(id),c=u.ch;tint(a);pack(id).catch(()=>{});let n=0;const said0=S.said,old=won(),wasOn=stamps()[a-1];
   const talk=(title,sub,keep)=>(m,f,next)=>{
-    m.innerHTML=`<div><h2>${title}</h2><p>${sub}</p></div><div class="note"><b>${esc(c.s)}</b></div><div class="g" style="gap:0">${c.c.map(x=>`<label class="ck"><input type="checkbox"><span>${esc(x)}</span></label>`).join("")}</div><div class="mic"><button aria-label="Ghi âm">${ic("mic")}</button><div class="said" style="font-variant-numeric:tabular-nums">60 giây</div><p class="dim">Bấm để ghi âm</p></div><div></div>`;
+    m.innerHTML=`<div><h2>${title}</h2><p>${sub}</p></div><div class="note"><b>${esc(c.s)}</b></div><div class="g" style="gap:0">${c.c.map((x,i)=>`<div class="idea"><label class="ck"><input type="checkbox"><span>${esc(x)}</span></label>${opener("h"+i,"Mẫu")}<div class="smp" id="h${i}" hidden>${model(SAMPLE[a-1].h[i],"s"+a,"h"+i)}</div></div>`).join("")}</div>${opener("full","Xem cả bài nói mẫu")}<div class="note smp" id="full" hidden><div class="row">${sndBtns(id,"c")}</div><p lang="en" style="line-height:1.7">${esc(c.a)}</p></div><div class="mic"><button aria-label="Ghi âm">${ic("mic")}</button><div class="said" style="font-variant-numeric:tabular-nums">60 giây</div><p class="dim">Bấm để ghi âm</p></div><div></div>`;
     const b=$(".mic button",m),t=$(".said",m),p=$(".mic p",m),ok=speakFoot(f,next);let iv;
     b.onclick=async()=>{if(live){cut();return}hush();let stop;p.textContent="Đang mở micro…";b.disabled=true;
       try{stop=await record(bl=>{clearInterval(iv);b.classList.remove("live");b.innerHTML=ic("mic");p.textContent="Nghe lại và đánh dấu những ý bạn đã nói. Bấm micro để ghi lại.";m.lastChild.innerHTML=`<audio controls src="${URL.createObjectURL(bl)}"></audio>`;if(keep)vput(a,bl);n++;S.said+=5;save();ok()})}
@@ -355,7 +361,7 @@ function challenge(id){
       b.disabled=false;if(!m.isConnected){stop(true);return}
       let s=60;b.classList.add("live");b.innerHTML=ic("stop");p.textContent="Đang ghi. Bấm để dừng.";t.textContent="60 giây";const end=()=>{clearInterval(iv);stop(!m.isConnected)};live=end;iv=setInterval(()=>{t.textContent=--s+" giây";if(s<=0)cut()},1000)}};
   session([
-    talk("Lần 1: cứ nói thử","Nhìn 5 ý bên dưới rồi nói theo cách của bạn. Vấp cũng không sao."),
+    talk("Lần 1: cứ nói thử","Nhìn 5 ý bên dưới rồi nói theo cách của bạn. Bí ý nào thì bấm Mẫu ở ý đó."),
     (m,f,next)=>{m.innerHTML=`<h2>Nghe một cách nói</h2><p>Để ý những câu bạn có thể mượn cho lần sau.</p><div class="row">${sndBtns(id,"c")}</div><div class="note" lang="en" style="font-size:18px;line-height:1.75">${esc(c.a)}</div>`;btn(f,"Tôi nói lại lần 2",next);play(id,"c")},
     talk("Lần 2: nói lại hay hơn","Mượn vài câu vừa nghe. Bản này được giữ trong máy để sau này bạn nghe mình tiến bộ.",true)],
     {id,end(){S.done[id]={at:Date.now()};mark("l");const on=stamps()[a-1]&&!wasOn;finish(old,30,{t:on?"Đóng dấu hộ chiếu":"Xong thử thách",can:on?`Xong chặng ${a}: ${u.t}`:c.s,n:S.said-said0,a,extra:on?`<div class="pass" style="grid-template-columns:1fr"><div class="on"><i style="width:120px;height:120px">${em(ART.STAMP[a-1])}</i></div></div>`:""})}})}
@@ -376,12 +382,12 @@ function talk(a){
   const C=CALLS[a-1],f="c"+a,who=a-1,name=C.w.split(",")[0],old=won(),said0=S.said,log=[];tint(a);pack(f).catch(()=>{});let i=0;
   app.className="";app.innerHTML=`<div class="ses talkp"><div class="bar"><button aria-label="Thoát cuộc trò chuyện">${ic("x")}</button><div class="seg">${C.l.map(()=>"<i></i>").join("")}</div></div><main class="main" tabindex="-1"></main><div class="foot"></div></div>`;scrollTo(0,0);
   const page=$(".talkp"),m=$(".main"),ft=$(".foot");$(".bar button").onclick=()=>go(route.from||"hoc");
-  m.innerHTML=`<div class="card">${ART.scene(a)}<div class="big"><p>${esc(DATA[a-1].t)}</p><b>Nói chuyện với ${esc(C.w)}</b><p>${esc(C.s)}</p></div></div><ul class="tips"><li>${ic("mic")}<span>Trả lời theo ý bạn. Không có đáp án đúng sai.</span></li><li>${ic("bulb")}<span>Bí thì bấm <b>Gợi ý</b>. Nghe chưa kịp thì nói <b lang="en">“Sorry, could you say that again?”</b>, ${esc(name)} sẽ nói chậm lại.</span></li></ul>`;
+  m.innerHTML=`<div class="card">${ART.scene(a)}<div class="big"><p>${esc(DATA[a-1].t)}</p><b>Nói chuyện với ${esc(C.w)}</b><p>${esc(C.s)}</p></div></div><ul class="tips"><li>${ic("mic")}<span>Trả lời theo ý bạn. Không có đáp án đúng sai.</span></li><li>${ic("bulb")}<span>Bí ý thì bấm <b>Gợi ý</b>, bí câu thì bấm <b>Câu mẫu</b>. Nghe chưa kịp thì nói <b lang="en">“Sorry, could you say that again?”</b>, ${esc(name)} sẽ nói chậm lại.</span></li></ul>`;
   btn(ft,"Tôi sẵn sàng",()=>turn());
   function turn(){
     cut();hush();const[q,vi,hint,sa,sb]=C.l[i],L=log[i]={txt:"",help:0};$$(".bar .seg i",page).forEach((x,k)=>x.className=k<i?"on":k===i?"now":"");
     m.innerHTML=`<div class="stage talkst">${ART.scene(a)}</div><button class="ln on qt" lang="en" aria-label="Hiện chữ">${ic("eye")}<span>Hiện chữ</span></button><div class="hint" hidden></div><div class="mic"><button aria-label="Bấm để trả lời">${ic("mic")}</button><div class="said" aria-live="polite"></div><p class="dim"></p></div>`;
-    ft.innerHTML=`<div class="row tri"><button id="ag">${ic("slow")}Nghe chậm</button><button id="hi">${ic("bulb")}Gợi ý</button></div><button class="txt" id="sk">Tôi đã trả lời, nói tiếp</button>`;scrollTo(0,0);
+    ft.innerHTML=`<div class="row tri"><button id="ag">${ic("slow")}Nghe chậm</button><button id="hi">${ic("bulb")}Gợi ý</button><button id="sm">${ic("chat")}Câu mẫu</button></div><button class="txt" id="sk">Tôi đã trả lời, nói tiếp</button>`;scrollTo(0,0);
     const here=()=>m.isConnected&&log[i]===L&&!!$(".mic",m),b=$(".mic button",m),out=$(".said",m),msg=$(".mic p",m),st=$(".talkst",m);let over=false;
     const say=async slow=>{cut();msg.textContent=`${name} đang nói…`;st.classList.add("talking");const ok=await play(f,"q"+i,slow);if(!here())return false;st.classList.remove("talking");if(!live)msg.textContent="Tới lượt bạn. Bấm micro để trả lời.";return ok};
     const next=()=>{if(over)return;over=true;cut();hush();i++;i<C.l.length?turn():bye()};
@@ -400,14 +406,17 @@ function talk(a){
     b.onclick=()=>{if(live){cut();return}hush();st.classList.remove("talking");SR&&!srBad?hear(false):rec()};
     $(".qt",m).onclick=e=>{const t=e.currentTarget;t.innerHTML=`${esc(q)}<small lang="vi">${esc(vi)}</small>`;t.onclick=()=>say()};
     $("#ag").onclick=()=>say(true);$("#sk").onclick=next;
-    $("#hi").onclick=e=>{const h=$(".hint",m);h.hidden=false;L.help++;if(L.help===1){h.innerHTML=`<b>Ý cần nói:</b> ${esc(hint)}`;e.currentTarget.innerHTML=ic("bulb")+"Câu mẫu"}else{h.innerHTML=`<b>Ý cần nói:</b> ${esc(hint)}<br><b>Bạn có thể nói:</b> <span lang="en">${esc(sa)}</span>`;cut();hush();st.classList.remove("talking");play(f,"a"+i);msg.textContent="Tới lượt bạn. Bấm micro để trả lời."}};
+    /* gợi ý chỉ cho biết ý cần nói; câu mẫu hiện hai cách trả lời kèm nghĩa */
+    const tip=(h,x)=>{h.hidden=false;h.innerHTML=`<b>Ý cần nói:</b> ${esc(hint)}${x}`;h.scrollIntoView({block:"nearest"})};
+    $("#hi").onclick=()=>{L.help=Math.max(L.help,1);if($(".hint .mdl",m))return;tip($(".hint",m),"")};
+    $("#sm").onclick=()=>{L.help=2;const v=SAMPLE[a-1].a[i];tip($(".hint",m),`<div class="smp">${model([sa,v[0]],f,"a"+i)}${model([sb,v[1]],f,"b"+i)}</div>`);cut();st.classList.remove("talking");play(f,"a"+i);msg.textContent="Nói theo một câu mẫu, hoặc đổi thành chuyện của bạn."};
     /* máy Android tự mở micro sau câu hỏi; iPhone thường chặn nên để người học bấm */
     say().then(ok=>{if(ok&&here()&&!live&&!over&&SR&&!srBad&&!IOS&&i>0)hear(true)})}
   async function bye(){
     $$(".bar .seg i",page).forEach(x=>x.className="on");m.innerHTML=`<div class="stage talkst talking">${ART.scene(a)}</div><div class="ln on qt" lang="en">${esc(C.e[0])}<small lang="vi">${esc(C.e[1])}</small></div>`;btn(ft,"Xem lại cuộc trò chuyện",report);await play(f,"e");$(".talkst",m)?.classList.remove("talking")}
   function report(){
     cut();hush();const w=log.reduce((n,x)=>n+norm(x.txt).length,0),alone=log.filter(x=>x.help<2&&(x.txt||x.url)).length,ans=log.filter(x=>x.txt||x.url).length;
-    m.innerHTML=`<h1>Bạn vừa nói chuyện với ${esc(name)}</h1><div class="nums"><div><b>${ans}/6</b>lượt máy nghe được</div><div><b>${alone}</b>lượt không cần câu mẫu</div><div><b>${w||"–"}</b>từ bạn đã nói</div></div><p class="dim">So câu của bạn với hai cách nói khác. Bấm để nghe.</p>${C.l.map((x,k)=>`<section class="chat turn"><button class="ln" lang="en" data-p="${f}|q${k}">${esc(x[0])}<small lang="vi">${esc(x[1])}</small></button>${log[k].txt?`<div class="ln me" lang="en">${esc(log[k].txt)}${norm(log[k].txt).length<4?'<small lang="vi">Hơi ngắn. Lần sau thêm một chi tiết nữa nhé.</small>':""}</div>`:log[k].url?`<audio controls src="${log[k].url}"></audio>`:""}<div class="alt"><button lang="en" data-p="${f}|a${k}">${ic("play")}<span>${esc(x[3])}</span></button><button lang="en" data-p="${f}|b${k}">${ic("play")}<span>${esc(x[4])}</span></button></div></section>`).join("")}`;scrollTo(0,0);
+    m.innerHTML=`<h1>Bạn vừa nói chuyện với ${esc(name)}</h1><div class="nums"><div><b>${ans}/6</b>lượt máy nghe được</div><div><b>${alone}</b>lượt không cần câu mẫu</div><div><b>${w||"–"}</b>từ bạn đã nói</div></div><p class="dim">So câu của bạn với hai câu trả lời mẫu. Bấm để nghe.</p>${C.l.map((x,k)=>`<section class="chat turn"><button class="ln" lang="en" data-p="${f}|q${k}">${esc(x[0])}<small lang="vi">${esc(x[1])}</small></button>${log[k].txt?`<div class="ln me" lang="en">${esc(log[k].txt)}${norm(log[k].txt).length<4?'<small lang="vi">Hơi ngắn. Lần sau thêm một chi tiết nữa nhé.</small>':""}</div>`:log[k].url?`<audio controls src="${log[k].url}"></audio>`:""}<div class="smp">${[0,1].map(z=>model([x[3+z],SAMPLE[a-1].a[k][z]],f,"ab"[z]+k)).join("")}</div></section>`).join("")}`;scrollTo(0,0);
     btn(ft,"Hoàn thành",()=>{S.c[a]=(S.c[a]||0)+1;mark("t");finish(old,15+(S.said-said0),{t:"Nói chuyện thật, không nhìn chữ",can:`Xong một cuộc trò chuyện với ${name}`,n:S.said-said0,a})})}}
 
 /* ---------- Nghe và nhại theo, không cần chạm máy ---------- */
@@ -430,7 +439,7 @@ function reflex(){
     m.innerHTML=`<p class="dim">Câu ${n+1}/${q.length}, ${esc(l.t)}</p><div class="with">${ART.bust(ART.partner(a,b))}<button class="ln on" lang="en" data-p="${id}|d${i}">${esc(x[0])}</button></div><div class="note"><small class="dim">Đáp lại ý này bằng tiếng Anh</small><p><b>${esc(y[1])}</b></p></div><div class="clock" aria-hidden="true"><i></i></div><div class="g" id="an"></div><div></div>`;
     const bar=$(".clock",m),stop=()=>{clearTimeout(t);bar.classList.add("held")};
     const reveal=late=>{if(shown||!m.isConnected||!bar.isConnected)return;shown=true;stop();$("#an").innerHTML=`<h2 lang="en">${esc(y[0])}</h2><div class="row">${sndBtns(id,"d"+(i+1))}</div>`;f.innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="n0" style="flex:1">Còn chậm</button><button id="n1" class="go" style="flex:1">Bật ra được</button></div>`;$("#n0").onclick=next;$("#n1").onclick=()=>{fast++;S.fx++;save();next()};if(late){toast("Hết giờ. Nghe câu mẫu rồi nói theo nhé.");play(id,"d"+(i+1))}};
-    mic(m.lastChild,y[0],()=>reveal(),true);$(".mic button",m).addEventListener("click",stop,true);btn(f,"Xem câu mẫu",()=>{cut();reveal();play(id,"d"+(i+1))});
+    mic(m.lastChild,y[0],()=>reveal(),true);$(".mic button",m).addEventListener("click",stop,true);btn(f,"Xem câu trả lời mẫu",()=>{cut();reveal();play(id,"d"+(i+1))});
     play(id,"d"+i).then(()=>{if(shown||!bar.isConnected||bar.classList.contains("held")||live)return;bar.classList.add("run");t=setTimeout(()=>{if(!live)reveal(true)},6000)})}),
     {back:"on",end(){mark("t");finish(old,q.length+(S.said-said0),{t:"Luyện phản xạ xong",can:`Bật ra ngay ${fast} trên ${q.length} câu`,n:S.said-said0,a:7})}})}
 
