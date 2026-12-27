@@ -28,3 +28,27 @@
         && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 20000;
       allow delete: if gtTeacher() || (request.auth != null && request.auth.uid == uid);
     }
+    match /gt_voice/{id} {
+      allow read: if (request.auth != null && gtOwn(resource.data.email)) || gtTeacher();
+      allow create, update: if request.auth != null && gtOwn(request.resource.data.email)
+        && id.matches(request.auth.uid + '_[0-2]')
+        && request.resource.data.keys().hasOnly(['email', 'name', 'q', 't', 'at', 'sec', 'cm'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.q is string && request.resource.data.q.size() <= 20
+        && request.resource.data.t is string && request.resource.data.t.size() <= 200
+        && request.resource.data.at is int
+        && request.resource.data.cm == '';
+      allow update: if gtTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cm', 'ca'])
+        && request.resource.data.cm is string && request.resource.data.cm.size() <= 1000;
+      allow delete: if (request.auth != null && gtOwn(resource.data.email)) || gtTeacher();
+    }
+    match /gt_sound/{id} {
+      allow read: if (request.auth != null && gtOwn(resource.data.email)) || gtTeacher();
+      allow create, update: if request.auth != null && gtOwn(request.resource.data.email)
+        && id.matches(request.auth.uid + '_[0-2]')
+        && request.resource.data.keys().hasOnly(['email', 'a', 'type'])
+        && request.resource.data.a is string && request.resource.data.a.size() < 900000
+        && request.resource.data.type is string && request.resource.data.type.size() <= 60;
+      allow delete: if (request.auth != null && gtOwn(resource.data.email)) || gtTeacher();
+    }

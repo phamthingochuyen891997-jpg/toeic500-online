@@ -11,7 +11,7 @@ App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và n
 
 ## Cách lưu tiến độ
 
-Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, không cần kích hoạt. Tiến độ lưu ở Firestore `gt_progress/{email}` và trong máy. Bảng tuần lưu ở `gt_board/{uid}`, chỉ gồm biệt danh và điểm của người tự chọn tham gia. Bản ghi âm chỉ nằm trong máy người học.
+Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, không cần kích hoạt. Tiến độ lưu ở Firestore `gt_progress/{email}` và trong máy. Bảng tuần lưu ở `gt_board/{uid}`, chỉ gồm biệt danh và điểm của người tự chọn tham gia. Bản ghi âm chỉ nằm trong máy người học, trừ khi học viên bấm "Gửi cô nghe và góp ý" và đồng ý gửi: khi đó tên bài và lời góp ý nằm ở `gt_voice/{uid}_{0..2}`, âm thanh ở `gt_sound` cùng mã (mỗi người tối đa 3 bài). Nút gửi tự ẩn khi Rules chưa có hai đoạn này.
 
 ## Các tệp
 
@@ -26,7 +26,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `jobs.js`: gói tình huống theo nghề (giọng đọc: `audio/c111.json` đến `c133.json`)
 - `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
 - `clips.js`: mốc giờ các đoạn để nhại theo trong video. Video chưa có mốc thì người học tự chọn câu.
-- `stress.js`, `pitch.js`: bài trọng âm, ngữ điệu và phần đo cao độ giọng trong máy (giọng đọc: `audio/st.json`, `audio/nd.json`)
+- `stress.js`, `pitch.js`: bài trọng âm, ngữ điệu và phần đo cao độ giọng, đếm âm tiết cho mức nói theo tháng, đều tính trong máy (giọng đọc: `audio/st.json`, `audio/nd.json`)
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào

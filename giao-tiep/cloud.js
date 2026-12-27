@@ -21,6 +21,13 @@ const CLOUD=(()=>{
     async pull(me){const f=await load(),x=await f.F.getDoc(f.F.doc(f.db,"gt_progress",me.mail));return x.exists()?JSON.parse(x.data().j):null},
     async push(me,S,sum){const f=await load();await f.F.setDoc(f.F.doc(f.db,"gt_progress",me.mail),{email:me.mail,name:me.name,j:JSON.stringify(S),...sum,updatedAt:f.F.serverTimestamp()})},
     async board(me,row){const f=await load(),r=f.F.doc(f.db,"gt_board",me.uid);return row?f.F.setDoc(r,{...row,at:f.F.serverTimestamp()}):f.F.deleteDoc(r)},
+    /* bài nói gửi cô: gt_voice giữ tên bài và lời góp ý, gt_sound giữ âm thanh, cùng một mã. Mỗi người tối đa 3 chỗ */
+    async voices(me){const f=await load(),q=await f.F.getDocs(f.F.query(f.F.collection(f.db,"gt_voice"),f.F.where("email","==",me.mail)));return q.docs.map(d=>({id:d.id,...d.data()}))},
+    async sendVoice(me,n,row,a,type){const f=await load(),id=me.uid+"_"+n,b=f.F.writeBatch(f.db);b.set(f.F.doc(f.db,"gt_voice",id),{email:me.mail,name:me.name,cm:"",...row});b.set(f.F.doc(f.db,"gt_sound",id),{email:me.mail,a,type});await b.commit()},
+    async dropVoice(id){const f=await load(),b=f.F.writeBatch(f.db);b.delete(f.F.doc(f.db,"gt_voice",id));b.delete(f.F.doc(f.db,"gt_sound",id));await b.commit()},
+    async waiting(){const f=await load(),q=await f.F.getDocs(f.F.query(f.F.collection(f.db,"gt_voice"),f.F.where("cm","==",""),f.F.limit(100)));return q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.at-y.at)},
+    async sound(id){const f=await load(),x=await f.F.getDoc(f.F.doc(f.db,"gt_sound",id));return x.exists()?x.data():null},
+    async reply(id,cm){const f=await load();await f.F.updateDoc(f.F.doc(f.db,"gt_voice",id),{cm,ca:Date.now()})},
     async top(w){const f=await load(),q=await f.F.getDocs(f.F.query(f.F.collection(f.db,"gt_board"),f.F.where("w","==",w),f.F.limit(200)));return q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.xp-a.xp)}
   };
 })();
