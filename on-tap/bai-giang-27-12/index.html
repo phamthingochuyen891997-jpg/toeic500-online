@@ -320,7 +320,7 @@ mark.ev{background:#FFE9A8!important}
   <p class="lead">Chữa BTVN <b>Part 7 Sách 650 Bài 2</b> · <b>Part 3</b> câu chủ đề, mục đích, người nói, địa điểm · <b>Part 3–4 câu bảng biểu</b> (ETS 2027, 4 bài) · từ vựng <b>Nhà ở</b></p>
   <p><span class="pill">📖 Sách tr. 135–139 (Part 7 Bài 2) · tr. 98–100 (Part 3) · tr. 99, 103 (từ vựng) · BTVN tr. 101, 103</span></p>
   <p style="margin:.4em 0"><a class="btn pri" target="_blank" rel="noopener" href="https://claude.ai/artifact/BfK7S6a3ayF3GxmpxMEjM2">🎧 Part 1 · ETS 2027 · 6 câu ↗</a> <a class="btn pri" target="_blank" rel="noopener" href="https://wayground.com/admin/quiz/64d063b59317610008def36a/toeic-grammar-test">🎮 Wayground · Part 5 · 10 câu khởi động ↗</a></p>
-  <p class="sm" style="margin:.2em 0">🧰 Nút hồng góc phải dưới: <b>G</b> gọi tên ngẫu nhiên · <b>D</b> đồng hồ nhanh · <b>B</b> bút vẽ lên màn hình · <b>W</b> bảng trắng · <b>S</b> bảng điểm đội · <b>L</b> đèn chiếu · bôi đen chữ tiếng Anh để 🔊 đọc to</p>
+  <p class="sm" style="margin:.2em 0">🧰 Phím tắt: <b>G</b> gọi tên ngẫu nhiên · <b>D</b> đồng hồ nhanh · <b>B</b> bút vẽ lên màn hình · <b>W</b> bảng trắng · <b>S</b> bảng điểm đội · <b>L</b> đèn chiếu · bôi đen chữ tiếng Anh để 🔊 đọc to</p>
   <p class="sm" style="margin:.2em 0">🖍 <b>Tô chuột</b> vào chữ bất kỳ là chữ được highlight vàng (tự lưu) · bấm vào chỗ tô để bỏ · dưới mỗi câu hỏi có ô <b>📝 ghi chú</b> riêng.</p>
   <div class="agenda" id="coverAg"></div>
 </section>
@@ -640,8 +640,8 @@ const st=document.createElement('style');st.textContent=`
 .qrail .th{position:absolute;left:0;right:0;border-radius:8px;background:#7E9845;min-height:40px;cursor:grab}
 .qrail .th:active{cursor:grabbing;background:#5F7A3A}
 .qrail .pc{font:700 11px Arial;color:#5F7A3A}`;document.head.appendChild(st);
-function mk(){const R=document.createElement('div');R.className='qrail';R.innerHTML='<button data-r="-1" title="Cuộn lên">▲</button><div class="tr"><div class="th"></div></div><button data-r="1" title="Cuộn xuống">▼</button><span class="pc"></span>';document.body.appendChild(R);
- const o={R,tr:R.querySelector('.tr'),th:R.querySelector('.th'),pc:R.querySelector('.pc'),col:null};
+function mk(){const R=document.createElement('div');R.className='qrail';R.innerHTML='<button data-r="-1" title="Cuộn lên">▲</button><div class="tr"><div class="th"></div></div><button data-r="1" title="Cuộn xuống">▼</button>';document.body.appendChild(R);
+ const o={R,tr:R.querySelector('.tr'),th:R.querySelector('.th'),col:null};
  R.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&o.col)o.col.scrollBy({top:+b.dataset.r*o.col.clientHeight*.8,behavior:'smooth'})});
  let hold=null;R.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-r]');if(b&&o.col){const d=+b.dataset.r;hold=setTimeout(()=>{hold=setInterval(()=>o.col.scrollBy({top:d*40}),40)},350)}});
  addEventListener('pointerup',()=>{clearTimeout(hold);clearInterval(hold)});
@@ -655,9 +655,19 @@ function cols(){const s=[...document.querySelectorAll('section.slide')].find(x=>
 function upd(){const C=cols();RS.forEach((o,i)=>{const c=C[i]||null;if(c!==o.col){o.col&&o.col.removeEventListener('scroll',upd);o.col=c;c&&c.addEventListener('scroll',upd,{passive:true})}
  const R=o.R,col=o.col;if(!col){R.style.display='none';return}const r=col.getBoundingClientRect(),top=Math.max(r.top,60),bot=Math.min(r.bottom,innerHeight-86);if(bot-top<120){R.style.display='none';return}
  const last=col===col.parentElement.lastElementChild;R.style.display='flex';R.style.left=(last?r.right+4:r.right+11)+'px';R.style.top=top+'px';R.style.height=(bot-top)+'px';
- const H=o.tr.clientHeight,h=Math.max(40,H*col.clientHeight/col.scrollHeight),max=col.scrollHeight-col.clientHeight,p=max?col.scrollTop/max:0;o.th.style.height=h+'px';o.th.style.top=(p*(H-h))+'px';o.pc.textContent=Math.round(p*100)+'%'})}
+ const H=o.tr.clientHeight,h=Math.max(40,H*col.clientHeight/col.scrollHeight),max=col.scrollHeight-col.clientHeight,p=max?col.scrollTop/max:0;o.th.style.height=h+'px';o.th.style.top=(p*(H-h))+'px';})}
 addEventListener('resize',upd);document.addEventListener('scroll',upd,true);document.addEventListener('click',()=>setTimeout(upd,60));document.addEventListener('keyup',()=>setTimeout(upd,60));
 new MutationObserver(()=>requestAnimationFrame(upd)).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(upd,800);upd();
+/* nút Làm lại bài thay cho nút hộp công cụ (phím tắt G D B W S L vẫn dùng được) */
+const st2=document.createElement('style');st2.textContent='.gvt-fab{display:none!important}#redoAll{position:fixed;right:16px;bottom:16px;z-index:9001;border:0;border-radius:999px;padding:12px 18px;background:#E3742F;color:#fff;font:700 15px Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;display:none}#redoAll:hover{background:#C65E1F}#redoAll.warn{background:#B23A1E}';document.head.appendChild(st2);
+const RB=document.createElement('button');RB.id='redoAll';RB.textContent='↺ Làm lại bài';document.body.appendChild(RB);let armT=null;
+function keys(){const s=[...document.querySelectorAll('section.slide')].find(x=>getComputedStyle(x).display!=='none');if(!s)return[];const k=[];try{for(const x in RD)if(s.querySelector('#'+x)&&RD[x].data.length)k.push(x)}catch(e){}if(s.querySelector('#p3'))k.push('p3');return k}
+function showRB(){RB.style.display=keys().length?'block':'none'}
+RB.addEventListener('click',()=>{if(!RB.classList.contains('warn')){RB.classList.add('warn');RB.textContent='Bấm lần nữa để xoá hết đáp án';clearTimeout(armT);armT=setTimeout(()=>{RB.classList.remove('warn');RB.textContent='↺ Làm lại bài'},3000);return}
+ clearTimeout(armT);RB.classList.remove('warn');RB.textContent='↺ Làm lại bài';
+ keys().forEach(k=>{try{if(k==='p3'){p3a={};ls.s('p3a','{}');renderP3()}else{RD[k].ans={};ls.s(k+'a','{}');renderRD(k)}}catch(e){}});try{renderSum()}catch(e){}
+ document.querySelectorAll('.p6>div,.p4>div').forEach(e=>e.scrollTop=0)});
+setInterval(showRB,600);showRB();
 })();
 </script>
 </body></html>
