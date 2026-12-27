@@ -20,6 +20,7 @@ Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Ti
 - `data.js`: nội dung bài học
 - `calls.js`: 12 cuộc trò chuyện thật (giọng đọc: `audio/c1.json` đến `c12.json`)
 - `art.js`: hình nhân vật và bối cảnh
+- `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp
 - `quan-ly.html`: giáo viên theo dõi học viên
 - `firestore.rules.txt`: Rules cần dán vào Firebase
@@ -29,6 +30,6 @@ Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `art.js` hoặc `data.js`
 
 ## Nguồn
 
-Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Be Vietnam Pro (SIL OFL). Nội dung bài học biên soạn riêng cho app.
+Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Nội dung bài học biên soạn riêng cho app.
 
 © Ms. Ngọc Huyền
