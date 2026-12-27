@@ -11,7 +11,7 @@ App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và n
 
 ## Cách lưu tiến độ
 
-Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Tiến độ lưu ở Firestore `gt_progress/{email}` và trong máy. Bảng tuần lưu ở `gt_board/{uid}`, chỉ gồm biệt danh và điểm của người tự chọn tham gia. Bản ghi âm chỉ nằm trong máy người học.
+Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, không cần kích hoạt. Tiến độ lưu ở Firestore `gt_progress/{email}` và trong máy. Bảng tuần lưu ở `gt_board/{uid}`, chỉ gồm biệt danh và điểm của người tự chọn tham gia. Bản ghi âm chỉ nằm trong máy người học.
 
 ## Các tệp
 

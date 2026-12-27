@@ -47,7 +47,7 @@ async function sync(){
     state="ok"}
   catch(e){state=e.code==="permission-denied"?"rules":"local"}
   finally{busy=false;const e=$("#sync");if(e)e.textContent=syncText()}}
-const syncText=()=>!me?"Bạn đang học thử. Tiến độ chỉ nằm trên máy này.":({ok:"Đã lưu theo Gmail của bạn.",out:"Phiên đăng nhập đã hết. Đăng nhập lại để lưu theo Gmail.",rules:"Đang lưu trên máy này. Phần lưu theo Gmail chưa được giáo viên bật.",local:"Đang lưu trên máy này, có mạng sẽ tự đồng bộ."})[state]||"Đang đồng bộ…";
+const syncText=()=>({ok:"Đã lưu theo Gmail của bạn.",out:"Phiên đăng nhập đã hết. Đăng nhập lại để lưu theo Gmail.",rules:"Đang lưu trên máy này. Phần lưu theo Gmail chưa được giáo viên bật.",local:"Đang lưu trên máy này, có mạng sẽ tự đồng bộ."})[state]||"Đang đồng bộ…";
 /* chuỗi ngày: cứ 5 ngày học được tặng 1 ngày nghỉ, giữ tối đa 2. Nghỉ có phép thì chuỗi không đứt. */
 function streak(){
   const D=new Set(S.days),t=day();let n=0,c=0,fz=0,best=0;const rest=new Set();
@@ -176,6 +176,7 @@ function mic(box,target,done,hide){
 const idb=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open("gt-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,q=f(d.transaction("v",m).objectStore("v"));q.onsuccess=()=>{ok(q.result);d.close()};q.onerror=()=>{no(q.error);d.close()}}});
 const vkey=u=>`${me?me.mail:"khach"}|${u}`;
 const vput=async(u,b)=>{try{const o=await vget(u)||{};const x={b,at:day()};if(!o.a)o.a=x;else o.z=x;await idb("readwrite",s=>s.put(o,vkey(u)))}catch(e){}};
+const moveVoice=async()=>{for(const k of await idb("readonly",s=>s.getAllKeys()))if(k.startsWith("khach|")){const u=k.slice(6),v=await idb("readonly",s=>s.get(k));if(!await vget(u))await idb("readwrite",s=>s.put(v,vkey(u)));await idb("readwrite",s=>s.delete(k))}};
 const vget=u=>idb("readonly",s=>s.get(vkey(u))).catch(()=>null);
 
 const takes=v=>[v?.a,v?.z].filter(Boolean).map((x,j)=>`<div><small>${j?"Gần nhất":"Lần đầu"}, ${x.at.split("-").reverse().join("/")}</small><audio controls src="${URL.createObjectURL(x.b)}"></audio></div>`).join("");
@@ -194,18 +195,22 @@ function voice(box,id){
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 const ALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const WEBVIEW=!ALONE&&(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|musical_ly|Bytedance|TikTok|; wv\)/i.test(UA)||(IOS&&!/Safari\//.test(UA)));
+const HERE=location.href.split("#")[0];
 const GI='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.900 20-20c0-1.300-.1-2.600-.4-3.500z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.500 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.2 44 34 44 24c0-1.300-.1-2.600-.4-3.500z"/></svg>';
 function gate(err=""){
+  const old=ls.g("gt:s:khach")?.days?.length;
   tint(1);app.className="";app.innerHTML=`<div class="gate hi"><div><div class="stage"><img src="img/chao.webp" width="1215" height="800" alt=""><div class="talk"><p>Hi! What do you do?</p><p class="me">Ờ… ừm…</p></div></div><h1>Nói được ngay</h1><p>16 chặng tiếng Anh dùng ngay ngoài đời: gọi món, hỏi đường, thuê phòng, phỏng vấn, thuyết trình. Mỗi ngày một bài khoảng 10 phút.</p>
-  ${WEBVIEW?`<div class="warn"><b>Bạn đang mở trong Zalo, Facebook hoặc ứng dụng khác.</b> Google chặn đăng nhập ở đây. Hãy bấm dấu ba chấm rồi chọn mở bằng ${IOS?"Safari":"Chrome"}, hoặc chép link rồi dán vào ${IOS?"Safari":"Chrome"}.<button id="cp">Chép link</button></div>`:""}
-  <button class="gbtn" id="in">${GI}Vào học bằng Gmail</button><button class="ghost" id="try">Học thử, chưa cần đăng nhập</button><div class="err" id="er" role="alert">${esc(err)}</div><small>Gmail dùng để lưu lộ trình, đổi máy vẫn học tiếp được. Giáo viên xem được tiến độ của bạn.</small></div></div>`;
-  $("#in").onclick=login;$("#try").onclick=()=>{ls.s("gt:khach",1);boot()};
-  if(WEBVIEW)$("#cp").onclick=e=>navigator.clipboard.writeText(location.href.split("#")[0]).then(()=>e.target.textContent="Đã chép link",()=>e.target.textContent=location.href.split("#")[0]);
+  ${WEBVIEW?`<div class="warn"><b>Bạn đang mở trong Zalo, Facebook hoặc ứng dụng khác.</b> Google chặn đăng nhập ở đây, nên bạn cần mở trang bằng ${IOS?"Safari":"Chrome"}.<a class="out" href="${IOS?"x-safari-"+HERE:`intent://${location.host+location.pathname}#Intent;scheme=https;package=com.android.chrome;end`}">Mở bằng ${IOS?"Safari":"Chrome"}</a><p>Nếu bấm không được, hãy bấm dấu ba chấm rồi chọn mở bằng trình duyệt, hoặc chép link rồi dán vào ${IOS?"Safari":"Chrome"}.</p><button id="cp">Chép link</button></div>`:""}
+  ${old?`<div class="warn keep"><b>Phần bạn đã học trên máy này vẫn còn.</b> Đăng nhập Gmail là được chuyển vào lộ trình của bạn.</div>`:""}<button class="gbtn" id="in">${GI}Vào học bằng Gmail</button><div class="err" id="er" role="alert">${esc(err)}</div><small>Lộ trình được lưu theo Gmail, đổi máy vẫn học tiếp được. App không đọc thư của bạn. Giáo viên xem được tiến độ học.</small></div></div>`;
+  $("#in").onclick=login;
+  if(WEBVIEW)$("#cp").onclick=e=>navigator.clipboard.writeText(HERE).then(()=>e.target.textContent="Đã chép link",()=>e.target.textContent=HERE);
   CLOUD.load().catch(()=>{})}
-const why=e=>({"auth/popup-closed-by-user":"Bạn đã đóng cửa sổ đăng nhập. Bấm lại để vào học.","auth/cancelled-popup-request":"Bấm lại để đăng nhập.","auth/popup-blocked":`Trình duyệt chặn cửa sổ đăng nhập. Bấm lại, hoặc mở link bằng ${IOS?"Safari":"Chrome"}.`,"auth/unauthorized-domain":"Trang này chưa được cấp phép đăng nhập Google. Bạn báo giáo viên giúp nhé."})[e.code]||(/load|network/.test(e.code||"")?"Mạng đang chập chờn. Thử lại sau ít phút, hoặc chọn học thử.":`Chưa đăng nhập được (${e.code||"không rõ lỗi"}). Thử mở bằng ${IOS?"Safari":"Chrome"}.`);
+const why=e=>({"auth/popup-closed-by-user":"Bạn đã đóng cửa sổ đăng nhập. Bấm lại để vào học.","auth/cancelled-popup-request":"Bấm lại để đăng nhập.","auth/popup-blocked":`Trình duyệt chặn cửa sổ đăng nhập. Bấm lại, hoặc mở link bằng ${IOS?"Safari":"Chrome"}.`,"auth/unauthorized-domain":"Trang này chưa được cấp phép đăng nhập Google. Bạn báo giáo viên giúp nhé."})[e.code]||(/load|network/.test(e.code||"")?"Mạng đang chập chờn. Thử lại sau ít phút nhé.":`Chưa đăng nhập được (${e.code||"không rõ lỗi"}). Thử mở bằng ${IOS?"Safari":"Chrome"}.`);
 async function login(){
   const b=$("#in");if(b)b.disabled=true;
-  try{const u=await CLOUD.signIn(),g=ls.g("gt:s:khach");me=u;ls.s("gt:me",u);S=join(ls.g(key()));if(g&&g.days?.length){S=join(S,g);ls.d("gt:s:khach")}else if(g&&g.why&&!S.why)S=join(S,g);
+  try{const u=await CLOUD.signIn(),g=ls.g("gt:s:khach");me=u;state="";ls.s("gt:me",u);S=join(ls.g(key()));
+    /* chuyển phần học thử cũ vào Gmail; t=1 để cài đặt sẵn có của tài khoản luôn được ưu tiên */
+    if(g){S=join(S,{...g,t:1});ls.s(key(),S);ls.d("gt:s:khach");await moveVoice().catch(()=>{})}
     ls.d("gt:khach");app.innerHTML=`<div class="gate"><p>Đang lấy lộ trình của bạn…</p></div>`;await Promise.race([sync(),new Promise(r=>setTimeout(r,7000))]);ls.s(key(),S);boot()}
   catch(e){if(b){b.disabled=false;$("#er").textContent=why(e)}else toast(why(e))}}
 
@@ -319,7 +324,7 @@ function rescue(keep){
 const opened=new Set();
 async function mine(){
   const k=streak(),st=stamps(),dn=LES.filter(x=>S.done[x]),mn=Object.keys(S.m).length;tint(1);
-  tab("toi",`<div class="wrap stack"><div class="g"><h1>${me?esc(me.name):"Bạn đang học thử"}</h1><p class="dim">${me?esc(me.mail)+"<br>":""}<span id="sync">${syncText()}</span></p>${me&&state!=="out"?"":`<button class="gbtn" id="in" style="border-color:var(--rule)">${GI}${me?"Đăng nhập lại":"Lưu lộ trình bằng Gmail"}</button><div id="er" class="miss"></div>`}</div>
+  tab("toi",`<div class="wrap stack"><div class="g"><h1>${esc(me.name)}</h1><p class="dim">${esc(me.mail)}<br><span id="sync">${syncText()}</span></p>${state!=="out"?"":`<button class="gbtn" id="in" style="border-color:var(--rule)">${GI}Đăng nhập lại</button><div id="er" class="miss"></div>`}</div>
   <div class="nums"><div><b>${k.n}</b>ngày liên tiếp</div><div><b>${S.said}</b>câu đã nói</div><div><b>${mn}</b>nhiệm vụ ngoài đời</div></div>${weekRow(k)}
   <div class="folds">${[
   ["1f6c2","Hộ chiếu giao tiếp",`${st.filter(Boolean).length}/${DATA.length} con dấu`,`<p class="dim">Xong 4 bài và thử thách nói của một chặng thì được đóng dấu.</p><div class="pass">${DATA.map((u,i)=>`<div class="${st[i]?"on":""}" style="--c:${UC[i]}"><i>${em(ART.STAMP[i])}</i>${esc(u.t)}</div>`).join("")}</div>${st.some(Boolean)?`<button id="cert">Tạo giấy chứng nhận</button><div id="cv"></div>`:""}`],
@@ -401,7 +406,7 @@ function lesson(id){
 function party(){const d=document.createElement("div");d.className="conf2";d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${[...UC,"#ffd23f"][i%13]};animation-delay:${Math.random()*.7}s"></i>`).join("");document.body.append(d);setTimeout(()=>d.remove(),3500)}
 function finish(old,xp,{t,can,n,before,after,a,extra="",who}){
   const first=studied(xp),k=streak(),T=today(),at=T.findIndex(x=>!did(x.k)),nx=T[at],nw=[...won()].filter(x=>!old.has(x));party();ding([523,659,784,1047]);
-  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny wi">${em("1f3c5")}<h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${first&&!S.set.rem?`<div class="note"><h3>Để mai không quên</h3>${remind()}</div>`:""}${me?"":`<div class="note"><p>Bạn đang học thử. Vào mục Của tôi để lưu lộ trình bằng Gmail.</p></div>`}${stepsRow(T)}</main><div class="foot">${nx?`<button class="go" data-go="${nx.h}">Bước ${at+1}: ${nx.t}</button><div class="duo"><button class="txt" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div>`:'<button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button>'}</div></div>`;scrollTo(0,0);remindOn();$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
+  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny wi">${em("1f3c5")}<h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${first&&!S.set.rem?`<div class="note"><h3>Để mai không quên</h3>${remind()}</div>`:""}${stepsRow(T)}</main><div class="foot">${nx?`<button class="go" data-go="${nx.h}">Bước ${at+1}: ${nx.t}</button><div class="duo"><button class="txt" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div>`:'<button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button>'}</div></div>`;scrollTo(0,0);remindOn();$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
 
 /* ảnh khoe kết quả: không có tên hay Gmail của người học */
 async function brag(b,who,a,text){
@@ -558,7 +563,7 @@ function reflex(){
 /* ---------- Điều hướng ---------- */
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 function route(){
-  cut();hush();shut();$(".conf2")?.remove();if(!me&&!ls.g("gt:khach")){gate();return}const h=location.hash.slice(1)||"hoc";if(h==="kiemtra"){placement();return}if(!S.why){setup();return}
+  cut();hush();shut();$(".conf2")?.remove();if(!me){gate();return}if(state==="out"&&location.hash!=="#toi"){gate("Phiên đăng nhập đã hết. Bạn đăng nhập lại để lộ trình tiếp tục được lưu nhé.");return}const h=location.hash.slice(1)||"hoc";if(h==="kiemtra"){placement();return}if(!S.why){setup();return}
   if(h==="hoc"||h==="on")route.from=h;const c=/^noi-(\d+)$/.exec(h),m=/^bai-(\d+-\d)$/.exec(h);
   if(m&&ALL.includes(m[1])){m[1].endsWith("-5")?challenge(m[1]):lesson(m[1]);return}
   if(c&&CALLS[c[1]-1]){talk(+c[1]);return}
