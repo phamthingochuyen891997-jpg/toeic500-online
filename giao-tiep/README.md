@@ -1,6 +1,6 @@
 # Nói được ngay · Tiếng Anh giao tiếp
 
-App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và người đi làm từ 16 tuổi, trình độ A2 đến B1+. Có 12 chặng, 48 bài, 12 thử thách nói 60 giây, 240 mẫu câu 24 câu cứu nguy và 12 cuộc trò chuyện thật, tất cả có giọng đọc.
+App web luyện nói tiếng Anh dùng trong đời sống, cho sinh viên và người đi làm từ 16 tuổi, trình độ A2 đến B2. Có 16 chặng, 64 bài, 16 thử thách nói 60 giây, 320 mẫu câu, 24 câu cứu nguy và 16 cuộc trò chuyện thật, cùng bài kiểm tra đầu vào khoảng 3 phút, tất cả có giọng đọc.
 
 ## Bật trang
 
@@ -18,10 +18,11 @@ Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Ti
 - `index.html`, `app.css`, `app.js`: app học
 - `cloud.js`: đăng nhập và lưu Firebase
 - `data.js`: nội dung bài học
-- `calls.js`: 12 cuộc trò chuyện thật (giọng đọc: `audio/c1.json` đến `c12.json`)
+- `calls.js`: 16 cuộc trò chuyện thật (giọng đọc: `audio/c1.json` đến `c16.json`)
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
-- `audio/`: giọng đọc, mỗi bài một tệp
+- `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
+- `nhac/`: tệp lịch nhắc học cho iPhone và máy Mac, mỗi giờ một tệp
 - `quan-ly.html`: giáo viên theo dõi học viên
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
@@ -30,8 +31,6 @@ Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `art.js` hoặc `data.js`
 
 ## Nguồn
 
-Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Nội dung bài học biên soạn riêng cho app.
+Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Ảnh chào và bìa chia sẻ (`img/chao.webp`, `img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên. Nội dung bài học biên soạn riêng cho app.
 
 © Ms. Ngọc Huyền
-
-- Ảnh màn hình chào (`img/chao.webp`) và bìa khi chia sẻ link (`img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên.

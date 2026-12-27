@@ -13,5 +13,5 @@ async function page(e){const net=fetch(e.request).then(r=>keep(e,new Request(HOM
 async function file(e){const c=await caches.open(C),hit=await c.match(e.request);if(hit)return hit;
   try{return keep(e,e.request,await fetch(e.request))}catch(x){const o=await c.match(e.request,{ignoreSearch:true});if(o)return o;throw x}}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.pathname.endsWith('quan-ly.html')||!(u.href.startsWith(HOME)||font(u)))return;
+  if(e.request.method!=='GET'||/quan-ly\.html$|\.ics$/.test(u.pathname)||!(u.href.startsWith(HOME)||font(u)))return;
   e.respondWith(e.request.mode==='navigate'?page(e):file(e))});

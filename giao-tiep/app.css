@@ -150,3 +150,8 @@ nav{box-shadow:0 -6px 20px -12px rgb(27 31 59/.25);background:var(--card);border
 .hi>div>:not(.stage){grid-column:2}.hi .stage{grid-column:1;grid-row:1/span 8;margin:0;border-radius:32px}
 .hi .stage img{height:560px;object-position:55% 50%;-webkit-mask:none;mask:none}
 .gate.hi .stage .talk{inset:28px auto auto 28px;max-width:36%;font-size:18px}}
+
+/* v6: nhắc học, kiểm tra đầu vào */
+.rem{gap:12px}.cal{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--rule);color:var(--ink);font-weight:800;text-decoration:none;flex:1 1 170px;text-align:center}.cal:first-child{background:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 72%,#000)}
+.note .rem{margin-top:8px}.set small{display:block;color:var(--dim)}
+@media(min-width:960px){.pass{grid-template-columns:repeat(8,minmax(0,1fr))}.tabs .ppl{grid-template-columns:repeat(8,minmax(0,1fr))}}

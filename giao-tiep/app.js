@@ -11,7 +11,7 @@ let tt;const toast=t=>{$("#toast").textContent=t;clearTimeout(tt);tt=setTimeout(
 const I={home:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',rev:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',sos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="m5.600 5.600 4 4m4.800 4.800 4 4m0-12.800-4 4m-4.800 4.800-4 4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',ok:'<path d="m5 13 4 4L19 7"/>',play:'<path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/>',slow:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="1"/>',fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 1-3 0-6 2-9z"/>',chat:'<path d="M3 5h12v8H8l-3 3v-3H3zM18 9h3v8h-2v3l-3-3h-5v-2"/>',bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',bulb:'<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2z"/>',find:'<circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/>',down:'<path d="m6 9 6 6 6-6"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',rest:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>'};
 const em=ART.em,ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]||n}</svg>`;
 /* màu và hình của từng chặng */
-const UC=["#d63a24","#c24700","#b0246f","#1d5fc4","#08756b","#c02846","#5b46c9","#0a6f9e","#2d3a8c","#b03276","#8a3fb0","#1f7a3a"];
+const UC=["#d63a24","#c24700","#b0246f","#1d5fc4","#08756b","#c02846","#5b46c9","#0a6f9e","#2d3a8c","#b03276","#8a3fb0","#1f7a3a","#a03c5c","#3a5fa8","#0f6b57","#7a3e9d"];
 const LES=DATA.flatMap((u,i)=>u.l.map((_,j)=>`${i+1}-${j+1}`)),ALL=DATA.flatMap((u,i)=>[1,2,3,4,5].map(j=>`${i+1}-${j}`));
 const get=id=>{const[a,b]=id.split("-").map(Number);return{u:DATA[a-1],a,b,l:DATA[a-1].l[b-1]}};
 const tint=a=>root.style.setProperty("--c",UC[(a||1)-1]);
@@ -65,7 +65,7 @@ const stamps=()=>DATA.map((_,i)=>[1,2,3,4,5].every(j=>S.done[`${i+1}-${j}`]));
 const BADGES=()=>{const n=LES.filter(k=>S.done[k]).length,k=streak().best,s=stamps().filter(Boolean).length,m=Object.keys(S.m).length;return[
   ["Mở lời","Xong bài đầu tiên",n,1],["Nói trăm câu","Nói thành tiếng 100 câu",S.said,100],["Nói nghìn câu","Nói thành tiếng 1000 câu",S.said,1000],
   ["Ba ngày liền","Chuỗi 3 ngày",k,3],["Một tuần bền bỉ","Chuỗi 7 ngày",k,7],["Thành thói quen","Chuỗi 30 ngày",k,30],
-  ["Bước ra đời thật","Làm 5 nhiệm vụ ngoài đời",m,5],["Dám bắt chuyện","Xong 3 cuộc trò chuyện thật",Object.keys(S.c).length,3],["Gặp ai cũng nói được","Xong cả 12 cuộc trò chuyện",Object.keys(S.c).length,12],["Phản xạ nhanh","Bật ra 30 câu trước khi hết giờ",S.fx,30],["Nhớ lâu","Ôn đúng 50 câu",S.rv,50],["Con dấu đầu tiên","Xong 1 chặng",s,1],["Nửa đường","Xong 6 chặng",s,6],["Nói được ngay","Xong 12 chặng",s,12]]};
+  ["Bước ra đời thật","Làm 5 nhiệm vụ ngoài đời",m,5],["Dám bắt chuyện","Xong 3 cuộc trò chuyện thật",Object.keys(S.c).length,3],["Gặp ai cũng nói được",`Xong cả ${CALLS.length} cuộc trò chuyện`,Object.keys(S.c).length,CALLS.length],["Phản xạ nhanh","Bật ra 30 câu trước khi hết giờ",S.fx,30],["Nhớ lâu","Ôn đúng 50 câu",S.rv,50],["Con dấu đầu tiên","Xong 1 chặng",s,1],["Nửa đường",`Xong ${DATA.length/2} chặng`,s,DATA.length/2],["Nói được ngay",`Xong ${DATA.length} chặng`,s,DATA.length]]};
 const MEDAL=["1f5e3","1f4af","1f3a4","1f525","1f31f","1f451","1f30d","1f91d","1f3c5","26a1","1f9e0","1f6c2","26f0","1f3c6"];
 const won=()=>new Set(BADGES().filter(b=>b[2]>=b[3]).map(b=>b[0]));
 
@@ -86,7 +86,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){cons
 
 /* ---------- Nói và chấm ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srBad=false;
-const NAMES=new Set("linh daniel minh nam trang an mai huy paul lan nguyen huyen brown karen oxford hanoi".split(" "));
+const NAMES=new Set("linh daniel minh nam trang an mai huy paul lan nguyen huyen brown karen oxford hanoi harris diana omar grace".split(" "));
 const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/\bokay\b/g,"ok").replace(/\bwi-fi\b/g,"wifi").replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(Boolean);
 /* so từng từ theo thứ tự; tên riêng và số không tính vì máy hay viết khác đi */
 function score(target,heard){
@@ -136,7 +136,7 @@ const ALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalo
 const WEBVIEW=!ALONE&&(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|musical_ly|Bytedance|TikTok|; wv\)/i.test(UA)||(IOS&&!/Safari\//.test(UA)));
 const GI='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.900 20-20c0-1.300-.1-2.600-.4-3.500z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.500 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.2 44 34 44 24c0-1.300-.1-2.600-.4-3.500z"/></svg>';
 function gate(err=""){
-  tint(1);app.className="";app.innerHTML=`<div class="gate hi"><div><div class="stage"><img src="img/chao.webp" width="1215" height="800" alt=""><div class="talk"><p>Hi! What do you do?</p><p class="me">Ờ… ừm…</p></div></div><h1>Nói được ngay</h1><p>12 chặng tiếng Anh dùng ngay ngoài đời: gọi món, hỏi đường, thuê phòng, phỏng vấn, kể chuyện. Mỗi ngày một bài khoảng 10 phút.</p>
+  tint(1);app.className="";app.innerHTML=`<div class="gate hi"><div><div class="stage"><img src="img/chao.webp" width="1215" height="800" alt=""><div class="talk"><p>Hi! What do you do?</p><p class="me">Ờ… ừm…</p></div></div><h1>Nói được ngay</h1><p>16 chặng tiếng Anh dùng ngay ngoài đời: gọi món, hỏi đường, thuê phòng, phỏng vấn, thuyết trình. Mỗi ngày một bài khoảng 10 phút.</p>
   ${WEBVIEW?`<div class="warn"><b>Bạn đang mở trong Zalo, Facebook hoặc ứng dụng khác.</b> Google chặn đăng nhập ở đây. Hãy bấm dấu ba chấm rồi chọn mở bằng ${IOS?"Safari":"Chrome"}, hoặc chép link rồi dán vào ${IOS?"Safari":"Chrome"}.<button id="cp">Chép link</button></div>`:""}
   <button class="gbtn" id="in">${GI}Vào học bằng Gmail</button><button class="ghost" id="try">Học thử, chưa cần đăng nhập</button><div class="err" id="er" role="alert">${esc(err)}</div><small>Gmail dùng để lưu lộ trình, đổi máy vẫn học tiếp được. Giáo viên xem được tiến độ của bạn.</small></div></div>`;
   $("#in").onclick=login;$("#try").onclick=()=>{ls.s("gt:khach",1);boot()};
@@ -151,11 +151,56 @@ async function login(){
 
 /* ---------- Bắt đầu: lý do học và điểm xuất phát ---------- */
 const WHY=["Đi làm, phỏng vấn","Đi du lịch","Kết bạn, trò chuyện","Du học, định cư","Tự tin hơn khi nói"];
-const FROM=[[1,"Tôi biết ít, hay bí khi nói","Bắt đầu từ chào hỏi, ăn uống (A2)"],[5,"Tôi nói được câu đơn giản","Bắt đầu từ thuê nhà, dịch vụ (A2+)"],[9,"Tôi trò chuyện được, muốn tự nhiên hơn","Bắt đầu từ công việc, ý kiến (B1)"]];
+const FROM=[[1,"Tôi biết ít, hay bí khi nói","Bắt đầu từ chào hỏi, ăn uống (A2)"],[5,"Tôi nói được câu đơn giản","Bắt đầu từ thuê nhà, dịch vụ (A2+)"],[9,"Tôi trò chuyện được, muốn tự nhiên hơn","Bắt đầu từ công việc, ý kiến (B1)"],[13,"Tôi nói khá, muốn nói chuyên nghiệp hơn","Bắt đầu từ khách hàng, thuyết trình, thương lượng (B1+ đến B2)"]];
+let why0="";
 function setup(){
-  app.className="";let w=S.why;app.innerHTML=`<div class="wrap stack"><div class="ask">${ART.bust(0)}<p>What brings you here?</p></div><h1>${me?`Chào ${esc(me.name.split(" ").at(-1))}, bạn`:"Bạn"} học nói để làm gì?</h1><div class="chips" id="w">${WHY.map(x=>`<button class="${x===w?"sel":""}" aria-pressed="${x===w}">${x}</button>`).join("")}</div><h2>Bạn muốn bắt đầu từ đâu?</h2><div class="g">${FROM.map(f=>`<button class="res" data-f="${f[0]}">${f[1]}<small>${f[2]}</small></button>`).join("")}</div><p class="dim">Bài nào cũng mở sẵn, bạn đổi lúc nào cũng được.</p></div>`;
+  app.className="";let w=S.why||why0;app.innerHTML=`<div class="wrap stack"><div class="ask">${ART.bust(0)}<p>What brings you here?</p></div><h1>${me?`Chào ${esc(me.name.split(" ").at(-1))}, bạn`:"Bạn"} học nói để làm gì?</h1><div class="chips" id="w">${WHY.map(x=>`<button class="${x===w?"sel":""}" aria-pressed="${x===w}">${x}</button>`).join("")}</div><h2>Bạn muốn bắt đầu từ đâu?</h2><button class="wide" id="tst"><i>${em("1f3af")}</i><span>Chưa rõ? Kiểm tra trong 3 phút<small>Nghe rồi chọn câu đáp, app gợi ý chặng hợp với bạn</small></span></button><p class="dim">Hoặc tự chọn:</p><div class="g">${FROM.map(f=>`<button class="res" data-f="${f[0]}">${f[1]}<small>${f[2]}</small></button>`).join("")}</div><p class="dim">Bài nào cũng mở sẵn, bạn đổi lúc nào cũng được.</p></div>`;
   $$("#w button").forEach(b=>b.onclick=()=>{w=b.textContent;$$("#w button").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b)})});
-  $$("[data-f]").forEach(b=>b.onclick=()=>{S.why=w||WHY[4];S.start=+b.dataset.f;save();go("hoc")})}
+  $$("[data-f]").forEach(b=>b.onclick=()=>{S.why=w||WHY[4];S.start=+b.dataset.f;save();route.open=0;go("hoc")});
+  $("#tst").onclick=()=>{why0=w;go("kiemtra")}}
+
+/* ---------- Kiểm tra đầu vào: 4 mức, mỗi mức 3 câu; mức nào đúng dưới 2 câu thì dừng và bắt đầu từ mức đó ---------- */
+/* mỗi câu: lời người kia (đọc trong audio/t.json), câu đáp đúng, hai câu đáp sai */
+const TEST=[
+["So, what do you do?","I work at a bank.","I'm watching TV now.","Yes, I do."],
+["Excuse me, how much is this one?","It's twelve dollars.","It's very big.","There are two."],
+["Can I get you something to drink?","Just some water, please.","I'm drinking.","No, I can't."],
+["How long have you lived here?","For about three years.","Three years ago.","Until next year."],
+["The heating in my flat has stopped working.","Have you called the landlord?","Congratulations! When do you start?","Yes, I work there too."],
+["Would you mind opening the window?","Not at all.","Yes, I would love one.","I opened it last year."],
+["I was supposed to meet Kate at six, but she never showed up.","That's annoying. Did you call her?","Great! What did you two talk about?","Really? Where is the show?"],
+["If I were you, I'd ask for it in writing.","Good idea. I'll email them today.","I'm glad you asked them.","I didn't know you wrote it."],
+["We might have to put the meeting off until Friday.","That's fine. Same time?","OK, I'll turn it off now.","So it's earlier than planned?"],
+["I see where you're coming from, but I'm not sure it would work in practice.","What worries you about it?","I'm coming from the office.","Great, so we all agree then."],
+["We could have avoided all this if someone had double-checked the figures.","True. Let's add a final check next time.","Good thing someone checked them.","Yes, we avoided it just in time."],
+["To be honest, my presentation fell a bit flat.","What do you think went wrong?","Congratulations, you must be proud!","Did anyone get hurt?"]];
+const LEVEL=[["A2","Bạn hiểu những câu ngắn quen thuộc. Bắt đầu từ nền tảng sẽ giúp bạn nói chắc hơn."],["A2+","Bạn hiểu tốt các câu hỏi hằng ngày. Giờ là lúc xử lý những tình huống dài hơn."],["B1","Bạn theo kịp chuyện đời thường. Bạn sẽ tập nói ở chỗ làm và nêu ý kiến."],["B1+ đến B2","Bạn hiểu cả những ý nói gián tiếp. Bạn hợp với phần giao tiếp chuyên nghiệp."]];
+function placement(){
+  tint(1);pack("t").catch(()=>{});const ok=[0,0,0,0],st=[];let asked=0;
+  const level=v=>[0,1,2].forEach(j=>st.push((m,f,next)=>{
+    const n=v*3+j,[q,...o]=TEST[n],key="t"+n;
+    m.innerHTML=`<div><p class="dim">Câu ${n+1}</p><h2>Nghe rồi chọn câu đáp hợp nhất</h2></div><div class="row"><button data-p="t|${key}">${ic("play")}Nghe lại</button></div><p class="said" lang="en" aria-live="polite"></p><div class="opts" lang="en">${mix(o).map(x=>`<button>${esc(x)}</button>`).join("")}</div>`;
+    const pick=y=>{asked++;if(y)ok[v]++;if(j===2&&ok[v]>1&&v<3)level(v+1);next()};
+    $$(".opts button",m).forEach(b=>b.onclick=()=>pick(b.textContent===o[0]));
+    f.innerHTML='<button class="txt">Tôi không chắc, qua câu khác</button>';$("button",f).onclick=()=>pick(false);
+    /* chưa tải được giọng đọc thì cho đọc chữ để vẫn làm tiếp được */
+    pack("t").then(()=>play("t",key),()=>{if(m.isConnected){const e=$(".said",m);if(e)e.textContent=q}})}));
+  level(0);
+  session(st,{back:S.why?"toi":"hoc",total:TEST.length,end(){
+    const k=ok.findIndex(x=>x<2),v=k<0?3:k,a=v*4+1,c=ok.reduce((x,y)=>x+y,0);tint(a);ding();
+    app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="card">${ART.scene(a)}<div class="big"><p>Đúng ${c} trên ${asked} câu đã làm</p><b>Nên bắt đầu từ chặng ${a}: ${esc(DATA[a-1].t)}</b><p>Khoảng trình độ ${LEVEL[v][0]}</p></div></div><p>${LEVEL[v][1]}</p><p class="dim">Bài này chỉ đo nghe hiểu và chọn câu đáp, chưa đo phát âm, nên bạn cứ coi là gợi ý. Bài nào cũng mở sẵn để bạn thử.</p></main><div class="foot"><button class="go">Bắt đầu từ chặng ${a}</button><button class="txt">Tự chọn điểm khác</button></div></div>`;scrollTo(0,0);
+    S.lv={at:day(),v:LEVEL[v][0],a,c,n:asked};save();
+    $(".foot .go").onclick=()=>{S.why||=why0||WHY[4];S.start=a;save();route.open=0;go("hoc")};$(".foot .txt").onclick=()=>{history.replaceState(null,"","#hoc");setup()}}})}
+
+/* ---------- Nhắc học: tệp lịch trong nhac/ dùng cho iPhone, đường dẫn Google Lịch dùng cho Android ---------- */
+const HOURS=["07:00","12:00","18:00","20:00","21:30"];
+const remind=()=>{const h=HOURS.includes(S.set.at)?S.set.at:"20:00";return`<div class="g rem"><div class="chips" role="group" aria-label="Giờ nhắc">${HOURS.map(x=>`<button data-h="${x}" class="${x===h?"sel":""}" aria-pressed="${x===h}">${x}</button>`).join("")}</div><div class="row">${(IOS?[1,0]:[0,1]).map(i=>`<a class="cal" data-cal="${i}" ${i?"":'target="_blank" rel="noopener"'}>${i?"Lịch iPhone, máy Mac":"Google Lịch (Android)"}</a>`).join("")}</div><p class="dim">Bấm vào lịch bạn đang dùng, rồi lưu sự kiện. Lịch sẽ nhắc mỗi ngày, kể cả khi bạn chưa mở app.</p></div>`};
+function remindOn(){
+  const r=$(".rem");if(!r)return;
+  const set=h=>{const[a,b]=h.split(":").map(Number),e=a*60+b+10,d=day().replace(/-/g,""),z=n=>String(n).padStart(2,"0");$$("[data-h]",r).forEach(x=>{const y=x.dataset.h===h;x.classList.toggle("sel",y);x.setAttribute("aria-pressed",y)});
+    $("[data-cal='1']",r).href=`nhac/${h.replace(":","")}.ics`;
+    $("[data-cal='0']",r).href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("10 phút nói tiếng Anh")}&details=${encodeURIComponent(location.href.split("#")[0])}&dates=${d}T${z(a)}${z(b)}00/${d}T${z(Math.floor(e/60))}${z(e%60)}00&ctz=Asia/Ho_Chi_Minh&recur=RRULE:FREQ=DAILY`};
+  $$("[data-h]",r).forEach(x=>x.onclick=()=>{S.set.at=x.dataset.h;save();set(x.dataset.h)});$$("[data-cal]",r).forEach(x=>x.onclick=()=>{S.set.rem=1;save()});set($(".sel",r).dataset.h)}
 
 /* ---------- Các tab ---------- */
 const TABS=[["hoc","home","Lộ trình"],["on","rev","Luyện tập"],["cuu","sos","Cứu nguy"],["toi","me","Của tôi"]];
@@ -170,13 +215,13 @@ const plan=(k,h,t,s)=>`<button data-go="${h}" class="${did(k)?"on":""}"><i>${em(
 /* đường nối các bài: tâm từng nút khớp với --x và chiều cao hàng 98px trong app.css */
 const TRAIL=(()=>{const X=[0,34,54,34,0,34],p=X.map((x,i)=>[x+40,i*98+49]);return`<svg class="trail" width="140" height="588" aria-hidden="true"><path d="M${p[0]}${p.slice(1).map(([x,y],i)=>`C${p[i][0]} ${p[i][1]+49} ${x} ${y-49} ${x} ${y}`).join("")}"/></svg>`})();
 function home(){
-  const id=nextId(),k=streak(),n=id&&get(id),a=n?.a||12,d=due().length,isNew=!S.days.length,tk=nextTalk(),open=route.open||a;tint(a);
-  const hi=!id?"Bạn đã đi hết 12 chặng!":k.today?"Hôm nay bạn học rồi. Thêm một bài nữa?":isNew?"Bài đầu tiên của bạn":"Bài hôm nay";
+  const id=nextId(),k=streak(),n=id&&get(id),a=n?.a||DATA.length,d=due().length,isNew=!S.days.length,tk=nextTalk(),open=route.open||a;tint(a);
+  const hi=!id?`Bạn đã đi hết ${DATA.length} chặng!`:k.today?"Hôm nay bạn học rồi. Thêm một bài nữa?":isNew?"Bài đầu tiên của bạn":"Bài hôm nay";
   const line=n?.l?n.l.d[0][0]:n?"Your turn! Tell me more.":"You did it!";
   tab("hoc",`<header class="sky"><div class="top"><b>Nói được ngay</b><span class="pill" aria-label="${k.n} ngày liên tiếp">${em("1f525")}${k.n}</span><span class="pill" aria-label="${S.said} câu đã nói">${em("1f399")}${S.said}</span></div><div class="stage">${ART.scene(a,n?.l?ART.partner(a,n.b):a-1)}<p class="say" lang="en">${esc(line.length>58?line.slice(0,line.lastIndexOf(" ",55))+"…":line)}</p></div></header><div class="sheet"><div class="wrap cols"><div class="stack lead"><div class="now"><p class="tag">${hi}</p><h1>${!id?"Giữ giọng nói mỗi ngày":n.l?esc(n.l.t):"Thử thách: "+esc(n.u.t)}</h1><p>${!id?"Vào Luyện tập, hoặc nói lại một thử thách để nghe mình tiến bộ.":n.l?"Học xong, bạn có thể "+esc(n.l.can)+".":esc(n.u.ch.s)}</p><button class="go" data-go="${id?"bai-"+id:"on"}">${id?ls.g("gt:pos")?.id===id?"Học tiếp":"Bắt đầu, khoảng 10 phút":"Luyện tập"}</button></div>
   ${isNew?"":`<section class="plan"><h2>Hôm nay của bạn</h2>${id?plan("l","bai-"+id,"Một bài mới",n.l?esc(n.l.t):"Thử thách nói 60 giây"):""}${d||did("r")?plan("r",d?"onbai":"on",d?`Ôn ${Math.min(d,12)} câu đến hạn`:"Ôn câu cũ",d?"Khoảng 3 phút, giúp nhớ lâu":"Hôm nay đã ôn xong"):""}${plan("t","noi-"+tk,`Nói chuyện với ${esc(CALLS[tk-1].w.split(",")[0])}`,`${esc(DATA[tk-1].t)}, khoảng 2 phút, không có chữ sẵn`)}</section>`}
   <section class="g">${weekRow(k)}<p class="dim" style="font-size:14px">${S.why?`Bạn học để: ${esc(S.why.toLowerCase())}. `:""}${k.fz?`Bạn đang có ${k.fz} ngày nghỉ có phép, bận một hôm chuỗi vẫn giữ.`:"Học đủ 5 ngày được tặng 1 ngày nghỉ có phép."}</p></section></div>
-  <div><h2 class="rt">Lộ trình 12 chặng</h2>
+  <div><h2 class="rt">Lộ trình ${DATA.length} chặng</h2>
   ${DATA.map((u,i)=>{const c=i+1,dn=[1,2,3,4,5].map(j=>!!S.done[`${c}-${j}`]),all=dn.every(Boolean);return`${i&&DATA[i-1].lv===u.lv?"":`<p class="lv">Trình độ ${u.lv}</p>`}<details class="unit" id="c${c}" style="--c:${UC[i]}"${c===open?" open":""}><summary><span class="pic">${ART.bust(i)}</span><span class="ut"><b>${esc(u.t)}</b><small>${esc(u.sub)}</small><span class="seg" role="img" aria-label="Xong ${dn.filter(Boolean).length} trên 5 phần">${dn.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>${all?`<span class="stp">${ic("ok")}</span>`:ic("down")}</summary><div class="path">${TRAIL}${[1,2,3,4,5].map(j=>{const x=`${c}-${j}`,l=u.l[j-1],ok=S.done[x];return`<button class="nd${ok?" done":""}${x===id?" next":""}" data-go="bai-${x}"><span class="orb">${em(ART.icon(c,j))}${ok?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>${l?esc(l.t):"Thử thách 60 giây"}</b><small>${x===id?"Bài tiếp theo của bạn":l?esc(l.can[0].toUpperCase()+l.can.slice(1)):"Nói một mạch về cả chặng"}</small></span></button>`}).join("")}<button class="nd tk${S.c[c]?" done":""}" data-go="noi-${c}"><span class="orb">${ART.bust(i)}${S.c[c]?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>Nói chuyện với ${esc(CALLS[i].w.split(",")[0])}</b><small>${S.c[c]?`Đã nói ${S.c[c]} lần`:"Không có chữ sẵn, trả lời theo ý bạn"}</small></span></button></div></details>`}).join("")}</div></div></div>`);
   /* mở một chặng thì đóng chặng khác, giữ đúng chỗ đang xem */
   $$(".unit>summary").forEach(x=>x.onclick=e=>{e.preventDefault();const u=x.parentNode,was=u.open,y=x.getBoundingClientRect().top;$$(".unit").forEach(z=>z.open=false);u.open=!was;route.open=+u.id.slice(1);scrollBy(0,x.getBoundingClientRect().top-y)})}
@@ -212,10 +257,11 @@ async function mine(){
   <section class="g"><h2>Nghe mình tiến bộ</h2><div id="vo" class="g"><p class="dim">Bản ghi âm thử thách nói sẽ nằm ở đây, để bạn so giọng mình lúc đầu và sau này. Bản ghi chỉ giữ trong máy.</p></div></section>
   <section><h2>Huy hiệu</h2><div class="bad">${BADGES().map((b,i)=>`<div class="${b[2]>=b[3]?"on":""}">${em(MEDAL[i])}<span><b>${b[0]}</b><small>${b[1]}</small><i class="mt"><i style="width:${Math.min(100,b[2]/b[3]*100)}%"></i></i></span><span>${b[2]>=b[3]?ic("ok"):`${b[2]}/${b[3]}`}</span></div>`).join("")}</div></section>
   <section class="g"><h2>Bảng tuần của lớp</h2>${me?`<p class="dim">Ai muốn tham gia mới hiện tên. Điểm tính từ bài học và câu nói trong tuần, thứ Hai làm lại từ đầu.</p><form class="row" id="nf"><input type="text" id="nk" maxlength="20" placeholder="Biệt danh của bạn" aria-label="Biệt danh" value="${esc(S.nick)}" style="flex:1 1 180px"><button>${S.nick?"Đổi tên":"Tham gia"}</button>${S.nick?'<button type="button" class="txt" id="lv">Rời bảng</button>':""}</form><div id="bd"></div>`:`<p class="dim">Đăng nhập bằng Gmail để tham gia.</p>`}</section>
+  <section class="g"><h2>Nhắc tôi học mỗi ngày</h2>${remind()}</section>
   <section><h2>Cài đặt</h2><label class="set">Giọng đọc chậm hơn một chút<input type="checkbox" id="sl" ${S.set.slow?"checked":""}></label><label class="set">Tiếng báo khi làm đúng<input type="checkbox" id="mu" ${S.set.mute?"":"checked"}></label><label class="set">Nền tối<input type="checkbox" id="dk" ${(ls.g("gt:theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"checked":""}></label>
-  <div class="set"><span>Lý do học và điểm bắt đầu</span><button id="su">Đổi</button></div><div class="set"><span>Nhắc tôi học lúc 20:00 mỗi ngày</span><a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("10 phút nói tiếng Anh")}&details=${encodeURIComponent(location.href.split("#")[0])}&dates=${day().replace(/-/g,"")}T200000/${day().replace(/-/g,"")}T201000&ctz=Asia/Ho_Chi_Minh&recur=RRULE:FREQ=DAILY">Thêm vào lịch</a></div>
+  <div class="set"><span>Lý do học và điểm bắt đầu</span><button id="su">Đổi</button></div><div class="set"><span>Kiểm tra đầu vào${S.lv?`<small>Lần gần nhất: khoảng ${esc(S.lv.v)}</small>`:""}</span><button data-go="kiemtra">${S.lv?"Làm lại":"Làm bài"}</button></div>
   <p class="dim" style="padding-top:14px;font-size:14px">Khi chấm câu nói, trình duyệt gửi giọng của bạn tới dịch vụ nhận giọng nói của Google hoặc Apple. App không lưu giọng đó.</p>${me?'<button class="txt" id="so">Đăng xuất</button>':""}</section></div>`);
-  if($("#in"))$("#in").onclick=login;
+  if($("#in"))$("#in").onclick=login;remindOn();
   $("#sl").onchange=e=>{S.set.slow=e.target.checked;save()};$("#mu").onchange=e=>{S.set.mute=!e.target.checked;save();ding()};$("#dk").onchange=e=>{ls.s("gt:theme",root.dataset.theme=e.target.checked?"dark":"light")};$("#su").onclick=setup;
   if($("#so"))$("#so").onclick=async()=>{await sync();try{await CLOUD.signOut()}catch(e){}me=null;ls.d("gt:me");S=join(ls.g(key()));gate("Bạn đã đăng xuất.")};
   if($("#cert"))$("#cert").onclick=()=>cert(st.filter(Boolean).length);
@@ -227,18 +273,18 @@ function cert(n){
   g.fillStyle="#d63a24";g.fillRect(0,0,1200,850);g.fillStyle="#fff";g.beginPath();g.roundRect(50,50,1100,750,[60,60,60,12]);g.fill();
   g.fillStyle="#1b1f3b";f(700,30);g.fillText("Giấy chứng nhận",110,150);g.fillStyle="#d63a24";f(800,96);g.fillText("Nói được ngay",106,260);
   const name=me?me.name:"Người học";g.fillStyle="#1b1f3b";let s=64;do f(800,s);while(g.measureText(name).width>960&&(s-=4)>20);g.fillText(name,110,410);
-  f(500,32);g.fillText(`đã hoàn thành ${n}/12 chặng giao tiếp thực tế`,110,475);g.fillText(`và nói thành tiếng ${S.said} câu tiếng Anh.`,110,522);
-  stamps().forEach((x,i)=>{g.beginPath();g.arc(145+i*82,630,30,0,7);g.fillStyle=x?UC[i]:"#e6e8f2";g.fill()});g.fillStyle="#5b6080";f(500,26);g.fillText(day().split("-").reverse().join("/")+"   Ms. Ngọc Huyền",110,735);
+  f(500,32);g.fillText(`đã hoàn thành ${n}/${DATA.length} chặng giao tiếp thực tế`,110,475);g.fillText(`và nói thành tiếng ${S.said} câu tiếng Anh.`,110,522);
+  stamps().forEach((x,i)=>{g.beginPath();g.arc(136+i*61,630,24,0,7);g.fillStyle=x?UC[i]:"#e6e8f2";g.fill()});g.fillStyle="#5b6080";f(500,26);g.fillText(day().split("-").reverse().join("/")+"   Ms. Ngọc Huyền",110,735);
   $("#cv").replaceChildren(c);c.setAttribute("role","img");c.setAttribute("aria-label","Giấy chứng nhận của "+name);
-  c.toBlob(async b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="giay-chung-nhan.png";a.textContent="Tải ảnh về";$("#cv").append(a)})}
+  c.toBlob(async b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="giay-chung-nhan.png";a.textContent="Tải ảnh về";$("#cv")?.append(a)})}
 
 /* ---------- Khung phiên học ---------- */
 const keepPos=(id,i)=>ls.s("gt:pos",{id,i});
-function session(steps,{id,back="hoc",end}){
+function session(steps,{id,back="hoc",end,total}){
   const p=ls.g("gt:pos");let i=id&&p?.id===id&&p.i<steps.length?p.i:0;
   const show=()=>{
     cut();hush();if(i>=steps.length){ls.d("gt:pos");end();return}if(id)keepPos(id,i);
-    app.className="";app.innerHTML=`<div class="ses"><div class="bar"><button aria-label="Thoát bài">${ic("x")}</button><div role="progressbar" aria-label="Tiến trình bài" aria-valuenow="${i}" aria-valuemax="${steps.length}"><i style="width:${i/steps.length*100}%"></i></div></div><main class="main" tabindex="-1"></main><div class="foot"></div></div>`;
+    app.className="";app.innerHTML=`<div class="ses"><div class="bar"><button aria-label="Thoát bài">${ic("x")}</button><div role="progressbar" aria-label="Tiến trình bài" aria-valuenow="${i}" aria-valuemax="${total||steps.length}"><i style="width:${i/(total||steps.length)*100}%"></i></div></div><main class="main" tabindex="-1"></main><div class="foot"></div></div>`;
     $(".bar button").onclick=()=>go(back);scrollTo(0,0);const m=$(".main"),f=$(".foot");m.focus({preventScroll:true});let used=false;const next=()=>{if(!used){used=true;i++;show()}};steps[i](m,f,next)};
   show()}
 const btn=(f,t,fn,off)=>{f.innerHTML=`<button class="go"${off?" disabled":""}>${t}</button>`;const b=$("button",f);b.onclick=fn;return b};
@@ -283,13 +329,13 @@ function lesson(id){
 function party(){const d=document.createElement("div");d.className="conf2";d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${[...UC,"#ffd23f"][i%13]};animation-delay:${Math.random()*.7}s"></i>`).join("");document.body.append(d);setTimeout(()=>d.remove(),3500)}
 function finish(old,xp,{t,can,n,before,after,a,extra="",who}){
   const first=studied(xp),k=streak(),nw=[...won()].filter(x=>!old.has(x));party();ding([523,659,784,1047]);
-  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny wi">${em("1f3c5")}<h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${me?"":`<div class="note"><p>Bạn đang học thử. Vào mục Của tôi để lưu lộ trình bằng Gmail.</p></div>`}</main><div class="foot"><button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div></div>`;scrollTo(0,0);$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
+  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny wi">${em("1f3c5")}<h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${first&&!S.set.rem?`<div class="note"><h3>Để mai không quên</h3>${remind()}</div>`:""}${me?"":`<div class="note"><p>Bạn đang học thử. Vào mục Của tôi để lưu lộ trình bằng Gmail.</p></div>`}</main><div class="foot"><button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div></div>`;scrollTo(0,0);remindOn();$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
 
 /* ảnh khoe kết quả: không có tên hay Gmail của người học */
 async function brag(b,who,a,text){
   b.disabled=true;const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d"),f=(w,s)=>g.font=`${w} ${s}px "Nunito",sans-serif`,k=streak();
   g.fillStyle=UC[a-1];g.fillRect(0,0,1080,1350);g.fillStyle="#ffd23f";g.beginPath();g.arc(790,1010,330,0,7);g.fill();
-  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART.bust(who,'xmlns="http://www.w3.org/2000/svg" width="640" height="640"'));await im.decode();g.drawImage(im,470,710,640,640)}catch(e){}
+  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART.bust(who,'xmlns="http://www.w3.org/2000/svg" width="640" height="640"').replace(">",">"+ART.DEFS));await im.decode();g.drawImage(im,470,710,640,640)}catch(e){}
   g.fillStyle="#fff";g.beginPath();g.roundRect(70,80,940,560,[60,60,60,14]);g.fill();g.fillStyle="#5b6080";f(700,38);g.fillText("Hôm nay mình luyện nói tiếng Anh",130,170);
   g.fillStyle="#1b1f3b";let z=74,L;do{f(800,z);L=[""];for(const w of (text[0].toUpperCase()+text.slice(1)).split(" ")){const n=(L.at(-1)+" "+w).trim();if(g.measureText(n).width>820)L.push(w);else L[L.length-1]=n}}while(L.length>4&&(z-=6)>40);L.forEach((x,i)=>g.fillText(x,130,275+i*z*1.2));
   g.fillStyle="#fff";[[k.n,"ngày liên tiếp"],[S.said,"câu đã nói"]].forEach(([n,t],i)=>{f(800,110);g.fillText(n,80,830+i*200);f(700,36);g.fillText(t,84,880+i*200)});f(800,44);g.fillText("Nói được ngay",80,1270);
@@ -391,8 +437,8 @@ function reflex(){
 /* ---------- Điều hướng ---------- */
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 function route(){
-  cut();hush();$(".conf2")?.remove();if(!me&&!ls.g("gt:khach")){gate();return}if(!S.why){setup();return}
-  const h=location.hash.slice(1)||"hoc";if(h==="hoc"||h==="on")route.from=h;const c=/^noi-(\d+)$/.exec(h),m=/^bai-(\d+-\d)$/.exec(h);
+  cut();hush();$(".conf2")?.remove();if(!me&&!ls.g("gt:khach")){gate();return}const h=location.hash.slice(1)||"hoc";if(h==="kiemtra"){placement();return}if(!S.why){setup();return}
+  if(h==="hoc"||h==="on")route.from=h;const c=/^noi-(\d+)$/.exec(h),m=/^bai-(\d+-\d)$/.exec(h);
   if(m&&ALL.includes(m[1])){m[1].endsWith("-5")?challenge(m[1]):lesson(m[1]);return}
   if(c&&CALLS[c[1]-1]){talk(+c[1]);return}
   ({on:review,phanxa:reflex,nghe:radio,onbai:drill,cuu:rescue,toi:mine}[h]||home)();

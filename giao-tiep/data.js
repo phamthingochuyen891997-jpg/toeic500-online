@@ -3095,6 +3095,1038 @@ const DATA=[
 ],
 "a": "It's so good to see you again! You won't believe what happened to me last summer. I was traveling alone when, all of a sudden, I lost my wallet. It turned out that a little boy had found it, and his family invited me to dinner. Looking back, it was the best day of my trip. Now I'm planning to study abroad, and if everything goes well, I'll leave next fall. I've also been watching a great series about two sisters who open a restaurant. You should definitely check it out. Anyway, that's enough about me. What have you been up to?"
 }
+},
+{
+"t": "Khách hàng khó tính",
+"lv": "B1+",
+"sub": "Bình tĩnh xử lý khi khách không vui",
+"l": [
+{
+"t": "Lắng nghe và xin lỗi",
+"can": "xoa dịu khách đang bực và hỏi rõ chuyện gì đã xảy ra",
+"p": [
+[
+"I'm really sorry about that.",
+"Tôi thật sự xin lỗi về chuyện đó."
+],
+[
+"I completely understand your frustration.",
+"Tôi hoàn toàn hiểu sự bực bội của anh chị."
+],
+[
+"Could you walk me through what happened?",
+"Anh chị kể lại từng bước chuyện đã xảy ra giúp tôi được không?"
+],
+[
+"Let me make sure I've got this right.",
+"Để tôi xác nhận lại xem mình hiểu đúng chưa."
+],
+[
+"Thank you for bringing this to our attention.",
+"Cảm ơn anh chị đã báo cho chúng tôi."
+]
+],
+"d": [
+[
+"I ordered this last week, and it arrived broken!",
+"Tôi đặt món này tuần trước, vậy mà nhận về thì nó bị vỡ!"
+],
+[
+"I'm really sorry about that. Could you walk me through what happened?",
+"Tôi thật sự xin lỗi về chuyện đó. Anh kể lại từng bước giúp tôi được không?"
+],
+[
+"I opened the box, and the screen was cracked. I need it for work tomorrow.",
+"Tôi mở hộp ra thì màn hình đã nứt. Mai tôi cần nó để làm việc."
+],
+[
+"I completely understand your frustration. So the box was fine, but the screen was cracked?",
+"Tôi hoàn toàn hiểu sự bực bội của anh. Vậy là hộp còn nguyên, nhưng màn hình bị nứt đúng không ạ?"
+],
+[
+"Yes, exactly. The box looked perfect.",
+"Đúng vậy. Cái hộp nhìn vẫn nguyên vẹn."
+],
+[
+"Got it. Thank you for bringing this to our attention. I'll take care of it right away.",
+"Tôi hiểu rồi. Cảm ơn anh đã báo cho chúng tôi. Tôi xử lý ngay đây."
+]
+],
+"s": "I'm really sorry about ___. Could you tell me more about ___?",
+"o": [
+"the delay, your order",
+"the mistake, the bill",
+"the damage, the package"
+],
+"tip": "Xin lỗi trước, hỏi sau. Nhắc lại vấn đề bằng lời của mình cho khách thấy bạn đang nghe, rồi mới nói tới cách giải quyết.",
+"m": "Nhớ lại một lần bạn hoặc người khác phàn nàn. Tập đáp lại bằng 3 câu: xin lỗi, hỏi rõ, nhắc lại vấn đề."
+},
+{
+"t": "Giải thích lý do",
+"can": "giải thích sự cố rõ ràng mà không đổ lỗi",
+"p": [
+[
+"It looks like there was a mix-up with your order.",
+"Có vẻ đơn hàng của anh chị đã bị nhầm."
+],
+[
+"We're a bit behind schedule because of the storm.",
+"Chúng tôi bị trễ một chút vì cơn bão."
+],
+[
+"That shouldn't have happened.",
+"Đáng lẽ chuyện đó không nên xảy ra."
+],
+[
+"I'll look into it and get back to you by noon.",
+"Tôi sẽ kiểm tra và báo lại anh chị trước buổi trưa."
+],
+[
+"I should have let you know sooner.",
+"Đáng lẽ tôi phải báo anh chị sớm hơn."
+]
+],
+"d": [
+[
+"Hello. My delivery was supposed to come on Monday. What's going on?",
+"Xin chào. Hàng của tôi đáng lẽ tới hôm thứ Hai. Có chuyện gì vậy?"
+],
+[
+"I'm sorry. We're a bit behind schedule because of the storm.",
+"Tôi xin lỗi. Chúng tôi bị trễ một chút vì cơn bão."
+],
+[
+"Then why did nobody call me?",
+"Vậy sao không ai gọi cho tôi?"
+],
+[
+"You're right. That shouldn't have happened. I should have let you know sooner.",
+"Anh nói đúng. Đáng lẽ chuyện đó không nên xảy ra. Tôi phải báo anh sớm hơn mới đúng."
+],
+[
+"OK. So when will it actually get here?",
+"Được rồi. Vậy thật sự thì khi nào hàng tới?"
+],
+[
+"Let me check with the driver. I'll look into it and get back to you by noon.",
+"Để tôi hỏi tài xế. Tôi sẽ kiểm tra và báo lại anh trước buổi trưa."
+]
+],
+"s": "We're running late because of ___. I'll get back to you by ___.",
+"o": [
+"heavy traffic, five o'clock",
+"a system problem, noon",
+"a staff shortage, tomorrow morning"
+],
+"tip": "\"Should have\" cộng động từ dạng ba dùng để nhận lỗi về việc đã qua: \"I should have called.\" Khi nói nhanh, nghe giống \"should've\".",
+"m": "Nghĩ tới một lần bạn trễ hẹn hoặc trễ việc. Nói 3 câu: lý do, nhận lỗi, và mốc thời gian cụ thể."
+},
+{
+"t": "Đưa ra cách giải quyết",
+"can": "đề nghị vài lựa chọn và chốt cách làm với khách",
+"p": [
+[
+"Here's what I can do for you.",
+"Đây là điều tôi có thể làm cho anh chị."
+],
+[
+"Would you rather have a refund or a replacement?",
+"Anh chị muốn hoàn tiền hay đổi cái mới hơn?"
+],
+[
+"We'll cover the shipping, of course.",
+"Tất nhiên phí vận chuyển chúng tôi chịu."
+],
+[
+"Would that work for you?",
+"Như vậy có ổn với anh chị không?"
+],
+[
+"As a small apology, here's ten percent off your next order.",
+"Thay lời xin lỗi, xin tặng anh chị giảm mười phần trăm cho đơn sau."
+]
+],
+"d": [
+[
+"So, what are you going to do about it?",
+"Vậy anh chị định giải quyết thế nào?"
+],
+[
+"Here's what I can do for you. Would you rather have a refund or a replacement?",
+"Đây là điều tôi có thể làm cho chị. Chị muốn hoàn tiền hay đổi cái mới hơn?"
+],
+[
+"A replacement, I guess. But I'm not paying for shipping again.",
+"Chắc là đổi cái mới. Nhưng tôi không trả phí vận chuyển lần nữa đâu."
+],
+[
+"We'll cover the shipping, of course. It'll be there by Thursday. Would that work for you?",
+"Tất nhiên phí vận chuyển chúng tôi chịu. Thứ Năm hàng sẽ tới. Như vậy có ổn với chị không?"
+],
+[
+"Thursday is fine. Thank you.",
+"Thứ Năm được. Cảm ơn."
+],
+[
+"Thank you for your patience. As a small apology, here's ten percent off your next order.",
+"Cảm ơn chị đã kiên nhẫn. Thay lời xin lỗi, xin tặng chị giảm mười phần trăm cho đơn sau."
+]
+],
+"s": "Would you rather ___ or ___?",
+"o": [
+"get a refund, get a new one",
+"come back later, wait here",
+"pay by card, pay in cash"
+],
+"tip": "Đưa hai lựa chọn thay vì hỏi \"What do you want?\". Khách thấy mình được quyết định, còn bạn vẫn giữ được phạm vi mình làm được.",
+"m": "Tập đưa hai lựa chọn bằng \"Would you rather... or...?\" cho 3 tình huống: đổi hàng, đổi giờ hẹn, đổi món."
+},
+{
+"t": "Từ chối mà vẫn lịch sự",
+"can": "nói không với yêu cầu quá mức mà không làm khách phật lòng",
+"p": [
+[
+"I'm afraid that's not something I can do.",
+"E là việc đó tôi không làm được."
+],
+[
+"I wish I could, but it's against our policy.",
+"Tôi cũng muốn lắm, nhưng quy định không cho phép."
+],
+[
+"What I can do is offer you store credit.",
+"Điều tôi làm được là đổi thành tiền mua hàng tại tiệm."
+],
+[
+"Let me check with my manager.",
+"Để tôi hỏi lại quản lý."
+],
+[
+"I appreciate your understanding.",
+"Cảm ơn anh chị đã thông cảm."
+]
+],
+"d": [
+[
+"I bought this three months ago, and I'd like all my money back.",
+"Tôi mua cái này ba tháng trước, và tôi muốn lấy lại toàn bộ tiền."
+],
+[
+"I wish I could, but it's against our policy. We only give refunds within thirty days.",
+"Tôi cũng muốn lắm, nhưng quy định không cho phép. Chúng tôi chỉ hoàn tiền trong vòng ba mươi ngày."
+],
+[
+"That's ridiculous. I'm a regular customer here!",
+"Thật vô lý. Tôi là khách quen ở đây mà!"
+],
+[
+"I know, and we really value that. What I can do is offer you store credit.",
+"Tôi biết, và chúng tôi rất quý điều đó. Điều tôi làm được là đổi thành tiền mua hàng tại tiệm."
+],
+[
+"Hmm. For the full price?",
+"Hừm. Đúng bằng giá gốc chứ?"
+],
+[
+"Let me check with my manager. I'll be right back. I appreciate your understanding.",
+"Để tôi hỏi lại quản lý. Tôi quay lại ngay. Cảm ơn anh đã thông cảm."
+]
+],
+"s": "I'm afraid I can't ___, but what I can do is ___.",
+"o": [
+"change the price, throw in a free bag",
+"open early, save you a table",
+"cancel it, change the date"
+],
+"tip": "Công thức nói không: \"I'm afraid I can't..., but what I can do is...\". Luôn kèm một điều bạn làm được, câu từ chối sẽ nhẹ hẳn.",
+"m": "Hôm nay, khi phải từ chối ai một việc, thử kèm ngay một lựa chọn khác. Nói thầm câu đó bằng tiếng Anh."
+}
+],
+"ch": {
+"s": "Khách gọi tới vì nhận nhầm hàng và đang rất bực. Bạn là người trực điện thoại.",
+"c": [
+"Xin lỗi và cho thấy bạn hiểu",
+"Hỏi hoặc nhắc lại vấn đề",
+"Giải thích ngắn gọn",
+"Đưa ra hai lựa chọn",
+"Cảm ơn khách"
+],
+"a": "I'm really sorry about that, and I completely understand your frustration. Let me make sure I've got this right. You ordered a blue jacket, but you got a red one, right? It looks like there was a mix-up with your order. Here's what I can do for you. Would you rather have a refund or a replacement? We'll cover the shipping, of course. Thank you for your patience."
+}
+},
+{
+"t": "Thuyết trình",
+"lv": "B2",
+"sub": "Mở đầu tự tin, nói mạch lạc, trả lời được câu hỏi khó",
+"l": [
+{
+"t": "Mở đầu cuốn hút",
+"can": "mở đầu bài nói và cho người nghe biết sẽ nghe gì",
+"p": [
+[
+"Thanks for making the time today.",
+"Cảm ơn mọi người đã dành thời gian hôm nay."
+],
+[
+"Let me start with a quick question.",
+"Tôi xin bắt đầu bằng một câu hỏi nhanh."
+],
+[
+"I'll keep this short, about ten minutes.",
+"Tôi sẽ nói ngắn thôi, khoảng mười phút."
+],
+[
+"I'll walk you through three main points.",
+"Tôi sẽ đi qua ba ý chính với mọi người."
+],
+[
+"Feel free to jump in with questions.",
+"Mọi người cứ thoải mái ngắt lời để hỏi."
+]
+],
+"d": [
+[
+"OK, everyone's here. The floor is yours.",
+"Rồi, mọi người đủ cả. Mời bạn bắt đầu."
+],
+[
+"Thanks for making the time today. Let me start with a quick question. How many emails did you get this morning?",
+"Cảm ơn mọi người đã dành thời gian hôm nay. Tôi xin bắt đầu bằng một câu hỏi nhanh. Sáng nay bạn nhận bao nhiêu email?"
+],
+[
+"Ha! At least forty, and I haven't opened half of them.",
+"Ha! Ít nhất bốn mươi, mà tôi còn chưa mở một nửa."
+],
+[
+"Exactly. That's the problem I want to talk about. I'll walk you through three main points.",
+"Chính xác. Đó là vấn đề tôi muốn nói tới. Tôi sẽ đi qua ba ý chính với mọi người."
+],
+[
+"Sounds good. How long will it take?",
+"Nghe hay đó. Mất bao lâu vậy?"
+],
+[
+"I'll keep this short, about ten minutes. Feel free to jump in with questions.",
+"Tôi sẽ nói ngắn thôi, khoảng mười phút. Mọi người cứ thoải mái ngắt lời để hỏi."
+]
+],
+"s": "Today I'd like to talk about ___. It matters because ___.",
+"o": [
+"our new app, it saves everyone time",
+"food waste, it costs us money",
+"online safety, it affects all of us"
+],
+"tip": "Đừng mở đầu bằng \"My English is not good\". Một câu hỏi hoặc một con số bất ngờ kéo sự chú ý về phía bạn nhanh hơn nhiều.",
+"m": "Chọn một chủ đề bạn biết rõ. Ghi âm 30 giây mở đầu: cảm ơn, một câu hỏi, và ba ý sẽ nói."
+},
+{
+"t": "Nói về số liệu",
+"can": "mô tả con số tăng giảm và nói nó có nghĩa gì",
+"p": [
+[
+"As you can see, sales went up by twenty percent.",
+"Như mọi người thấy, doanh số tăng hai mươi phần trăm."
+],
+[
+"The number has more than doubled since March.",
+"Con số đã tăng hơn gấp đôi kể từ tháng Ba."
+],
+[
+"There was a slight drop in June.",
+"Tháng Sáu có giảm nhẹ."
+],
+[
+"What this tells us is that people want faster service.",
+"Điều này cho thấy mọi người muốn được phục vụ nhanh hơn."
+],
+[
+"Roughly one in three customers came back.",
+"Khoảng một phần ba khách hàng đã quay lại."
+]
+],
+"d": [
+[
+"So, how did we do this year?",
+"Vậy năm nay chúng ta làm ăn thế nào?"
+],
+[
+"Really well. As you can see, sales went up by twenty percent.",
+"Rất tốt. Như mọi người thấy, doanh số tăng hai mươi phần trăm."
+],
+[
+"Nice! But what happened here, in the summer?",
+"Hay quá! Nhưng chuyện gì xảy ra ở đây, vào mùa hè?"
+],
+[
+"Good eye. There was a slight drop in June, when we changed our website.",
+"Bạn tinh thật. Tháng Sáu có giảm nhẹ, lúc chúng ta đổi trang web."
+],
+[
+"I see. And are people coming back to buy again?",
+"Tôi hiểu rồi. Thế khách có quay lại mua nữa không?"
+],
+[
+"Yes. Roughly one in three customers came back. What this tells us is that people like the new site.",
+"Có. Khoảng một phần ba khách hàng đã quay lại. Điều này cho thấy mọi người thích trang mới."
+]
+],
+"s": "___ went up by ___ this year.",
+"o": [
+"Our sales, ten percent",
+"My rent, half a million dong",
+"The number of students, a third"
+],
+"tip": "\"Go up by 20%\" là tăng thêm 20%, còn \"go up to 20%\" là tăng tới mức 20%. Nói xong con số, thêm \"What this tells us is...\" để giải thích ý nghĩa.",
+"m": "Mở điện thoại xem thời gian dùng màn hình tuần này. Nói 3 câu tiếng Anh về con số đó: tăng hay giảm, bao nhiêu, vì sao."
+},
+{
+"t": "Chuyển ý và nhấn mạnh",
+"can": "dẫn người nghe từ ý này sang ý khác mà không bị lạc",
+"p": [
+[
+"That brings me to my next point.",
+"Điều đó dẫn tôi tới ý tiếp theo."
+],
+[
+"Let's take a closer look at the cost.",
+"Chúng ta hãy nhìn kỹ hơn vào chi phí."
+],
+[
+"Here's the key thing to remember.",
+"Đây là điều quan trọng cần nhớ."
+],
+[
+"To give you an example, we saved two hours a day.",
+"Ví dụ cụ thể, chúng tôi tiết kiệm được hai giờ mỗi ngày."
+],
+[
+"In other words, small changes add up.",
+"Nói cách khác, nhiều thay đổi nhỏ cộng lại thành lớn."
+]
+],
+"d": [
+[
+"I like the idea, but does it really save time?",
+"Tôi thích ý tưởng này, nhưng nó có thật sự tiết kiệm thời gian không?"
+],
+[
+"It does. To give you an example, we saved two hours a day.",
+"Có. Ví dụ cụ thể, chúng tôi tiết kiệm được hai giờ mỗi ngày."
+],
+[
+"Two hours? That's a lot. But it must be expensive.",
+"Hai giờ? Nhiều đó. Nhưng chắc là tốn kém lắm."
+],
+[
+"That brings me to my next point. Let's take a closer look at the cost.",
+"Điều đó dẫn tôi tới ý tiếp theo. Chúng ta hãy nhìn kỹ hơn vào chi phí."
+],
+[
+"OK. So what's the bottom line?",
+"Được. Vậy tóm lại là sao?"
+],
+[
+"Here's the key thing to remember. It pays for itself in six months.",
+"Đây là điều quan trọng cần nhớ. Sau sáu tháng là hòa vốn."
+]
+],
+"s": "Here's the key thing to remember: ___. To give you an example, ___.",
+"o": [
+"practice beats talent, I spoke ten minutes a day",
+"small habits matter, I stopped using my phone at night",
+"planning saves money, we booked two months early"
+],
+"tip": "Trước ý quan trọng, dừng hẳn một nhịp rồi mới nói. Người nghe sẽ tự ngẩng lên. Im lặng hai giây không hề dài như bạn tưởng.",
+"m": "Nói một phút về một thói quen tốt. Phải dùng được ít nhất hai câu chuyển ý trong bài."
+},
+{
+"t": "Trả lời câu hỏi khó",
+"can": "giữ bình tĩnh khi bị hỏi bất ngờ và kết thúc gọn gàng",
+"p": [
+[
+"That's a fair question.",
+"Câu hỏi đó rất hợp lý."
+],
+[
+"I don't have the exact figure on me.",
+"Tôi không có con số chính xác ngay lúc này."
+],
+[
+"Can I get back to you on that?",
+"Tôi trả lời bạn sau về việc này được không?"
+],
+[
+"If I understood you correctly, you're asking about safety.",
+"Nếu tôi hiểu đúng thì bạn đang hỏi về độ an toàn."
+],
+[
+"To sum up, it's faster, cheaper and easier.",
+"Tóm lại, nó nhanh hơn, rẻ hơn và dễ hơn."
+]
+],
+"d": [
+[
+"What if something goes wrong with the system?",
+"Nếu hệ thống gặp trục trặc thì sao?"
+],
+[
+"That's a fair question. If I understood you correctly, you're asking about safety.",
+"Câu hỏi đó rất hợp lý. Nếu tôi hiểu đúng thì bạn đang hỏi về độ an toàn."
+],
+[
+"Yes. How often has it failed so far?",
+"Đúng vậy. Tới giờ nó bị lỗi bao nhiêu lần rồi?"
+],
+[
+"I don't have the exact figure on me. Can I get back to you on that?",
+"Tôi không có con số chính xác ngay lúc này. Tôi trả lời bạn sau được không?"
+],
+[
+"Sure, an email is fine. Anything else to add?",
+"Được, gửi email là được. Bạn còn gì muốn nói thêm không?"
+],
+[
+"Just this. To sum up, it's faster, cheaper and easier. Thank you all for listening.",
+"Chỉ một điều thôi. Tóm lại, nó nhanh hơn, rẻ hơn và dễ hơn. Cảm ơn mọi người đã lắng nghe."
+]
+],
+"s": "If I understood you correctly, you're asking ___.",
+"o": [
+"how much it costs",
+"who will be in charge",
+"when we can start"
+],
+"tip": "Nhắc lại câu hỏi trước khi trả lời. Bạn có thêm vài giây để nghĩ, cả phòng nghe rõ câu hỏi, và bạn chắc là mình hiểu đúng.",
+"m": "Nhờ một người hỏi bạn 3 câu bất kỳ về công việc hoặc việc học. Câu nào cũng nhắc lại rồi mới trả lời."
+}
+],
+"ch": {
+"s": "Bạn có 60 giây thuyết trình với cả nhóm về một ý tưởng giúp tiết kiệm thời gian.",
+"c": [
+"Mở đầu bằng một câu hỏi",
+"Nói rõ ý tưởng của bạn",
+"Đưa một con số hoặc ví dụ",
+"Nhấn mạnh điều cần nhớ",
+"Tóm lại và mời đặt câu hỏi"
+],
+"a": "Thanks for making the time today. Let me start with a quick question. How many hours do you spend in meetings every week? For our team, it's about ten. My idea is simple. Let's stand up during short meetings. To give you an example, another team tried it, and their meetings went down from an hour to twenty minutes. Here's the key thing to remember: small changes add up. To sum up, it's free, it's easy, and we can start tomorrow. Any questions?"
+}
+},
+{
+"t": "Họp và thương lượng",
+"lv": "B2",
+"sub": "Bảo vệ ý mình, nhường đúng chỗ, chốt cho rõ",
+"l": [
+{
+"t": "Chen vào và giữ lượt nói",
+"can": "góp ý trong cuộc họp mà không bị lấn lời",
+"p": [
+[
+"Can I jump in here for a second?",
+"Cho tôi chen vào một chút được không?"
+],
+[
+"Sorry, just let me finish my point.",
+"Xin lỗi, cho tôi nói hết ý đã."
+],
+[
+"Going back to what Linh said earlier...",
+"Quay lại điều Linh nói lúc nãy..."
+],
+[
+"I'd like to hear what you think, Omar.",
+"Tôi muốn nghe ý kiến của bạn, Omar."
+],
+[
+"Let's not get sidetracked.",
+"Chúng ta đừng đi lạc đề."
+]
+],
+"d": [
+[
+"So we all agree. We launch in May, and then we can talk about the office party.",
+"Vậy là mọi người đồng ý. Tháng Năm mình ra mắt, rồi bàn chuyện tiệc công ty."
+],
+[
+"Can I jump in here for a second? I think May is too early.",
+"Cho tôi chen vào một chút được không? Tôi nghĩ tháng Năm sớm quá."
+],
+[
+"But we already told the client that...",
+"Nhưng mình đã nói với khách là..."
+],
+[
+"Sorry, just let me finish my point. We still have two weeks of testing left.",
+"Xin lỗi, cho tôi nói hết ý đã. Chúng ta còn hai tuần kiểm thử nữa."
+],
+[
+"Hmm, fair enough. And about the party, I was thinking of a boat trip...",
+"Ừm, cũng đúng. Còn về bữa tiệc, tôi đang nghĩ tới chuyến đi thuyền..."
+],
+[
+"That sounds fun, but let's not get sidetracked. I'd like to hear what you think about June.",
+"Nghe vui đó, nhưng chúng ta đừng đi lạc đề. Tôi muốn nghe bạn nghĩ gì về tháng Sáu."
+]
+],
+"s": "Can I jump in here? I think ___ because ___.",
+"o": [
+"we need more time, testing isn't finished",
+"we should wait, the price may drop",
+"it's a good plan, it's simple"
+],
+"tip": "Muốn chen vào, hãy nói \"Can I jump in here?\" ngay khi người kia lấy hơi. Đợi có khoảng lặng thật sự thì thường không bao giờ tới lượt.",
+"m": "Xem một đoạn phỏng vấn hoặc tranh luận 5 phút. Đếm xem người ta chen vào bằng câu nào, rồi nhại lại 3 câu."
+},
+{
+"t": "Phản đối khéo léo",
+"can": "nêu lo ngại và không đồng ý mà vẫn giữ hòa khí",
+"p": [
+[
+"I see where you're coming from.",
+"Tôi hiểu vì sao bạn nghĩ vậy."
+],
+[
+"I'm not entirely convinced it would work.",
+"Tôi chưa hoàn toàn tin là nó sẽ hiệu quả."
+],
+[
+"My main concern is the budget.",
+"Điều tôi lo nhất là ngân sách."
+],
+[
+"Have you considered starting small?",
+"Bạn đã nghĩ tới việc làm thử quy mô nhỏ trước chưa?"
+],
+[
+"That could work, as long as we stay on budget.",
+"Vậy cũng được, miễn là không vượt ngân sách."
+]
+],
+"d": [
+[
+"I think we should move everything online next month. All of it.",
+"Tôi nghĩ tháng tới mình nên chuyển hết lên mạng. Tất cả luôn."
+],
+[
+"I see where you're coming from, but I'm not entirely convinced it would work.",
+"Tôi hiểu vì sao bạn nghĩ vậy, nhưng tôi chưa hoàn toàn tin là nó sẽ hiệu quả."
+],
+[
+"Why not? Everybody else is doing it.",
+"Sao lại không? Ai cũng đang làm vậy mà."
+],
+[
+"My main concern is the budget. Have you considered starting small?",
+"Điều tôi lo nhất là ngân sách. Bạn đã nghĩ tới việc làm thử quy mô nhỏ trước chưa?"
+],
+[
+"You mean, try it with just one team first?",
+"Ý bạn là thử với một nhóm trước thôi hả?"
+],
+[
+"Exactly. That could work, as long as we stay on budget.",
+"Đúng vậy. Vậy cũng được, miễn là không vượt ngân sách."
+]
+],
+"s": "I see your point, but my main concern is ___.",
+"o": [
+"the cost",
+"how long it will take",
+"what our customers will think"
+],
+"tip": "Người bản xứ hay làm nhẹ lời phản đối: \"not entirely convinced\" thay cho \"I don't believe it\". Ý vẫn rõ mà người nghe không mất mặt.",
+"m": "Nghĩ tới một ý kiến bạn không đồng ý gần đây. Nói lại sự phản đối bằng 3 bước: ghi nhận, lo ngại, đề nghị khác."
+},
+{
+"t": "Thương lượng giá và điều kiện",
+"can": "trả giá, nhường một chút và đổi lại được điều mình cần",
+"p": [
+[
+"Is there any room to move on the price?",
+"Giá này còn thương lượng được không?"
+],
+[
+"That's a little more than we had in mind.",
+"Mức đó hơi cao hơn chúng tôi dự tính."
+],
+[
+"What if we ordered a larger quantity?",
+"Nếu chúng tôi đặt số lượng lớn hơn thì sao?"
+],
+[
+"Could you meet us halfway?",
+"Mỗi bên nhường một nửa được không?"
+],
+[
+"I think we can live with that.",
+"Tôi nghĩ mức đó chúng tôi chấp nhận được."
+]
+],
+"d": [
+[
+"So, for a hundred chairs, the price is five thousand dollars.",
+"Vậy một trăm cái ghế, giá là năm nghìn đô."
+],
+[
+"Hmm. That's a little more than we had in mind. Is there any room to move on the price?",
+"Hừm. Mức đó hơi cao hơn chúng tôi dự tính. Giá này còn thương lượng được không?"
+],
+[
+"Not much, I'm afraid. These are our best chairs.",
+"E là không nhiều. Đây là loại ghế tốt nhất của chúng tôi."
+],
+[
+"I understand. What if we ordered a larger quantity? Say, a hundred and fifty?",
+"Tôi hiểu. Nếu chúng tôi đặt số lượng lớn hơn thì sao? Chẳng hạn một trăm năm mươi cái?"
+],
+[
+"In that case, I could give you ten percent off.",
+"Nếu vậy thì tôi giảm cho anh chị mười phần trăm."
+],
+[
+"Ten percent, with free delivery? Then I think we can live with that.",
+"Mười phần trăm, kèm giao hàng miễn phí? Vậy thì tôi nghĩ chúng tôi chấp nhận được."
+]
+],
+"s": "If we ___, could you ___?",
+"o": [
+"pay today, lower the price",
+"sign for a year, include the internet",
+"order two, throw in free delivery"
+],
+"tip": "Đừng nhường mà không đổi lại gì. Mẫu câu \"If we..., could you...?\" luôn gắn điều bạn cho với điều bạn muốn nhận.",
+"m": "Lần tới đi chợ hoặc thuê đồ, thử trả giá theo kiểu \"Nếu tôi lấy hai cái thì...\". Về nhà nói lại bằng tiếng Anh."
+},
+{
+"t": "Chốt việc và người làm",
+"can": "tóm tắt thỏa thuận và giao việc rõ ràng",
+"p": [
+[
+"Let's go over what we've agreed on.",
+"Chúng ta điểm lại những gì đã thống nhất nhé."
+],
+[
+"Who's going to take the lead on this?",
+"Ai sẽ phụ trách chính việc này?"
+],
+[
+"I'll follow up with an email this afternoon.",
+"Chiều nay tôi sẽ gửi email tóm tắt lại."
+],
+[
+"Can we set a deadline for the first draft?",
+"Mình đặt hạn cho bản nháp đầu tiên được không?"
+],
+[
+"Are we all on the same page?",
+"Mọi người đều hiểu giống nhau rồi chứ?"
+]
+],
+"d": [
+[
+"Great meeting. I think we're almost done here.",
+"Họp tốt lắm. Tôi nghĩ mình gần xong rồi."
+],
+[
+"Before we go, let's go over what we've agreed on. Who's going to take the lead on this?",
+"Trước khi về, chúng ta điểm lại những gì đã thống nhất nhé. Ai sẽ phụ trách chính việc này?"
+],
+[
+"I can do that. I'll need some help with the design, though.",
+"Tôi làm được. Nhưng tôi cần người giúp phần thiết kế."
+],
+[
+"I'll help you with that. Can we set a deadline for the first draft?",
+"Tôi sẽ giúp phần đó. Mình đặt hạn cho bản nháp đầu tiên được không?"
+],
+[
+"How about next Friday?",
+"Thứ Sáu tuần sau thì sao?"
+],
+[
+"Perfect. I'll follow up with an email this afternoon, so we're all on the same page.",
+"Tuyệt. Chiều nay tôi sẽ gửi email tóm tắt lại để mọi người hiểu giống nhau."
+]
+],
+"s": "I'll take care of ___, and I'll have it ready by ___.",
+"o": [
+"the slides, Monday morning",
+"the budget, the end of the week",
+"the invitations, tomorrow night"
+],
+"tip": "Việc không có tên người và ngày thì thường không ai làm. Trước khi rời cuộc họp, hỏi đủ ba thứ: ai, việc gì, khi nào.",
+"m": "Sau lần làm việc nhóm hoặc họp gần nhất, viết 3 câu tiếng Anh tóm tắt: đã thống nhất gì, ai làm, hạn khi nào."
+}
+],
+"ch": {
+"s": "Nhóm bạn muốn làm một việc quá gấp. Bạn phải thuyết phục họ dời hạn lại hai tuần.",
+"c": [
+"Xin chen vào lịch sự",
+"Ghi nhận ý của họ",
+"Nêu lo ngại chính",
+"Đề nghị một cách đổi lại",
+"Chốt ai làm gì, khi nào"
+],
+"a": "Can I jump in here for a second? I see where you're coming from, and I know the client is waiting. But my main concern is quality. We still have a lot of testing to do. What if we showed them a short demo this Friday, and moved the launch back two weeks? That way, they see progress, and we get it right. If that works for everyone, I'll take care of the demo, and I'll follow up with an email this afternoon. Are we all on the same page?"
+}
+},
+{
+"t": "Trò chuyện sâu, tự nhiên",
+"lv": "B2",
+"sub": "Vượt qua câu xã giao để nói chuyện thật sự",
+"l": [
+{
+"t": "Làm quen trong hội thảo",
+"can": "bắt chuyện chuyên nghiệp và để lại ấn tượng",
+"p": [
+[
+"What brings you here today?",
+"Điều gì đưa bạn tới đây hôm nay?"
+],
+[
+"I've been in this field for about five years.",
+"Tôi làm trong ngành này khoảng năm năm rồi."
+],
+[
+"I'd love to pick your brain about that.",
+"Tôi rất muốn hỏi thêm kinh nghiệm của bạn về chuyện đó."
+],
+[
+"What's the most challenging part of your job?",
+"Phần khó nhất trong công việc của bạn là gì?"
+],
+[
+"We should definitely keep in touch.",
+"Mình nhất định phải giữ liên lạc nhé."
+]
+],
+"d": [
+[
+"Hi there. Great talk, wasn't it?",
+"Chào bạn. Bài nói hay quá nhỉ?"
+],
+[
+"It really was. I'm Linh. So, what brings you here today?",
+"Hay thật. Mình là Linh. Điều gì đưa bạn tới đây hôm nay?"
+],
+[
+"I run a small travel company, and I'm looking for new ideas.",
+"Mình điều hành một công ty du lịch nhỏ, và đang tìm ý tưởng mới."
+],
+[
+"Oh, interesting! What's the most challenging part of your job?",
+"Ồ, thú vị quá! Phần khó nhất trong công việc của bạn là gì?"
+],
+[
+"Honestly? Finding good guides who speak English well.",
+"Nói thật hả? Là tìm hướng dẫn viên giỏi, nói tiếng Anh tốt."
+],
+[
+"I might know someone. We should definitely keep in touch. Do you have a card?",
+"Có thể mình biết một người. Mình nhất định phải giữ liên lạc nhé. Bạn có danh thiếp không?"
+]
+],
+"s": "I've been in ___ for ___, and I'm here to ___.",
+"o": [
+"marketing, three years, meet new people",
+"education, ten years, learn about technology",
+"sales, six months, get some advice"
+],
+"tip": "Hỏi \"What's the most challenging part of your job?\" hay hơn \"What do you do?\" vì người ta phải kể chuyện, không chỉ đọc chức danh.",
+"m": "Soạn và tập nói lời giới thiệu 20 giây: bạn làm gì, bao lâu, và đang quan tâm điều gì."
+},
+{
+"t": "Nói ý kiến nhiều chiều",
+"can": "nói một ý kiến có cả mặt được và chưa được",
+"p": [
+[
+"I'm in two minds about it.",
+"Chuyện này tôi đang phân vân hai đường."
+],
+[
+"On the one hand, it saves a lot of time.",
+"Một mặt, nó tiết kiệm rất nhiều thời gian."
+],
+[
+"It really depends on how you use it.",
+"Còn tùy bạn dùng nó thế nào."
+],
+[
+"I used to think so, but I've changed my mind.",
+"Hồi trước tôi cũng nghĩ vậy, nhưng giờ tôi đổi ý rồi."
+],
+[
+"That's one way of looking at it.",
+"Đó cũng là một cách nhìn."
+]
+],
+"d": [
+[
+"Do you think working from home is a good thing?",
+"Bạn có nghĩ làm việc ở nhà là điều tốt không?"
+],
+[
+"I'm in two minds about it. On the one hand, it saves a lot of time.",
+"Chuyện này mình đang phân vân hai đường. Một mặt, nó tiết kiệm rất nhiều thời gian."
+],
+[
+"But people get lonely, don't they?",
+"Nhưng người ta sẽ thấy cô đơn, đúng không?"
+],
+[
+"Some do. It really depends on how you use it. I meet friends for lunch on those days.",
+"Có người như vậy. Còn tùy bạn dùng nó thế nào. Những ngày đó mình hẹn bạn bè ăn trưa."
+],
+[
+"Personally, I think everyone works harder in the office.",
+"Riêng mình thì nghĩ ai ở văn phòng cũng làm chăm hơn."
+],
+[
+"That's one way of looking at it. I used to think so, but I've changed my mind.",
+"Đó cũng là một cách nhìn. Hồi trước mình cũng nghĩ vậy, nhưng giờ mình đổi ý rồi."
+]
+],
+"s": "On the one hand, ___. On the other hand, ___.",
+"o": [
+"city life is exciting, it's expensive",
+"social media keeps us close, it takes up our time",
+"living alone is quiet, it can get lonely"
+],
+"tip": "\"That's one way of looking at it\" là cách rất lịch sự để nói bạn không đồng ý. Nếu nghe câu này, đừng vội nghĩ họ khen ý của bạn.",
+"m": "Chọn một chuyện nhiều người tranh cãi, như học thêm hay nuôi thú cưng. Nói một phút, có đủ hai mặt rồi chốt ý bạn."
+},
+{
+"t": "Giả định và tiếc nuối",
+"can": "nói về điều đã có thể khác đi",
+"p": [
+[
+"If I had known, I would have come earlier.",
+"Nếu biết trước thì tôi đã tới sớm hơn."
+],
+[
+"I wish I had started sooner.",
+"Ước gì tôi bắt đầu sớm hơn."
+],
+[
+"Looking back, it was the right decision.",
+"Nhìn lại thì đó là quyết định đúng."
+],
+[
+"What would you have done in my place?",
+"Nếu là tôi thì bạn đã làm gì?"
+],
+[
+"It turned out to be a blessing in disguise.",
+"Hóa ra trong cái rủi lại có cái may."
+]
+],
+"d": [
+[
+"Do you have any regrets about leaving your old job?",
+"Bạn có tiếc gì khi nghỉ công việc cũ không?"
+],
+[
+"Not really. Looking back, it was the right decision. I just wish I had started sooner.",
+"Không hẳn. Nhìn lại thì đó là quyết định đúng. Mình chỉ ước đã bắt đầu sớm hơn."
+],
+[
+"Was it hard at the beginning?",
+"Lúc đầu có khó không?"
+],
+[
+"Very. I lost my first big client. But it turned out to be a blessing in disguise.",
+"Khó lắm. Mình mất khách lớn đầu tiên. Nhưng hóa ra trong cái rủi lại có cái may."
+],
+[
+"Really? How come?",
+"Thật hả? Sao vậy?"
+],
+[
+"It pushed me to learn new skills. What would you have done in my place?",
+"Chuyện đó buộc mình học kỹ năng mới. Nếu là mình thì bạn đã làm gì?"
+]
+],
+"s": "If I had ___, I would have ___.",
+"o": [
+"studied harder, passed the test",
+"left earlier, caught the train",
+"known about it, told you"
+],
+"tip": "Khi nói nhanh, \"would have\" nghe như \"would've\" hoặc \"woulda\". Tập nói liền một hơi: \"I would've come earlier.\"",
+"m": "Nghĩ tới một quyết định cũ của bạn. Nói 3 câu: đã làm gì, nếu làm khác thì sao, và bây giờ bạn thấy thế nào."
+},
+{
+"t": "Gỡ hiểu lầm",
+"can": "nói lại cho đúng ý khi bị hiểu sai",
+"p": [
+[
+"That's not quite what I meant.",
+"Ý tôi không hẳn là vậy."
+],
+[
+"Let me put it another way.",
+"Để tôi nói theo cách khác."
+],
+[
+"I didn't mean to sound rude.",
+"Tôi không cố ý nói nghe khó chịu như vậy."
+],
+[
+"No offense taken.",
+"Tôi không để bụng đâu."
+],
+[
+"I'm glad we cleared that up.",
+"May là mình đã nói rõ được với nhau."
+]
+],
+"d": [
+[
+"So you think my cooking is terrible?",
+"Vậy là bạn thấy mình nấu ăn dở lắm hả?"
+],
+[
+"No, that's not quite what I meant! Let me put it another way. It was just a little spicy for me.",
+"Không, ý mình không hẳn là vậy! Để mình nói theo cách khác. Chỉ là món đó hơi cay với mình."
+],
+[
+"Oh! When you said \"interesting\", I thought you hated it.",
+"Ồ! Lúc bạn nói \"thú vị\", mình tưởng bạn ghét món đó."
+],
+[
+"I'm so sorry. I didn't mean to sound rude. I actually had two bowls!",
+"Mình xin lỗi. Mình không cố ý nói nghe khó chịu như vậy. Thật ra mình ăn tới hai bát mà!"
+],
+[
+"Ha! That's true. No offense taken.",
+"Ha! Đúng thật. Mình không để bụng đâu."
+],
+[
+"I'm glad we cleared that up. Can you teach me how to make it?",
+"May là mình đã nói rõ được với nhau. Bạn dạy mình nấu món đó được không?"
+]
+],
+"s": "I didn't mean ___. What I meant was ___.",
+"o": [
+"it was bad, it was different",
+"you were wrong, I wasn't sure",
+"right now, sometime this week"
+],
+"tip": "Khi người bản xứ nói món ăn hay ý tưởng của bạn \"interesting\" với giọng ngập ngừng, có thể họ đang chê khéo. Khen thật thì họ thường nói cụ thể hơn.",
+"m": "Nhớ lại một lần bạn bị hiểu lầm. Tập giải thích lại trong 20 giây, bắt đầu bằng \"That's not quite what I meant.\""
+}
+],
+"ch": {
+"s": "Ở một buổi hội thảo, có người hỏi bạn: \"Is there a decision that changed your life?\"",
+"c": [
+"Nói quyết định đó là gì",
+"Kể vì sao lúc đó bạn phân vân",
+"Nói nếu không làm vậy thì sao",
+"Nói bạn học được gì",
+"Hỏi lại người kia"
+],
+"a": "That's a great question. For me, it was moving to a new city for work. At the time, I was in two minds about it. On the one hand, it was a great job. On the other hand, I didn't know anyone there. The first few months were really hard. But looking back, it was the right decision. If I had stayed at home, I would never have met my best friends. It taught me that being uncomfortable is part of growing. How about you? What would you have done in my place?"
+}
 }
 ];
 const RESCUE=[
