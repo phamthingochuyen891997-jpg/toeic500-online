@@ -43,17 +43,19 @@ function join(a,b){
   o.wk={...b.wk};for(const k in a.wk)o.wk[k]=max(a.wk[k],(b.wk||{})[k]);
   return o}
 S=join(ls.g(key()));
-let state="",timer,busy=false,VO=null;
-function save(){S.t=Date.now();ls.s(key(),S);clearTimeout(timer);if(me)timer=setTimeout(sync,1500)}
+let state="",timer,busy=false,VO=null,dirty=false,sent=0,bd="";
+/* máy lưu ngay từng bước; Firebase chỉ ghi nhiều nhất 45 giây một lần, cộng lúc xong bài và lúc rời trang, để ở trong hạn mức miễn phí */
+const soon=ms=>{clearTimeout(timer);if(me)timer=setTimeout(sync,ms)};
+function save(){S.t=Date.now();dirty=true;ls.s(key(),S);soon(Math.max(1500,sent+45e3-Date.now()))}
 async function sync(){
-  if(!me||busy)return;busy=true;const who=me.mail;
+  if(!me)return;if(busy){soon(3000);return}busy=true;const who=me.mail;let was=dirty;
   try{const u=await CLOUD.user();if(!u||u.mail!==who){state="out";return}
     const r=await CLOUD.pull(u);if(!me||me.mail!==who)return;
-    S=join(S,r);ls.s(key(),S);const k=streak(),n=ALL.filter(x=>S.done[x]).length;
-    await CLOUD.push(u,S,{done:n,said:S.said,talks:mainTalks(),streak:k.n,last:S.days.at(-1)||"",days:S.days.slice(-60),week:S.wk[monday()]||0});
-    if(S.nick)await CLOUD.board(u,{nick:S.nick,w:monday(),xp:Math.min(20000,S.wk[monday()]||0)}).catch(()=>{});
+    was=dirty;S=join(S,r);ls.s(key(),S);sent=Date.now();const k=streak(),n=ALL.filter(x=>S.done[x]).length;
+    if(was||JSON.stringify(S)!==JSON.stringify(r)){dirty=false;await CLOUD.push(u,S,{done:n,said:S.said,talks:mainTalks(),streak:k.n,last:S.days.at(-1)||"",days:S.days.slice(-60),week:S.wk[monday()]||0})}
+    const row={nick:S.nick,w:monday(),xp:Math.min(20000,S.wk[monday()]||0)},bk=JSON.stringify(row);if(S.nick&&bk!==bd)await CLOUD.board(u,row).then(()=>bd=bk,()=>{});
     state="ok";if(!VO)loadVoice(u)}
-  catch(e){state=e.code==="permission-denied"?"rules":"local"}
+  catch(e){dirty=dirty||was;state=e.code==="permission-denied"?"rules":"local"}
   finally{busy=false;const e=$("#sync");if(e)e.textContent=syncText()}}
 const syncText=()=>({ok:"Đã lưu theo Gmail của bạn.",out:"Phiên đăng nhập đã hết. Đăng nhập lại để lưu theo Gmail.",rules:"Đang lưu trên máy này. Phần lưu theo Gmail chưa được giáo viên bật.",local:"Đang lưu trên máy này, có mạng sẽ tự đồng bộ."})[state]||"Đang đồng bộ…";
 /* chuỗi ngày: cứ 5 ngày học được tặng 1 ngày nghỉ, giữ tối đa 2. Nghỉ có phép thì chuỗi không đứt. */
@@ -322,15 +324,22 @@ function home(){
   $$(".unit>summary").forEach(x=>x.onclick=e=>{e.preventDefault();const u=x.parentNode,was=u.open,y=x.getBoundingClientRect().top;$$(".unit").forEach(z=>z.open=false);u.open=!was;route.open=+u.id.slice(1);scrollBy(0,x.getBoundingClientRect().top-y)})}
 function review(){
   const d=due(),t=Object.keys(S.srs).filter(k=>k[1]!==":").length,tk=nextTalk(),near=Object.keys(S.srs).filter(kept).map(k=>S.srs[k][1]).sort()[0];tint(1);
-  tab("on",`<div class="wrap stack"><h1>Luyện tập</h1>
+  tab("on",`<div class="wrap stack"><h1>Luyện tập</h1>${LES.some(k=>S.done[k])?"":`<div class="note g"><h3>Mới bắt đầu?</h3><p>Học bài đầu tiên trước, rồi quay lại đây để luyện những câu vừa học. Mỗi ngày chỉ cần ba bước ở trang Lộ trình là đủ.</p><button class="go" data-go="bai-${nextId()}">Học bài đầu tiên</button></div>`}
   <div class="card" style="--c:${UC[tk-1]}"><div class="stage">${ART.scene(tk)}<p class="say" lang="en">Hey, let's talk!</p></div><div class="hero"><p>Trò chuyện thật, khoảng 2 phút</p><h2>${esc(CALLS[tk-1].w)}</h2><p>${esc(CALLS[tk-1].s)}</p><button class="go" data-go="noi-${tk}">Bắt đầu nói</button></div></div>
   <div class="two"><button data-go="phanxa" style="--c:#5b46c9"><i>${em("26a1")}</i>Phản xạ 6 giây<small>Nghe một câu, đáp lại thật nhanh</small></button><button ${d.length?'data-go="onbai"':"disabled"} style="--c:#08756b"><i>${em("1f9e0")}</i>${d.length?`Ôn ${Math.min(12,d.length)} câu và từ`:"Ôn câu cũ"}<small>${d.length?"Nhìn tiếng Việt, bật ra tiếng Anh":near?`Lượt tới: ${near.split("-").reverse().slice(0,2).join("/")}`:"Học xong một bài là có câu để ôn"}</small></button></div>
-  <button class="wide" data-go="giong"><i>${em("1f5e3")}</i><span>Đánh giá phát âm<small>${S.pr.h.length?`Lần gần nhất ${S.pr.h.at(-1)[1]}%. Xem âm cần sửa`:"Đọc 9 câu, biết âm nào cần sửa trước"}</small></span></button>
-  <button class="wide q" data-go="mucnoi"><i>${em("1f4c8")}</i><span>Mức nói theo tháng<small>${S.mn.length?`Lần gần nhất: mức ${S.mn.at(-1)[5]}, ${S.mn.at(-1)[2]} từ mỗi phút`:"Nói 60 giây, đo tốc độ và chỗ ngừng"}</small></span></button>
+  <section class="grp"><h2>Nói nhiều hơn</h2>
   <button class="wide q" data-go="viec"><i>${em("1f4bc")}</i><span>Tình huống theo nghề<small>${JOBS.map(g=>g.t.toLowerCase()).join("; ").replace(/^./,x=>x.toUpperCase())}</small></span></button>
   <button class="wide q" data-go="so"><i>${em("1f4d4")}</i><span>Sổ của tôi<small>${MY.filter((_,i)=>mySay(i)).length}/${MY.length} câu về bạn, ${Object.keys(S.srs).filter(k=>k[0]==="w"&&kept(k)).length} từ đã lưu</small></span></button>
-  <button class="wide q" data-go="video"><i>${em("1f3ac")}</i><span>Video theo chủ đề<small>${VIDEO.flat().length} video YouTube, có bài tập và nhại từng câu</small></span></button>
   <button class="wide q" data-go="nghe"><i>${em("1f3a7")}</i><span>Nghe và nhại theo<small>Tự chạy, hợp lúc đi bộ hay nấu ăn</small></span></button>
+  </section>
+  <section class="grp"><h2>Nói rõ hơn</h2>
+  <button class="wide q" data-go="giong"><i>${em("1f5e3")}</i><span>Đánh giá phát âm<small>${S.pr.h.length?`Lần gần nhất ${S.pr.h.at(-1)[1]}%. Xem âm cần sửa`:"Đọc 9 câu, biết âm nào cần sửa trước"}</small></span></button>
+  <button class="wide q" data-go="nhip"><i>${em("1f3a4")}</i><span>Trọng âm và ngữ điệu<small>Xem giọng bạn lên xuống cạnh giọng mẫu</small></span></button>
+  <button class="wide q" data-go="mucnoi"><i>${em("1f4c8")}</i><span>Mức nói theo tháng<small>${S.mn.length?`Lần gần nhất: mức ${S.mn.at(-1)[5]}, ${S.mn.at(-1)[2]} từ mỗi phút`:"Nói 60 giây, đo tốc độ và chỗ ngừng"}</small></span></button>
+  </section>
+  <section class="grp"><h2>Nghe thêm</h2>
+  <button class="wide q" data-go="video"><i>${em("1f3ac")}</i><span>Video theo chủ đề<small>${VIDEO.flat().length} video YouTube, có bài tập và nhại từng câu</small></span></button>
+  </section>
   <section class="g"><h2>Chọn người để nói chuyện</h2><div class="ppl">${CALLS.map((c,i)=>`<button data-go="noi-${i+1}" style="--c:${UC[i]}"><span class="pic">${ART.bust(i)}</span>${esc(DATA[i].t)}<small>${S.c[i+1]?`${S.c[i+1]} lần`:esc(c.w.split(",")[0])}</small></button>`).join("")}</div></section>
   ${t?`<section><h2>Kho câu của bạn (${t})</h2>${LES.filter(k=>S.srs[k+"-0"]).map(k=>{const x=get(k);return`<details class="acc"><summary>${esc(x.l.t)}${ic("down")}</summary><div class="chat">${x.l.p.map((p,i)=>`<button class="ln" data-p="${k}|p${i}">${esc(p[0])}<small>${esc(p[1])}</small></button>`).join("")}</div></details>`}).join("")}</section>`:""}</div>`)}
 /* tìm câu: gõ tiếng Việt có dấu hoặc không dấu, hoặc tiếng Anh */
@@ -370,7 +379,7 @@ async function mine(){
   $("#sl").onchange=e=>{S.set.slow=e.target.checked;save()};$("#mu").onchange=e=>{S.set.mute=!e.target.checked;save();ding()};$("#dk").onchange=e=>{ls.s("gt:theme",root.dataset.theme=e.target.checked?"dark":"light")};$("#su").onclick=setup;
   if($("#so"))$("#so").onclick=async()=>{await sync();try{await CLOUD.signOut()}catch(e){}me=null;VO=null;ls.d("gt:me");S=join(ls.g(key()));gate("Bạn đã đăng xuất.")};
   if($("#cert"))$("#cert").onclick=()=>cert(st.filter(Boolean).length);
-  if(me){$("#nf").onsubmit=async e=>{e.preventDefault();const v=$("#nk").value.trim();if(!v)return;S.nick=v;save();await sync();mine()};if($("#lv"))$("#lv").onclick=async()=>{S.nick="";save();try{await CLOUD.board(await CLOUD.user())}catch(e){}mine()};
+  if(me){$("#nf").onsubmit=async e=>{e.preventDefault();const v=$("#nk").value.trim();if(!v)return;S.nick=v;save();await sync();mine()};if($("#lv"))$("#lv").onclick=async()=>{S.nick="";bd="";save();try{await CLOUD.board(await CLOUD.user())}catch(e){}mine()};
     CLOUD.top(monday()).then(r=>{const e=$("#bd");if(e)e.innerHTML=r.length?r.slice(0,10).map((x,i)=>`<div class="bd${x.id===me.uid?" me":""}"><span>${i+1}</span><span>${esc(x.nick)}</span><span>${+x.xp||0}</span></div>`).join(""):'<p>Tuần này chưa có ai. Bạn mở hàng nhé?</p>'}).catch(()=>{const e=$("#bd");if(e)e.innerHTML='<p class="dim">Chưa tải được bảng tuần.</p>'})}
   const L=VOICES(),vs=await Promise.all(L.map(x=>vget(x[0])));
   if(vs.some(Boolean)&&$("#vo"))$("#vo").innerHTML=vs.map((v,i)=>v?`<div class="g note"><b>${esc(L[i][1])}</b>${takes(v)}<div class="g co" data-co="${i}"></div></div>`:"").join("");$$("[data-co]").forEach(e=>toTeacher(e,L[e.dataset.co][0]))}
@@ -434,7 +443,7 @@ function lesson(id){
     mark("l");l.p.forEach((_,i)=>{const k=`${id}-${i}`;if(!S.srs[k])S.srs[k]=[0,add(day(),1),Date.now()]});finish(old,20+n,{ai:aiScene(a,"The topic (in Vietnamese): "+l.t+". My goal: "+l.can,l.p.map(x=>x[0])),t:"Bạn vừa nói được thêm một việc",can:l.can,n,before,after,a,who,extra:`${slip.size?`<section class="g"><h3>Từ nên luyện lại</h3><p class="dim">Máy chưa nghe ra những từ này. Bấm để nghe rồi nói theo.</p><div class="chips">${[...slip].slice(0,8).map(w=>`<button data-word="${esc(w)}" lang="en">${ic("play")}${esc(w)}</button>`).join("")}</div></section>`:""}<section class="g"><h3>Video luyện thêm cho bài này</h3>${vcard(a,id.split("-")[1]-1)}</section>`})}})}
 function party(){const d=document.createElement("div");d.className="conf2";d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${[...UC,"#ffd23f"][i%13]};animation-delay:${Math.random()*.7}s"></i>`).join("");document.body.append(d);setTimeout(()=>d.remove(),3500)}
 function finish(old,xp,{t,can,n,before,after,a,extra="",who,ai}){
-  const first=studied(xp),k=streak(),T=today(),at=T.findIndex(x=>!did(x.k)),nx=T[at],nw=[...won()].filter(x=>!old.has(x));party();ding([523,659,784,1047]);
+  const first=studied(xp);soon(1500);const k=streak(),T=today(),at=T.findIndex(x=>!did(x.k)),nx=T[at],nw=[...won()].filter(x=>!old.has(x));party();ding([523,659,784,1047]);
   app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${ai?aiBox(ai):""}${nw.length?`<div class="note sunny wi">${em("1f3c5")}<h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${first&&!S.set.rem?`<div class="note"><h3>Để mai không quên</h3>${remind()}</div>`:""}${stepsRow(T)}</main><div class="foot">${nx?`<button class="go" data-go="${nx.h}">Bước ${at+1}: ${nx.t}</button><div class="duo"><button class="txt" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div>`:'<button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button>'}</div></div>`;scrollTo(0,0);remindOn();$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
 
 /* ảnh khoe kết quả: không có tên hay Gmail của người học */
@@ -851,7 +860,7 @@ function route(){
   if(h==="hoc"&&route.at){scrollTo(0,route.at)}else scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest(".nd,.vb");if(b){route.at=scrollY;route.open=+b.closest(".unit").id.slice(1)}},true);
 addEventListener("hashchange",route);addEventListener("online",()=>me&&sync());
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&me){clearTimeout(timer);sync()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&me&&dirty){clearTimeout(timer);sync()}});
 function boot(){route();if(me)sync().then(()=>{if(!S.why&&$("#w"))return;/* đang chọn lý do học thì đừng vẽ lại */if(/^#?(hoc)?$/.test(location.hash)&&scrollY<80)route()})}
 const th=ls.g("gt:theme");if(th)root.dataset.theme=th;
 boot();

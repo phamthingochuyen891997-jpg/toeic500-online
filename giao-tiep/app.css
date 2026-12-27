@@ -222,3 +222,5 @@ nav{box-shadow:0 -6px 20px -12px rgb(27 31 59/.25);background:var(--card);border
 #ai textarea,select{width:100%;min-height:50px;border:2px solid var(--rule);border-radius:14px;background:var(--soft);padding:8px 14px;font:inherit;color:inherit}
 .co:empty{display:none}
 .snd{display:flex;align-items:center;justify-content:center;gap:8px}
+.grp{display:grid;gap:10px}.grp h2{margin-bottom:2px}
+.grp .wide i{flex:none}
