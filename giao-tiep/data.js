@@ -1073,7 +1073,7 @@ const DATA=[
 ],
 [
 "Yes, it is. It's four hundred a month.",
-"Còn em. Bốn trăm một tháng."
+"Còn. Bốn trăm một tháng."
 ],
 [
 "Does that include utilities?",
@@ -1373,7 +1373,7 @@ const DATA=[
 ],
 [
 "I'm not taking any medication.",
-"Tôi không đang dùng thuốc gì."
+"Tôi không dùng thuốc gì cả."
 ],
 [
 "Is it serious?",
@@ -2271,7 +2271,7 @@ const DATA=[
 ],
 [
 "I'll get it to you by Friday.",
-"Tôi sẽ gửi cho anh chị trước thứ Sáu."
+"Chậm nhất thứ Sáu tôi sẽ gửi cho anh chị."
 ]
 ],
 "d": [
@@ -2297,7 +2297,7 @@ const DATA=[
 ],
 [
 "I think I'm okay now, thanks. I'll get it to you by Friday.",
-"Giờ thì tôi ổn rồi, cảm ơn chị. Tôi sẽ gửi trước thứ Sáu."
+"Giờ thì tôi ổn rồi, cảm ơn chị. Chậm nhất thứ Sáu tôi sẽ gửi."
 ]
 ],
 "s": "Would it be possible to ___? I ___.",
@@ -2426,8 +2426,8 @@ const DATA=[
 "Khá buồn. Mình rất muốn công việc đó."
 ],
 [
-"That must be really hard. I know you worked a lot for it.",
-"Chắc là khó khăn lắm. Mình biết bạn đã cố gắng nhiều."
+"That must be really hard. You worked so hard for it.",
+"Chắc là khó khăn lắm. Bạn đã cố gắng nhiều vậy mà."
 ],
 [
 "Thanks. I just need some time.",
@@ -2925,7 +2925,7 @@ const DATA=[
 ],
 [
 "What about you? Where do you see yourself in five years?",
-"Còn bạn? Bạn thấy mình ở đâu sau năm năm nữa?"
+"Còn bạn? Năm năm nữa bạn hình dung mình đang làm gì, ở đâu?"
 ]
 ],
 "d": [
@@ -2951,7 +2951,7 @@ const DATA=[
 ],
 [
 "Thanks! What about you? Where do you see yourself in five years?",
-"Cảm ơn bạn! Còn bạn? Bạn thấy mình ở đâu sau năm năm nữa?"
+"Cảm ơn bạn! Còn bạn? Năm năm nữa bạn hình dung mình đang làm gì, ở đâu?"
 ]
 ],
 "s": "I've always wanted to ___, so I'm ___.",
@@ -3231,7 +3231,7 @@ const DATA=[
 ],
 [
 "Would you rather have a refund or a replacement?",
-"Anh chị muốn hoàn tiền hay đổi cái mới hơn?"
+"Anh chị muốn được hoàn tiền hay đổi cái khác?"
 ],
 [
 "We'll cover the shipping, of course.",
@@ -3253,11 +3253,11 @@ const DATA=[
 ],
 [
 "Here's what I can do for you. Would you rather have a refund or a replacement?",
-"Đây là điều tôi có thể làm cho chị. Chị muốn hoàn tiền hay đổi cái mới hơn?"
+"Đây là điều tôi có thể làm cho chị. Chị muốn được hoàn tiền hay đổi cái khác?"
 ],
 [
 "A replacement, I guess. But I'm not paying for shipping again.",
-"Chắc là đổi cái mới. Nhưng tôi không trả phí vận chuyển lần nữa đâu."
+"Chắc là đổi cái khác. Nhưng tôi không trả phí vận chuyển lần nữa đâu."
 ],
 [
 "We'll cover the shipping, of course. It'll be there by Thursday. Would that work for you?",
@@ -3295,7 +3295,7 @@ const DATA=[
 ],
 [
 "What I can do is offer you store credit.",
-"Điều tôi làm được là đổi thành tiền mua hàng tại tiệm."
+"Điều tôi làm được là gửi anh chị phiếu mua hàng."
 ],
 [
 "Let me check with my manager.",
@@ -3321,7 +3321,7 @@ const DATA=[
 ],
 [
 "I know, and we really value that. What I can do is offer you store credit.",
-"Tôi biết, và chúng tôi rất quý điều đó. Điều tôi làm được là đổi thành tiền mua hàng tại tiệm."
+"Tôi biết, và chúng tôi rất quý điều đó. Điều tôi làm được là gửi anh chị phiếu mua hàng."
 ],
 [
 "Hmm. For the full price?",
