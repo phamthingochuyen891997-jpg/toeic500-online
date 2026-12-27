@@ -22,6 +22,9 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `samples.js`: câu trả lời mẫu cho trò chuyện, thử thách và nhiệm vụ (giọng đọc: `audio/s1.json` đến `s16.json`)
 - `my.js`: 12 câu hỏi của Sổ của tôi (`audio/my.json`) và câu hỏi khác cho lần nói lại (`audio/v1.json` đến `v16.json`)
 - `dict.js`: nghĩa từng từ khi bấm vào chữ (giọng đọc từ lẻ: `audio/w0.json` đến `w47.json`). Thêm bài có từ mới thì thêm nghĩa ở đây.
+- `videos.js`, `quiz.js`: 64 video YouTube và bài tập kèm theo (câu mẫu: `audio/b1.json` đến `b16.json`)
+- `jobs.js`: gói tình huống theo nghề (giọng đọc: `audio/c111.json` đến `c133.json`)
+- `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
@@ -30,7 +33,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `quiz.js`, `jobs.js`, `sounds.js`, `videos.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
