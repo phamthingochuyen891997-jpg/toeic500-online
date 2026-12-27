@@ -224,3 +224,6 @@ nav{box-shadow:0 -6px 20px -12px rgb(27 31 59/.25);background:var(--card);border
 .snd{display:flex;align-items:center;justify-content:center;gap:8px}
 .grp{display:grid;gap:10px}.grp h2{margin-bottom:2px}
 .grp .wide i{flex:none}
+/* v19: nhận xét sau khi nói */
+.rv .talkst,.rv .hint,.rv .mic{display:none!important}.fb{display:grid;gap:12px;justify-items:stretch}.fb h3{margin:0}.fb .ln.me{justify-self:end}.fb audio{width:100%;height:44px}.vd{display:grid;gap:6px;border-radius:20px;padding:14px 16px;background:var(--wash)}.fb.tot .vd{background:var(--okb)}.vd h3{color:var(--lt)}.fb.tot .vd h3{color:var(--ok)}.vd ul{margin:0;padding-left:20px}.vd p{margin:0}
+.two2{flex-wrap:nowrap}.two2 button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0}.ear{display:grid;gap:10px}.ear p{margin:0}.ear p:empty{display:none}

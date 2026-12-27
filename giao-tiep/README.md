@@ -27,6 +27,8 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
 - `clips.js`: mốc giờ các đoạn để nhại theo trong video. Video chưa có mốc thì người học tự chọn câu.
 - `stress.js`, `pitch.js`: bài trọng âm, ngữ điệu và phần đo cao độ giọng, đếm âm tiết cho mức nói theo tháng, đều tính trong máy (giọng đọc: `audio/st.json`, `audio/nd.json`)
+- `fix.js`: luật sửa lỗi hay gặp và lời nhận xét sau khi nói. Thêm luật mới thì thử lại trên toàn bộ câu mẫu, không được báo nhầm câu nào.
+- `asr.js`, `asr/`: bộ nghe chạy trong máy cho iPhone (tải một lần 61 MB khi người học bấm), giọng nói không rời khỏi máy
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
@@ -39,7 +41,7 @@ Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `d
 
 ## Nguồn
 
-Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Ảnh chào và bìa chia sẻ (`img/chao.webp`, `img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên. Nội dung bài học biên soạn riêng cho app.
+Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Bộ nghe: [NVIDIA Conformer-CTC Small](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) (CC BY 4.0), bản ONNX int8 của [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), chạy bằng [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT; đã hạ mức bộ nhớ tối đa để hợp với iPhone). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Ảnh chào và bìa chia sẻ (`img/chao.webp`, `img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên. Nội dung bài học biên soạn riêng cho app.
 
 © Ms. Ngọc Huyền
 
