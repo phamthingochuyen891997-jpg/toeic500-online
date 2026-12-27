@@ -148,6 +148,19 @@ const opener=(id,t)=>`<button class="mo" data-m="${id}" data-t="${t}" aria-expan
 
 /* ---------- Nói và chấm ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let srBad=false;
+/* iPhone: bộ nhận giọng nói không chạy trong app đã thêm vào màn hình chính (WebKit 225298), và trên Safari hay "điếc" từ lần nghe thứ hai mà không báo lỗi (WebKit 321436).
+   Vì vậy mở từ màn hình chính thì ghi âm luôn, còn trong Safari thì một lần không ra chữ là chuyển sang ghi âm tới hết ngày. */
+const canHear=()=>!!SR&&!srBad&&!(IOS&&(ALONE||ls.g("gt:sr")===day()));
+/* một lượt nghe. text(chữ tạm), end(chữ, mã lỗi, máy có vẻ điếc) luôn được gọi đúng một lần, kể cả khi máy im luôn */
+function listen(text,end){
+  const r=new SR();let txt="",err="",done=false,t;r.lang="en-US";r.interimResults=true;r.maxAlternatives=1;
+  const fin=()=>{if(done)return;done=true;clearTimeout(t);if(live===halt)live=null;const deaf=IOS&&!txt&&err!=="not-allowed";if(deaf)ls.s("gt:sr",day());end(txt,err,deaf)},halt=()=>{try{r.stop()}catch(e){}if(IOS){clearTimeout(t);t=setTimeout(fin,1500)}};
+  r.onresult=e=>{if(done)return;clearTimeout(t);txt=[...e.results].map(x=>x[0].transcript).join(" ").trim();text(txt)};r.onerror=e=>err=e.error;r.onend=()=>IOS&&!txt?setTimeout(fin,400):fin();
+  live=halt;r.start();if(IOS)t=setTimeout(()=>{try{r.abort()}catch(e){}fin()},8000)}
+const TOREC="iPhone không trả chữ về nên app chuyển sang ghi âm. Bấm micro và nói lại nhé.";
+/* bản ghi có tiếng không (chỉ xét độ to, để không chặn nhầm người nói nhỏ); không giải mã được thì coi như có */
+async function voiced(bl){if(bl.size<500)return false;let x;try{x=new(window.AudioContext||window.webkitAudioContext)();const b=await x.decodeAudioData(await bl.arrayBuffer());const d=b.getChannelData(0),n=Math.round(b.sampleRate*.02);for(let i=0,k=0;i+n<=d.length;i+=n){let q=0;for(let j=i;j<i+n;j++)q+=d[j]*d[j];if(Math.sqrt(q/n)>.004&&++k>4)return true}return false}catch(e){return true}finally{x?.close?.()}}
+const QUIET="Ghi được rồi nhưng gần như không có tiếng. Nói gần máy hơn, hoặc kiểm tra tai nghe Bluetooth đang giữ micro.";
 const NAMES=new Set("linh daniel minh nam trang an mai huy paul lan nguyen huyen brown karen oxford hanoi harris diana omar grace".split(" "));
 const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/\bokay\b/g,"ok").replace(/\bwi-fi\b/g,"wifi").replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(Boolean);
 /* từ đọc giống hệt nhau thì máy viết kiểu nào cũng tính đúng */
@@ -183,22 +196,18 @@ function mic(box,target,done,hide,each){
   const b=$("button",box),out=$(".said",box),msg=$("p",box),idle=()=>{b.classList.remove("live");b.innerHTML=ic("mic")},on=t=>{b.classList.add("live");b.innerHTML=ic("stop");msg.textContent=t;out.textContent=""};
   const count=()=>{S.said++;save();done()};if(each)$("p",box).textContent="Bấm micro rồi đọc to";let tries=0;
   const viaRec=async()=>{on("Đang mở micro…");
-    try{const stop=await record(bl=>{idle();msg.textContent="Nghe lại giọng bạn, so với mẫu nhé.";const u=URL.createObjectURL(bl);out.innerHTML=`<audio controls src="${u}"></audio>`;each?.(null);count()});
+    try{const stop=await record(async bl=>{idle();msg.textContent="Đang nghe lại bản ghi…";const v=await voiced(bl);if(!box.isConnected||!b.isConnected)return;if(!v){msg.textContent=QUIET;if(++tries>1)done();return}msg.textContent="Đã ghi. Nghe lại giọng bạn, so với mẫu nhé.";const u=URL.createObjectURL(bl);out.innerHTML=`<audio controls src="${u}"></audio>`;each?.(null);count()});
       if(!box.isConnected){stop(true);return}
       on("Đang ghi. Nói xong bấm lần nữa.");live=()=>{idle();stop(!box.isConnected)}}
     catch(e){idle();msg.textContent="Chưa dùng được micro. Bạn nói to theo mẫu rồi bấm tiếp tục nhé.";count()}};
-  const viaSR=()=>{const r=new SR();let txt="",err="";r.lang="en-US";r.interimResults=true;r.maxAlternatives=1;on("Đang nghe bạn nói…");
-    r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(" ");out.textContent=hide?"…":txt};
-    r.onerror=e=>err=e.error;
-    r.onend=()=>{live=null;idle();if(!box.isConnected)return;
+  const viaSR=()=>{on("Đang nghe bạn nói…");try{listen(t=>{if(b.isConnected)out.textContent=hide?"…":t},(txt,err,deaf)=>{if(!box.isConnected||!b.isConnected)return;idle();if(deaf){msg.textContent=TOREC;return}
       if(["service-not-allowed","language-not-supported","network","audio-capture"].includes(err)){srBad=true;msg.textContent="Máy này chưa chấm giọng nói được. Bấm micro để ghi âm và tự nghe lại.";return}
       if(err==="not-allowed"){msg.textContent="Bạn cần cho phép dùng micro trong cài đặt trình duyệt. Hoặc nói to rồi bấm tiếp tục.";done();return}
       if(!txt){msg.textContent="Chưa nghe thấy gì. Bấm micro và nói gần máy hơn nhé.";if(++tries>1)done();return}
       const s=score(target,txt),bad=s.w.filter(x=>!x.ok&&!x.free),sub=bad.filter(x=>x.got&&s.r>=.4||x.got&&s.w.length===1);out.innerHTML=`${s.html}${bad.length&&s.r>=.4||s.w.length===1&&bad.length?`<small class="heard">${sub.length?`Máy nghe ${sub.slice(0,3).map(x=>`“${esc(x.got)}” thay vì “${esc(x.t.replace(/[.,!?]+$/,""))}”`).join(", ")}. `:""}Bấm vào từ gạch chân để nghe mẫu.</small>`:""}`;weak(s);each?.(s);
       msg.textContent=s.r>=.85?"Rõ lắm, nghe là hiểu ngay!":s.r>=.5?"Hiểu được rồi. Thử lại phần gạch chân nếu bạn muốn.":s.w.length===1?"Thử lại lần nữa nhé.":"Máy chưa nghe ra. Nghe mẫu rồi thử chậm hơn nhé.";
-      if(s.r>=.5)count();else if(++tries>1)done()};
-    live=()=>{try{r.stop()}catch(e){}};try{r.start()}catch(e){srBad=true;idle();viaRec()}};
-  b.onclick=()=>{if(live){cut();return}hush();SR&&!srBad&&target?viaSR():viaRec()}}
+      if(s.r>=.5)count();else if(++tries>1)done()})}catch(e){live=null;srBad=true;idle();viaRec()}};
+  b.onclick=()=>{if(live){cut();return}hush();canHear()&&target?viaSR():viaRec()}}
 
 /* giọng của bạn, chỉ giữ trong máy */
 const idb=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open("gt-voice",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,q=f(d.transaction("v",m).objectStore("v"));q.onsuccess=()=>{ok(q.result);d.close()};q.onerror=()=>{no(q.error);d.close()}}});
@@ -551,17 +560,14 @@ function talk(a){
     const next=()=>{if(over)return;over=true;cut();hush();i++;i<C.l.length?turn():bye()};
     const idle=()=>{b.classList.remove("live");b.innerHTML=ic("mic")},on=t=>{b.classList.add("live");b.innerHTML=ic("stop");msg.textContent=t;out.textContent=""};
     const got=()=>{S.said++;save();b.disabled=true;setTimeout(()=>{if(here()&&!over)next()},1100)};
-    const rec=async()=>{on("Đang mở micro…");b.disabled=true;try{const stop=await record(bl=>{idle();if(!here())return;L.url=URL.createObjectURL(bl);msg.textContent="Đã nghe.";got()});b.disabled=false;if(!here()||over){stop(true);return}on("Đang nghe. Nói xong bấm lần nữa.");live=()=>{idle();stop(!here()||over)}}
+    const rec=async()=>{on("Đang mở micro…");b.disabled=true;try{const stop=await record(async bl=>{idle();msg.textContent="Đang nghe lại bản ghi…";const v=await voiced(bl);if(!here()||over)return;if(!v){msg.textContent=QUIET;return}L.url=URL.createObjectURL(bl);msg.textContent="Đã nghe.";got()});b.disabled=false;if(!here()||over){stop(true);return}on("Đang nghe. Nói xong bấm lần nữa.");live=()=>{idle();stop(!here()||over)}}
       catch(e){b.disabled=false;idle();msg.textContent="Chưa dùng được micro. Bạn cứ nói to rồi bấm dòng dưới để tiếp tục."}};
-    const hear=auto=>{const r=new SR();let txt="",err="";r.lang="en-US";r.interimResults=true;on("Đang nghe bạn…");
-      r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(" ").trim();if(here())out.textContent=txt};r.onerror=e=>err=e.error;
-      r.onend=()=>{live=null;if(!here()||over)return;idle();
+    const hear=auto=>{on("Đang nghe bạn…");try{listen(t=>{if(here())out.textContent=t},(txt,err,deaf)=>{if(!here()||over)return;idle();if(deaf){msg.textContent=TOREC;return}
         if(txt){if(AGAIN.test(norm(txt).join(" "))){toast("Đúng câu cần dùng khi nghe chưa kịp!");S.said++;save();say(true);return}L.txt=txt;msg.textContent="Đã nghe.";got();return}
         if(["service-not-allowed","language-not-supported","network","audio-capture"].includes(err)){srBad=true;msg.textContent="Máy này chưa hiện chữ được. Bấm micro để ghi âm câu trả lời.";return}
         if(err==="not-allowed"&&!auto){msg.textContent="Bạn cần cho phép dùng micro. Hoặc nói to rồi bấm dòng dưới để tiếp tục.";return}
-        msg.textContent="Bấm micro để trả lời."};
-      live=()=>{try{r.stop()}catch(e){}};try{r.start()}catch(e){live=null;idle();if(!auto){srBad=true;rec()}else msg.textContent="Bấm micro để trả lời."}};
-    b.onclick=()=>{if(live){cut();return}hush();st.classList.remove("talking");SR&&!srBad?hear(false):rec()};
+        msg.textContent="Bấm micro để trả lời."})}catch(e){live=null;idle();if(!auto){srBad=true;rec()}else msg.textContent="Bấm micro để trả lời."}};
+    b.onclick=()=>{if(live){cut();return}hush();st.classList.remove("talking");canHear()?hear(false):rec()};
     $(".qt",m).onclick=e=>{const t=e.currentTarget;t.innerHTML=`${esc(q)}<small lang="vi">${esc(vi)}</small>`;t.onclick=()=>say()};
     $("#ag").onclick=()=>say(true);$("#sk").onclick=next;
     /* gợi ý cho biết ý và từ tiếng Anh cần dùng; câu mẫu hiện hai cách trả lời kèm nghĩa */
@@ -570,7 +576,7 @@ function talk(a){
     $("#sm").onclick=()=>{L.help=2;tip(two());cut();st.classList.remove("talking");play(f,"a"+i);msg.textContent="Nói theo một câu mẫu, hoặc đổi thành chuyện của bạn."};
     if(sup<2){$(".qt",m).click();L.help=2-sup;tip(sup?"":two());scrollTo(0,0)}
     /* máy Android tự mở micro sau câu hỏi; iPhone thường chặn nên để người học bấm */
-    say().then(ok=>{if(ok&&here()&&!live&&!over&&SR&&!srBad&&!IOS&&i>0)hear(true)})}
+    say().then(ok=>{if(ok&&here()&&!live&&!over&&canHear()&&!IOS&&i>0)hear(true)})}
   async function bye(){
     $$(".bar .seg i",page).forEach(x=>x.className="on");m.innerHTML=`<div class="stage talkst talking">${ART.scene(sc,who)}</div><div class="ln on qt" lang="en">${esc(C.e[0])}<small lang="vi">${esc(C.e[1])}</small></div>`;btn(ft,"Xem lại cuộc trò chuyện",report);await play(f,"e");$(".talkst",m)?.classList.remove("talking")}
   function report(){
