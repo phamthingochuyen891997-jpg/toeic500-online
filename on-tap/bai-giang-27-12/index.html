@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài giảng 27/12 · Buổi 12 · Part 3 + Part 7 · TOEIC Online 500+</title>
+<meta name="claude:search" content="Trang bài giảng trình chiếu cho giáo viên TOEIC, dạng slide có thanh mục lục bên trái, đồng hồ đếm giờ từng bước và ghi chú giáo viên. Buổi học gồm khởi động từ vựng, chữa Part 6, Part 3 nghe hội thoại có bảng biểu và bản đồ, Part 7 đọc hiểu có đáp án và câu bằng chứng. Giống một giáo án điện tử tương tác màu hồng.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+
+
+:root{--pk:#C41F63;--pk2:#E86A97;--bg:#FFF7FA;--ink:#2B1B22;--mut:#6B5560;--ok:#1E8E4A;--no:#B3261E;--fs:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:270px 1fr;height:100vh}
+aside{background:#fff;border-right:1px solid #f1d6e2;display:flex;flex-direction:column;overflow:auto}
+.brand{padding:18px 18px 12px;border-bottom:1px solid #f6e3eb}
+.brand b{font:700 18px Lora,serif;color:var(--pk);display:block}
+.brand small{color:var(--mut);font-size:12px}
+.ag{list-style:none;margin:0;padding:8px}
+.ag li{display:grid;grid-template-columns:52px 1fr;gap:4px 8px;padding:10px 10px;border-radius:12px;cursor:pointer;margin-bottom:2px}
+.ag li:hover{background:#FFF0F5}
+.ag li.on{background:var(--pk);color:#fff}
+.ag li.done:not(.on) .t{color:var(--ok)}
+.ag .t{font:700 13px Inter;color:var(--pk)}
+.ag li.on .t{color:#ffe1ec}
+.ag .n{font-size:13.5px;font-weight:600;line-height:1.3}
+.ag .p{grid-column:2;font-size:11.5px;opacity:.75}
+.side-ft{margin-top:auto;padding:12px 14px;border-top:1px solid #f6e3eb;font-size:12px;color:var(--mut)}
+main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:12px 22px;border-bottom:1px solid #f1d6e2;background:#fff;flex-wrap:wrap}
+.top .step{font:800 13px Inter;background:var(--pk);color:#fff;border-radius:30px;padding:6px 14px}
+.top .book{font:700 14px Inter;background:#FFF0F5;color:var(--pk);border:2px solid #f3c9da;border-radius:30px;padding:5px 14px}
+.top .sp{flex:1}
+.btn{font:600 13.5px Inter;border:1.5px solid #e9cdd9;background:#fff;color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--pk);color:var(--pk)}
+.btn.pri{background:var(--pk);border-color:var(--pk);color:#fff}
+.btn.pri:hover{background:#a5174f;color:#fff}
+.timer{font:800 20px 'Inter';font-variant-numeric:tabular-nums;min-width:74px;text-align:center;padding:4px 10px;border-radius:10px;background:#FFF0F5;color:var(--pk)}
+.timer.over{background:var(--no);color:#fff}
+.stage{flex:1;overflow:auto;padding:30px 44px 60px;font-size:calc(17px*var(--fs))}
+.slide{display:none;max-width:1100px;margin:0 auto;animation:in .35s ease}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h1{font:700 2.3em/1.15 Lora,serif;margin:0 0 .3em}
+h2{font:700 1.75em/1.2 Lora,serif;margin:0 0 .5em}
+h3{font:700 1.15em Inter;margin:1.2em 0 .5em;color:var(--pk)}
+.kick{font:700 .8em Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--pk);margin-bottom:.4em}
+p,li{line-height:1.55}
+.lead{font-size:1.15em;color:#4A3540}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid #f1d6e2;border-radius:18px;padding:18px 22px;box-shadow:0 6px 20px rgba(196,31,99,.06)}
+.card h4{margin:0 0 .4em;font-size:1.05em;color:var(--pk)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(196,31,99,.06)}
+th{background:var(--pk);color:#fff;text-align:left;padding:.7em .9em;font-size:.92em}
+td{padding:.7em .9em;border-bottom:1px solid #f6e3eb;vertical-align:top}
+tr.L td:first-child,tr.R td:first-child{font-weight:800}
+tr.R td{background:#FFF9F2}
+.big-n{font:800 1.4em Inter;color:var(--pk)}
+.pill{display:inline-block;border-radius:30px;padding:.2em .8em;font-weight:700;font-size:.85em;background:#FFF0F5;color:var(--pk);border:1.5px solid #f3c9da;margin:.15em .2em .15em 0}
+.rules{counter-reset:r;list-style:none;padding:0}
+.rules li{counter-increment:r;position:relative;padding:.7em 1em .7em 3.2em;background:#fff;border:1px solid #f1d6e2;border-radius:14px;margin-bottom:.6em;font-weight:500}
+.rules li::before{content:counter(r);position:absolute;left:.8em;top:.6em;width:1.7em;height:1.7em;border-radius:50%;background:var(--pk);color:#fff;font-weight:800;text-align:center;line-height:1.7em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:1.2em 0}
+.cta .btn{font-size:1em;padding:.8em 1.2em;border-radius:14px}
+.note{background:#FFFBEA;border:1px solid #f1e2a5;border-radius:14px;padding:.8em 1.1em;margin:1em 0}
+.ex{background:#fff;border:1px solid #f1d6e2;border-radius:16px;padding:1em 1.2em;margin:.7em 0}
+.ex .s{font-size:1.15em;font-weight:500}
+.blank{display:inline-block;min-width:6em;border-bottom:3px solid var(--pk);text-align:center;color:var(--pk);font-weight:800}
+mark{background:#FFE36E;border-radius:4px;padding:0 .15em}
+.rv{margin-top:.6em}
+.hide{display:none}
+.q{background:#fff;border:1px solid #f1d6e2;border-radius:18px;padding:1em 1.3em;margin:0 0 1em}
+.q .qs{font-size:1.12em;font-weight:500;margin:0 0 .7em}
+.q .qs b{color:var(--pk);margin-right:.3em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.opt{display:flex;gap:.6em;align-items:center;border:2px solid #eedbe3;border-radius:12px;padding:.55em .8em;background:#fff;cursor:pointer;font:500 1em Inter;text-align:left;color:var(--ink)}
+.opt i{font-style:normal;font-weight:800;width:1.8em;height:1.8em;border-radius:50%;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:.85em}
+.opt.ok{background:#E6F6EC;border-color:var(--ok)}
+.opt.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:#FDECEC;border-color:var(--no);text-decoration:line-through}
+.why{margin-top:.7em;padding:.7em 1em;border-radius:12px;background:#F1FAF4;border:1px solid #cfe9d8;display:none}
+.q.done .why{display:block}
+.voc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vc{background:#fff;border:1px solid #f1d6e2;border-radius:18px;padding:1em;cursor:pointer;min-height:9em;display:flex;flex-direction:column;gap:.35em;position:relative}
+.vc .w{font:800 1.3em Inter;color:var(--pk)}
+.vc .ty{font-size:.85em;color:var(--mut)}
+.vc .m{font-weight:600}
+.vc .e{font-size:.9em;color:#4A3540}
+.vc.cov .m,.vc.cov .e{filter:blur(7px)}
+.say{position:absolute;right:.6em;top:.6em;border:0;background:#FFF0F5;border-radius:50%;width:2.2em;height:2.2em;cursor:pointer;font-size:1em}
+.hw{display:grid;gap:14px}
+.hw .card{display:flex;gap:16px;align-items:center}
+.hw .pg{font:800 1.1em Inter;background:var(--pk);color:#fff;border-radius:14px;padding:.6em .9em;text-align:center;min-width:5.5em}
+.rp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rp .btn{padding:6px 10px;font-size:.88em}
+.p1bar{display:flex;gap:10px;align-items:center;margin:.5em 0 1em;flex-wrap:wrap}
+.p1dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.p1dots button{width:2.3em;height:2.3em;border-radius:50%;border:2px solid #eedbe3;background:#fff;font-weight:700;cursor:pointer}.p1dots button.on{border-color:var(--pk);color:var(--pk)}.p1dots button.ok{background:#E6F6EC;border-color:var(--ok)}.p1dots button.no{background:#FDECEC;border-color:var(--no)}
+.qn{margin-top:.6em}.qn textarea{width:100%;min-height:2.6em;border:1.5px dashed #E9C46A;background:#FFFDF3;border-radius:10px;padding:6px 10px;font:500 .92em/1.45 Inter;resize:vertical}
+.gvnote{margin-top:2em;background:#FFFBEA;border:2px dashed #E9C46A;border-radius:16px;padding:12px 16px}
+.gvnote label{display:flex;justify-content:space-between;font-weight:700;color:#8a6d1a;font-size:.9em;margin-bottom:6px}
+.gvnote textarea{width:100%;min-height:7em;border:1px solid #ecdca6;border-radius:10px;padding:10px 12px;font:500 1em/1.5 Inter;background:#fff;resize:vertical}
+.nav{display:flex;justify-content:space-between;margin-top:2em}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;display:none;z-index:9}
+.cover{text-align:center;padding-top:3vh}
+.cover h1{font-size:3em}
+.cover .agenda{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2em;text-align:left}
+.cover .agenda div{background:#fff;border:1px solid #f1d6e2;border-radius:14px;padding:.8em;cursor:pointer}
+.cover .agenda b{color:var(--pk);display:block}
+body.full .app{grid-template-columns:0 1fr}
+body.full aside{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}.grid2,.opts{grid-template-columns:1fr}.voc,.cover .agenda{grid-template-columns:1fr 1fr}.stage{padding:20px}}
+
+.rp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rp .btn{padding:6px 10px;font-size:.86em}
+.pbar{display:flex;gap:10px;align-items:center;margin:.4em 0 1em;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dots button{width:2.3em;height:2.3em;border-radius:50%;border:2px solid #eedbe3;background:#fff;font-weight:700;cursor:pointer}
+.dots button.on{border-color:var(--pk);color:var(--pk)}.dots button.ok{background:#E6F6EC;border-color:var(--ok)}.dots button.no{background:#FDECEC;border-color:var(--no)}
+.qn textarea{width:100%;margin-top:.6em;min-height:2.4em;border:1.5px dashed #E9C46A;background:#FFFDF3;border-radius:10px;padding:6px 10px;font:500 .9em/1.45 Inter;resize:vertical}
+.gvnote{margin-top:2em;background:#FFFBEA;border:2px dashed #E9C46A;border-radius:16px;padding:12px 16px}
+.gvnote label{display:flex;justify-content:space-between;font-weight:700;color:#8a6d1a;font-size:.9em;margin-bottom:6px}
+.gvnote textarea{width:100%;min-height:6em;border:1px solid #ecdca6;border-radius:10px;padding:10px 12px;font:500 1em/1.5 Inter;background:#fff;resize:vertical}
+.why ul{margin:.3em 0 0;padding-left:1.2em}.why .x{color:var(--no)}.why .v{color:var(--ok)}
+.tag{display:inline-block;background:var(--pk);color:#fff;border-radius:20px;padding:.1em .7em;font-size:.78em;font-weight:700;margin-right:.4em;vertical-align:middle}
+.tscript{margin-top:.6em;padding:.6em .9em;border-radius:12px;background:#F4F0FF;border:1px solid #ddd3f5}
+.hidden{display:none}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.types{grid-template-columns:1fr}}
+
+.x{color:var(--no);font-size:.92em}.v{color:var(--ok);font-weight:700;font-size:.92em}
+.tag{display:inline-block;background:#FFF0F5;color:var(--pk);border:1.5px solid #f3c9da;border-radius:30px;padding:.05em .7em;font-size:.78em;font-weight:700;margin-right:.5em;vertical-align:middle}
+.sayb{border:0;background:#FFF0F5;border-radius:10px;padding:.35em .6em;cursor:pointer;font-size:.95em;margin-left:.4em}
+.sbar{display:flex;gap:8px;align-items:center;margin:.3em 0 .8em;flex-wrap:wrap}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pos .card{padding:14px 16px}.pos .card b{color:var(--pk)}
+.en{font-style:italic;color:#4A3540}
+@media(max-width:900px){.pos{grid-template-columns:1fr}}
+
+.opt.sel{outline:3px solid var(--pk2);background:#FFF0F5}
+
+.x{color:var(--no);font-size:.92em}.v{color:var(--ok);font-weight:700;font-size:.92em}
+.tag{display:inline-block;background:#FFF0F5;color:var(--pk);border:1.5px solid #f3c9da;border-radius:30px;padding:.05em .7em;font-size:.78em;font-weight:700;margin-right:.5em;vertical-align:middle}
+.en{font-style:italic;color:#4A3540}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:.4em 0 .9em}
+.tabs button{border:1.5px solid #f3c9da;background:#fff;border-radius:30px;padding:.45em 1em;font:700 .92em Inter;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.tabs button .sc{font-weight:600;opacity:.8;margin-left:.3em}
+.p6{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.doc{background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 4px 14px rgba(34,18,26,.06);line-height:1.75;font-size:1.02em;position:sticky;top:0}
+.doc .hd{font-size:.88em;color:var(--mut);border-bottom:1px dashed #eccfdb;padding-bottom:.5em;margin-bottom:.6em}
+.doc .hd b{color:var(--ink)}
+.doc p{margin:.55em 0}
+.bk{display:inline-block;min-width:4.2em;text-align:center;border-bottom:2.5px solid var(--pk);color:var(--pk);font-weight:800;cursor:pointer;padding:0 .3em;border-radius:6px 6px 0 0}
+.bk.ok{background:#E7F6EC;color:var(--ok);border-color:var(--ok)}
+.bk.sent{display:inline;border:2px dashed var(--pk);border-radius:8px;padding:.05em .4em}
+.bk.sent.ok{border-style:solid}
+mark.ev{background:#FFF1A8;padding:0 .15em;border-radius:4px}
+.vi{background:#FFF8FB;border-left:4px solid var(--pk2);padding:.7em 1em;border-radius:10px;color:#4A3540;font-size:.95em;line-height:1.6;white-space:pre-line;margin-top:.7em}
+.wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7em}.wl span{background:#F6F0F3;border-radius:20px;padding:.2em .7em;font-size:.85em}.wl b{color:var(--pk)}
+.qq{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(34,18,26,.05)}
+.qq h5{margin:0 0 .5em;font-size:1em}
+.qq .opts{grid-template-columns:1fr 1fr}
+.qq.sentq .opts{grid-template-columns:1fr}
+.exp{display:none;margin-top:.6em;background:#F4FBF6;border-radius:12px;padding:.7em .9em;line-height:1.55;font-size:.95em}
+.qq.done .exp{display:block}
+.exp .evd{margin-top:.35em;color:#5c4a12}
+.p4{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.player{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 14px rgba(34,18,26,.06)}
+.player audio{width:100%;margin:.5em 0}
+.rate{display:flex;gap:6px;flex-wrap:wrap}.rate button{border:1.5px solid #f3c9da;background:#fff;border-radius:20px;padding:.3em .8em;font:700 .85em Inter;cursor:pointer}.rate button.on{background:var(--pk);color:#fff;border-color:var(--pk)}
+.prev{display:flex;align-items:center;gap:10px;margin:.6em 0}.prev .cd{font:800 1.6em Inter;color:var(--pk);min-width:2.2em}
+.ts{background:#fff;border-radius:18px;padding:16px 20px;line-height:1.8;box-shadow:0 4px 14px rgba(34,18,26,.06);margin-top:12px;display:none}
+.ts.on{display:block}
+.ts mark{background:#FFF1A8;border-radius:4px;padding:0 .15em}
+.kind{display:inline-block;background:#EEF4FF;color:#2848a8;border-radius:20px;padding:.2em .8em;font-weight:700;font-size:.85em}
+.gimg{max-width:100%;border-radius:12px;border:1px solid #f1d6e2;margin:.4em 0}
+.tbl{width:100%;border-collapse:collapse;font-size:.95em;margin:.4em 0}
+.tbl th,.tbl td{border-bottom:1px solid #f1d6e2;padding:.5em .6em;text-align:left;vertical-align:top}
+.tbl th{color:var(--pk);font-size:.85em;text-transform:uppercase;letter-spacing:.03em}
+.kw{font-weight:700;color:var(--pk)}
+.blur{filter:blur(6px);transition:filter .2s}.blur:hover{filter:none}
+@media(max-width:1000px){.p6,.p4{grid-template-columns:1fr}.doc{position:static}.qq .opts{grid-template-columns:1fr}}
+.wug{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.wq{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(34,18,26,.05)}.wq h5{margin:0 0 .4em;font-size:1.02em}.wq h5 small{color:var(--mut);font-weight:600;margin-right:.3em}.wq .opts{grid-template-columns:1fr 1fr;gap:6px}.wq .opt{padding:.4em .6em;font-size:.95em}.wq .ex2{display:none;font-size:.85em;color:#4A3540;margin-top:.4em;font-style:italic}.wq.done .ex2{display:block}@media(max-width:1000px){.wug{grid-template-columns:1fr}}
+#game,#game5{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,#8E1652 0%,#4A0C30 55%,#2A0820 100%);color:#fff;border-radius:24px;padding:22px 24px 24px;min-height:560px;box-shadow:0 18px 40px rgba(74,12,48,.25)}
+#game h1,#game5 h1{font:700 clamp(40px,6vw,64px)/1.05 Lora,serif;margin:.15em 0 .2em;color:#fff}
+.gbadge{display:inline-block;background:#FFD54A;color:#4A0C30;font-weight:800;border-radius:30px;padding:5px 14px;font-size:.85em;letter-spacing:.04em}
+.gstart,.gend{text-align:center;padding:24px 8px}.gstart p{font-size:1.15em;opacity:.9;margin:.2em 0 1em}
+.gtypes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1.2em}.gtypes span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:6px 14px;font-weight:600}
+.gstart .go{margin-top:4px}.grule{display:inline-block;text-align:left;margin:0 auto 1.4em;padding-left:1.3em;line-height:1.8;font-size:1.05em;opacity:.95}
+.gbtn{font:700 1em Inter,system-ui;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 18px;cursor:pointer;min-height:46px}
+.gbtn:hover{background:rgba(255,255,255,.2)}.gbtn.pri{background:#FFD54A;border-color:#FFD54A;color:#4A0C30}.gbtn.big{font-size:1.25em;padding:14px 34px}
+.gstart .gbtn.big{animation:pulse 1.6s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.ghead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.gtag{background:#FFD54A;color:#4A0C30;font-weight:800;border-radius:30px;padding:5px 14px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.d{background:#23A26D}.dots i.c{background:#FFD54A;box-shadow:0 0 0 4px rgba(255,213,74,.3)}
+.gcnt{font-weight:700;opacity:.9}
+.gtime{display:flex;align-items:center;gap:12px;margin:16px 0 6px}.gtrack{flex:1;height:14px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
+.gbar{height:100%;width:100%;background:linear-gradient(90deg,#23A26D,#7BD88F);border-radius:10px;transition:width 1s linear}.gbar.hot{background:linear-gradient(90deg,#E2465B,#FF8A72)}
+.gtime b{font-size:2em;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.gq{text-align:center;padding:18px 10px 22px}.gsub{opacity:.8;margin-bottom:10px;font-weight:600}
+.gp{font:700 clamp(30px,4.6vw,52px)/1.15 Lora,serif}.gp.en{font-family:Inter,system-ui;letter-spacing:.01em}.gp.fi{font:600 clamp(24px,3.4vw,38px)/1.3 Inter,system-ui}.gp.fi u{color:#FFD54A;text-decoration:none;border-bottom:4px solid #FFD54A}
+.gls{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:#FFD54A;color:#4A0C30;border:0;border-radius:50%;width:150px;height:150px;font-size:56px;cursor:pointer;box-shadow:0 0 0 12px rgba(255,213,74,.18)}.gls span{font-size:13px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative;display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:18px 20px;min-height:92px;color:#fff;font:700 clamp(18px,2.2vw,26px)/1.2 Inter,system-ui;text-align:left;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s,opacity .3s,filter .3s}
+.tile:active{transform:translateY(3px)}.t0{background:#E2465B}.t1{background:#2F7DE1}.t2{background:#E8A317}.t3{background:#23A26D}
+.tile .sh{font-size:1.1em;opacity:.9;width:1.2em;text-align:center}.tile .tk{background:rgba(0,0,0,.2);border-radius:10px;padding:2px 10px;font-size:.8em}
+.tile.dim{opacity:.25;filter:grayscale(.6)}.tile.win{transform:scale(1.03);box-shadow:0 0 0 5px #fff,0 10px 30px rgba(0,0,0,.35);animation:pop .5s}
+.tile .chk{margin-left:auto;background:#fff;color:#23A26D;border-radius:50%;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:.9em}
+@keyframes pop{40%{transform:scale(1.08)}}
+.grev{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.gw{font-size:1.3em}.gw b{color:#FFD54A}.gex{opacity:.92;margin-top:4px;font-style:italic}
+#game .say,#game5 .say{position:static;margin:0 4px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer;vertical-align:middle}
+.gaw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.gaw span{font-weight:700;color:#FFD54A}
+#gname{font:16px Inter;border:0;border-radius:12px;padding:10px 14px;min-width:220px;min-height:44px}
+.gaw .chip{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:30px;padding:6px 12px;cursor:pointer;font:600 .95em Inter;min-height:38px}
+.gwon{margin-top:10px;font-size:1.15em;color:#FFD54A}
+.gnav{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.gnav .sp{flex:1}.gkey{opacity:.6;font-size:.85em}
+.gend .gnav{justify-content:center}
+.lb{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,0,0,.22);border-radius:16px;padding:10px 14px;font-size:.95em}
+.lb>b{color:#FFD54A;margin-right:6px}.lr{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border-radius:30px;padding:4px 12px}.ln{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lp{font-weight:800;color:#FFD54A}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:26px 0 10px}
+.pod>div{width:170px;text-align:center}.pn{font-weight:800;font-size:1.2em}.pp{opacity:.85;margin-bottom:8px}
+.pb{border-radius:16px 16px 0 0;font:700 44px Lora,serif;display:flex;align-items:center;justify-content:center;color:#4A0C30}
+.pc1 .pb{height:170px;background:#FFD54A}.pc2 .pb{height:120px;background:#E6E9EE}.pc3 .pb{height:90px;background:#E8A86B}
+.rest{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.rest span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+.cf{position:absolute;top:-12px;width:10px;height:16px;border-radius:2px;animation:fall 2.4s ease-in forwards;pointer-events:none}
+@keyframes fall{to{top:110%;transform:rotate(720deg)}}
+@media(max-width:700px){.tiles{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gstart .gbtn.big,.tile.win{animation:none}.gbar{transition:none}}
+
+.gp.fi u.okb{color:#7BD88F;border-color:#7BD88F}
+.gbtn.on{background:#E2465B;border-color:#E2465B}
+.gtag.sm{font-size:.75em;padding:2px 8px;margin-right:4px}
+.gflag{text-align:left;max-width:900px;margin:16px auto;background:rgba(255,255,255,.1);border-radius:16px;padding:12px 16px}.gflag>b{display:block;color:#FFD54A;margin-bottom:6px}.gflag div{margin:6px 0}.gflag u{color:#7BD88F;text-decoration:none;font-weight:700}.gflag i{opacity:.8}
+.gnav.c{justify-content:center}
+
+.hk tr{cursor:pointer}.hk tr.cov td.a{filter:blur(7px)}
+.qq h5 .tag{margin-right:.5em}
+.player .note{font-size:.95em}
+.why{margin-top:.6em;border-top:1px dashed rgba(0,0,0,.12);padding-top:.5em;font-size:.95em}.why>b{display:block;color:#B3261E;margin-bottom:.25em}.why div{display:flex;gap:.5em;margin:.2em 0}.why div span{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#FDECEC;color:#B3261E;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:.85em}
+.tally{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:.6em;font-size:.9em}.tally .tl{color:var(--mut);font-weight:600;margin-right:2px}
+.tb{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #ecd3de;background:#fff;border-radius:10px;padding:4px 10px;min-height:36px;font:inherit;cursor:pointer}.tb i{font-style:normal;font-weight:800}.tb b{font-variant-numeric:tabular-nums;min-width:1.2em;text-align:center;position:relative}.tb s{position:absolute;left:0;bottom:0;height:4px;background:var(--pk2);text-decoration:none}.tb.tok{border-color:#1E8E4A}.tb.tok s{background:#1E8E4A}
+.pc{font-weight:800;padding:3px 10px;border-radius:20px}.pc.lo{background:#FDECEC;color:#B3261E}.pc.mid{background:#FFF4D6;color:#8A5A00}.pc.hi{background:#E6F6EC;color:#1E8E4A}
+.tr{border:0;background:none;cursor:pointer;color:var(--mut);font-size:1em;min-height:36px}
+.pbar{display:flex;align-items:center;gap:8px}.pbar s{display:block;height:10px;border-radius:6px;text-decoration:none;flex:none;max-width:160px}.pbar s.lo{background:#E0574F}.pbar s.mid{background:#E8B23A}.pbar s.hi{background:#3BAA6A}
+.sm{color:var(--mut);font-size:.9em}
+.tbl th{color:#fff}
+.qrbox{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #f1d6e2;border-radius:16px;padding:12px 16px;margin:.2em 0 1em}.qrbox small{color:var(--mut)}#qr7 img,#qr7 canvas{display:block}
+.scr3{max-height:46vh;overflow:auto}.scr3 .l3{margin:.35em 0}.scr3 .spk{color:var(--acc,#c41f63);margin-right:.3em}.sm3{padding:.1em .45em;font-size:.8em;margin-left:.3em}.exp[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><b>27/12 · TOEIC Online 500+</b><small>CN 14:00–15:30 · dạy bù Buổi 12 · Ms. Ngọc Huyền</small></div>
+  <ol class="ag" id="ag"></ol>
+  <div class="side-ft">← → chuyển bước · F toàn màn hình · T bật/tắt đồng hồ</div>
+</aside>
+<main>
+  <div class="top">
+    <span class="step" id="stepLbl"></span><span class="book" id="bookLbl"></span><span class="sp"></span>
+    <span class="timer" id="timer">0:00</span><button class="btn" id="tBtn">⏱ Bắt đầu</button>
+    <button class="btn" id="fDown">A−</button><button class="btn" id="fUp">A+</button>
+    <button class="btn" id="fullBtn">⛶ Toàn màn hình</button>
+    <button class="btn" id="prev">◀</button><button class="btn pri" id="next">Tiếp ▶</button>
+  </div>
+  <div class="stage" id="stage">
+
+<section class="slide cover" data-t="13:55" data-n="Mở đầu" data-p="tr. 98–105 · 135–139" data-m="5">
+  <div class="kick">TOEIC Online 500+ · Chủ nhật 27/12 · dạy bù buổi Thứ Tư 23/12</div>
+  <h1>Buổi 12 · Part 3 luyện tập</h1>
+  <p class="lead">Chữa BTVN <b>Part 7 Sách 650 Bài 2</b> · <b>Part 3</b> câu chủ đề, mục đích, người nói, địa điểm · nghe cùng lớp <b>Sách 650 Unit 9</b> (24 câu) · từ vựng <b>Nhà ở</b></p>
+  <p><span class="pill">📖 Sách tr. 135–139 (Part 7 Bài 2) · tr. 98–100 (Part 3) · tr. 99, 103 (từ vựng) · BTVN tr. 101, 103</span></p>
+  <div class="agenda" id="coverAg"></div>
+</section>
+
+<section class="slide game" data-t="14:00" data-n="Khởi động · Game từ vựng" data-p="tr. 124 · tr. 129" data-m="5">
+  <div class="kick">14:00 · 5 phút · Ôn từ vựng buổi 21/12 · Gia đình (tr. 124) và Part 7 (tr. 129)</div>
+  <div id="game"></div>
+</section>
+
+<section class="slide" data-t="14:05" data-n="Chữa BTVN · Part 7 Sách 650 Bài 2" data-p="tr. 135–139" data-m="25">
+  <div class="kick">14:05 · 25 phút · Sách tr. 135–139 · Part 7 Sách 650 Bài 2 (21 câu, 6 bài đọc)</div>
+  <h2>Chữa bài về nhà · Part 7 Bài 2</h2>
+  <p style="color:var(--mut);font-size:.92em;margin:.2em 0">Cả lớp gõ đáp án vào chat → cô đếm ở ô 👥 Lớp chọn → gọi 1 em <b>nói dạng câu</b> (mục đích / chi tiết / NOT / suy luận / đồng nghĩa / chèn câu) và <b>câu bằng chứng</b> → bấm đáp án đúng để hiện giải thích, <mark class="ev">câu bằng chứng</mark> và <b>vì sao các đáp án khác sai</b>. Giảng kỹ câu <b>NOT</b> (1, 3), <b>chèn câu</b> (9) và <b>đồng nghĩa</b> (19).</p>
+  <div class="cta" style="margin:.4em 0 .8em"><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/artifact/2NjjZ8k8Ffudf7Tqhhrk6i#s650-2">📱 Trang học viên tự chữa Bài 2 ↗</a><button class="btn" data-copy="https://claude.ai/artifact/2NjjZ8k8Ffudf7Tqhhrk6i#s650-2">📋 Copy link gửi lớp</button><span class="sm" style="align-self:center">Học viên nhập lại đáp án đã làm ở nhà, xem giải thích và dịch từng câu.</span></div>
+  <div class="tabs" id="p7tabs"></div>
+  <div id="p7"></div>
+</section>
+
+<section class="slide" data-t="14:30" data-n="Part 3 · chủ đề, mục đích, người nói, địa điểm" data-p="tr. 98" data-m="8">
+  <div class="kick">14:30 · 8 phút · Sách tr. 98 · ôn 3 bước + 2 dạng câu mở đầu hội thoại</div>
+  <h2>Part 3 · câu 1 của mỗi hội thoại</h2>
+  <div class="grid2">
+    <div class="card"><h4>① Chủ đề · Mục đích</h4>
+      <span class="en">What are the speakers discussing? · What is the conversation mainly about? · Why is the man calling?</span><br>
+      → Đáp án nằm ở <b>1–2 câu đầu</b>. Bỏ lỡ câu đầu là mất điểm.<br>
+      Dấu hiệu: <span class="en">I'm calling because… · I'm calling to inquire about… · Did you hear…?</span></div>
+    <div class="card"><h4>② Người nói · Địa điểm</h4>
+      <span class="en">Who most likely is the man? · Where does the woman work? · Where is the conversation taking place?</span><br>
+      → Không nói thẳng: <b>đoán từ từ vựng nghề nghiệp</b> trong cả bài.<br>
+      VD: <span class="en">order… off your Web site, coupon, online checkout</span> → nhân viên chăm sóc khách hàng.</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>3 bước làm 1 hội thoại (nhắc lại)</h4>
+      <ol style="margin:.2em 0 0;padding-left:1.2em;line-height:1.7">
+      <li><b>Đọc trước 3 câu hỏi</b>, gạch <span class="kw">từ hỏi + từ khoá</span> và <span class="kw">man / woman</span>.</li>
+      <li><b>Nghe theo thứ tự</b>: câu 1 đầu bài → câu 2 giữa bài → câu 3 cuối bài.</li>
+      <li>Khi audio đọc câu hỏi: <b>tô xong, chuyển sang đọc 3 câu kế</b>.</li></ol></div>
+    <div class="card"><h4>Paraphrase trong Unit 9</h4>
+      <table class="tbl"><tr><th>Trong bài</th><th>Trong đáp án</th></tr>
+      <tr><td class="en">department heads</td><td class="en">department managers</td></tr>
+      <tr><td class="en">left my umbrella</td><td class="en">a missing item</td></tr>
+      <tr><td class="en">we'll be closing in an hour</td><td class="en">A business will close.</td></tr>
+      <tr><td class="en">scan them into computer files</td><td class="en">create electronic documents</td></tr>
+      <tr><td class="en">a summary of the goals</td><td class="en">an overview</td></tr>
+      <tr><td class="en">isn't sufficient funding</td><td class="en">a lack of funding</td></tr></table></div>
+  </div>
+  <div class="note">💡 <b>Bẫy hay gặp:</b> đáp án lặp đúng một từ nghe được nhưng sai nghĩa. VD bài có <span class="en">camera</span> → bẫy <i>photojournalist</i>; bài có <span class="en">professor</span> → bẫy <i>At a university</i>; bài có <span class="en">railway</span> → bẫy <i>Improved train service</i>.</div>
+  <h3>Từ vựng Part 3 · Unit 9</h3>
+  <div class="voc" id="v7"></div>
+</section>
+
+<section class="slide" data-t="14:38" data-n="Part 3 · Sách 650 Unit 9" data-p="tr. 100" data-m="32">
+  <div class="kick">14:38 · 32 phút · Sách tr. 100 · Part 3 Sách 650 Unit 9 (câu 1–24, 8 hội thoại)</div>
+  <h2>Part 3 · Nghe cùng lớp</h2>
+  <p style="color:var(--mut);font-size:.92em;margin:.2em 0">Mỗi hội thoại: <b>① ⏱ 15 giây đọc trước</b> → <b>② ▶ nghe</b> (audio có sẵn ở đây, chia sẻ tab có âm thanh trên Meet) → <b>③ học viên gõ đáp án vào chat</b> → cô đếm ở ô 👥 → bấm đáp án đúng để chốt, hiện <mark class="ev">câu bằng chứng</mark> và paraphrase → mở 📜 lời thoại khi cần. Hội thoại 8 là <b>3 người nói</b>.</p>
+  <div class="cta" style="margin:.4em 0 .8em"><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/artifact/XA1rFrXfj9E752sSLmFkGW#s650-u9">📱 Trang học viên · Unit 9 (video, luyện điền từ) ↗</a><button class="btn" data-copy="https://claude.ai/artifact/XA1rFrXfj9E752sSLmFkGW#s650-u9">📋 Copy link gửi lớp</button></div>
+  <div class="tabs" id="p3tabs"></div>
+  <div id="p3"></div>
+</section>
+
+<section class="slide" data-t="15:10" data-n="Từ vựng buổi 12 · Nhà ở" data-p="tr. 99 · tr. 103" data-m="7">
+  <div class="kick">15:10 · 7 phút · Sách tr. 99 (từ vựng buổi 12) · tr. 103 (bài từ vựng Nhà ở)</div>
+  <h2>Từ vựng · Nhà ở (hay gặp trong Part 3 &amp; Part 7)</h2>
+  <p class="sm" style="margin-top:0">Bấm vào thẻ để hiện nghĩa · 🔊 để nghe. Cô đọc nghĩa tiếng Việt, cả lớp nói nhanh từ tiếng Anh.</p>
+  <div class="voc" id="v3"></div>
+  <div class="grid2" style="margin-top:.8em">
+    <div class="card"><h4>Cặp dễ nhầm</h4><span class="en">tenant</span> (người thuê) ≠ <span class="en">landlord</span> (chủ nhà)<br><span class="en">rent</span> (tiền thuê, thuê theo tháng) ≠ <span class="en">lease</span> (hợp đồng thuê dài hạn)<br><span class="en">utilities</span> = điện, nước, ga (<i>utilities are included in the rent</i>)</div>
+    <div class="card"><h4>Câu Part 3 mẫu</h4><span class="en">I'm calling about the apartment you advertised. Are utilities included?</span><br><span class="en">The landlord will fix the plumbing before we move in.</span><br><span class="en">You'll need to sign a one-year lease.</span></div>
+  </div>
+</section>
+
+<section class="slide game" data-t="Bonus" data-n="Part 5 · Đấu trường 30 câu" data-p="câu 101–130 dạng Part 5" data-m="10">
+  <div class="kick">Bonus · dùng khi dư giờ, hoặc mở đầu buổi sau · Part 5 điền từ vào câu</div>
+  <div id="game5"></div>
+</section>
+
+<section class="slide" data-t="15:17" data-n="Tổng kết + BTVN" data-p="tr. 101, 103" data-m="8">
+  <div class="kick">15:17 · 8 phút</div>
+  <h2>Tổng kết</h2>
+  <div class="grid2">
+    <div class="card"><h4>Part 3 nhớ 3 điều</h4>① Câu chủ đề / mục đích: nghe <b>2 câu đầu</b>.<br>② Câu người nói / địa điểm: đoán từ <b>từ vựng nghề nghiệp</b>, cảnh giác đáp án lặp từ.<br>③ Đáp án đúng thường là <b>paraphrase</b>, không lặp nguyên văn.</div>
+    <div class="card"><h4>Part 7 nhớ 3 điều</h4>① Câu NOT: <b>loại từng đáp án</b> có trong bài.<br>② Câu chèn câu: tìm <b>từ nối, đại từ</b> (<span class="en">It also…</span> → nối với câu trước).<br>③ Câu đồng nghĩa: <b>thay từ vào câu</b> rồi đọc lại.</div>
+  </div>
+  <h2>Sổ chữa bài hôm nay</h2>
+  <p class="sm" style="margin-top:0">Tự tổng hợp từ ô 👥 Lớp chọn ở các bước trước, xếp từ câu lớp sai nhiều nhất.</p>
+  <div id="tsum"></div>
+  <h2>Bài tập về nhà</h2>
+  <div class="hw">
+    <div class="card"><div class="pg">tr. 101</div><div style="flex:1"><h4>Part 3 · Sách 650 Unit 10</h4>24 câu · đọc trước 3 câu hỏi, gạch từ khoá · nghe bằng QR trên sách · ghi dạng câu cạnh mỗi câu.</div><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/artifact/XA1rFrXfj9E752sSLmFkGW#s650-u10">Mở ↗</a></div>
+    <div class="card"><div class="pg">tr. 103</div><div style="flex:1"><h4>Từ vựng · Nhà ở</h4>Che cột nghĩa, tự đọc nghĩa, tự đặt câu với 5 từ. Quét QR để làm trên máy.</div></div>
+    <div class="card"><div class="pg">tr. 100</div><div style="flex:1"><h4>Part 3 · Unit 9 nghe lại</h4>Câu nào sai hôm nay: nghe lại, mở lời thoại, gạch câu bằng chứng.</div></div>
+    <div class="card"><div class="pg">nộp</div><div style="flex:1"><h4>Bài còn nợ</h4>Ai chưa nộp <b>Part 4 điền từ khoá (ETS 2025 Test 1)</b> và <b>Part 7 Bài 2</b> thì nộp cho cô qua Zalo.</div><a class="btn" target="_blank" rel="noopener" href="https://phamthingochuyen891997-jpg.github.io/toeic500-online/on-tap/part4-ets25-t1/">Part 4 ↗</a></div>
+  </div>
+  <div class="note" style="text-align:center;font-size:1.05em">Hẹn gặp các em <b>20:00 Thứ Hai 28/12</b> trên Google Meet · Buổi 13: Part 6 luyện tập · Part 5 tổng hợp (tr. 106–116) 💪</div>
+</section>
+</div>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const D={"P5": [{"t": "p5", "p": "The manager asked all employees to submit their reports ------- Friday.", "o": ["by", "until", "since", "during"], "a": 0, "tag": "Giới từ", "ex": "by + mốc thời gian = trước hạn (deadline). until = kéo dài liên tục đến lúc đó.", "vi": "Quản lý yêu cầu mọi nhân viên nộp báo cáo trước thứ Sáu."}, {"t": "p5", "p": "Ms. Tran is ------- for training new staff in the sales department.", "o": ["responsible", "responsibility", "responsibly", "responsibilities"], "a": 0, "tag": "Từ loại", "ex": "be + tính từ: be responsible for (chịu trách nhiệm về).", "vi": "Cô Trần chịu trách nhiệm đào tạo nhân viên mới ở phòng kinh doanh."}, {"t": "p5", "p": "The new software will help the company ------- its costs.", "o": ["reduce", "reducing", "reduced", "reduction"], "a": 0, "tag": "Dạng động từ", "ex": "help + O + V nguyên mẫu (hoặc to V).", "vi": "Phần mềm mới sẽ giúp công ty giảm chi phí."}, {"t": "p5", "p": "Customers who ------- online before May 1 will receive a 10% discount.", "o": ["registers", "register", "registering", "to register"], "a": 1, "tag": "Hoà hợp chủ ngữ", "ex": "who thay cho “Customers” (số nhiều) nên động từ không thêm -s.", "vi": "Khách hàng đăng ký trực tuyến trước 1/5 sẽ được giảm 10%."}, {"t": "p5", "p": "The conference room on the third floor is ------- under renovation.", "o": ["currency", "currently", "current", "currents"], "a": 1, "tag": "Từ loại", "ex": "Trạng từ bổ nghĩa cho cả cụm “is under renovation”: currently (hiện đang).", "vi": "Phòng hội nghị tầng ba hiện đang được sửa chữa."}, {"t": "p5", "p": "Please contact Mr. Kim if you have ------- questions about the schedule.", "o": ["any", "much", "every", "each"], "a": 0, "tag": "Lượng từ", "ex": "any + danh từ số nhiều trong câu điều kiện. much đi với danh từ không đếm được; every, each đi với danh từ số ít.", "vi": "Vui lòng liên hệ ông Kim nếu bạn có bất kỳ câu hỏi nào về lịch."}, {"t": "p5", "p": "The shipment arrived late ------- the heavy snow.", "o": ["because", "although", "due to", "despite"], "a": 2, "tag": "Giới từ / Liên từ", "ex": "Sau chỗ trống là cụm danh từ (the heavy snow) nên dùng giới từ. Nghĩa nguyên nhân: due to. because cần mệnh đề.", "vi": "Lô hàng đến trễ do tuyết rơi dày."}, {"t": "p5", "p": "All visitors must sign in at the front desk ------- entering the building.", "o": ["before", "unless", "so that", "whereas"], "a": 0, "tag": "Giới từ", "ex": "before + V-ing: trước khi vào toà nhà. Các liên từ còn lại cần mệnh đề và sai nghĩa.", "vi": "Mọi khách đến phải đăng ký ở quầy lễ tân trước khi vào toà nhà."}, {"t": "p5", "p": "Mr. Lopez has worked at the bank ------- fifteen years.", "o": ["since", "for", "ago", "from"], "a": 1, "tag": "Giới từ", "ex": "Hiện tại hoàn thành + for + khoảng thời gian. since + mốc thời gian.", "vi": "Ông Lopez đã làm ở ngân hàng được 15 năm."}, {"t": "p5", "p": "The marketing team ------- a new advertising campaign next month.", "o": ["launched", "has launched", "will launch", "launching"], "a": 2, "tag": "Thì động từ", "ex": "“next month” là dấu hiệu tương lai: will launch.", "vi": "Nhóm marketing sẽ tung ra chiến dịch quảng cáo mới vào tháng sau."}, {"t": "p5", "p": "Ms. Park prefers to review the documents ------- before sending them.", "o": ["she", "her", "herself", "hers"], "a": 2, "tag": "Đại từ", "ex": "Đại từ phản thân nhấn mạnh “tự mình”: herself.", "vi": "Cô Park thích tự mình xem lại tài liệu trước khi gửi."}, {"t": "p5", "p": "The hotel offers free breakfast to ------- guests.", "o": ["its", "it", "it's", "itself"], "a": 0, "tag": "Đại từ", "ex": "Trước danh từ “guests” cần tính từ sở hữu: its. it's = it is.", "vi": "Khách sạn tặng bữa sáng miễn phí cho khách của mình."}, {"t": "p5", "p": "------- the price was high, many customers bought the new phone.", "o": ["Although", "Because", "Despite", "However"], "a": 0, "tag": "Liên từ", "ex": "Hai ý trái ngược, sau chỗ trống là mệnh đề: Although. Despite cần cụm danh từ; However không nối hai mệnh đề.", "vi": "Mặc dù giá cao, nhiều khách vẫn mua điện thoại mới."}, {"t": "p5", "p": "The training session was so ------- that everyone asked for another one.", "o": ["inform", "information", "informative", "informatively"], "a": 2, "tag": "Từ loại", "ex": "so + tính từ + that: informative (bổ ích, nhiều thông tin).", "vi": "Buổi đào tạo bổ ích đến mức ai cũng xin thêm một buổi nữa."}, {"t": "p5", "p": "Applicants must have at least two years of ------- in customer service.", "o": ["experience", "experienced", "experiencing", "experiential"], "a": 0, "tag": "Từ loại", "ex": "Sau “of” cần danh từ: experience (kinh nghiệm, không đếm được).", "vi": "Ứng viên phải có ít nhất hai năm kinh nghiệm chăm sóc khách hàng."}, {"t": "p5", "p": "The report was ------- reviewed by the finance director.", "o": ["careful", "carefully", "care", "carefulness"], "a": 1, "tag": "Từ loại", "ex": "Giữa “was” và phân từ “reviewed” cần trạng từ: carefully.", "vi": "Bản báo cáo đã được giám đốc tài chính xem xét kỹ."}, {"t": "p5", "p": "Neither the manager ------- her assistant was available for the meeting.", "o": ["or", "and", "nor", "but"], "a": 2, "tag": "Liên từ", "ex": "Cặp cố định: neither … nor (không … cũng không).", "vi": "Cả quản lý lẫn trợ lý của cô đều không thể dự cuộc họp."}, {"t": "p5", "p": "The company's profits increased ------- last year.", "o": ["significant", "significantly", "significance", "signify"], "a": 1, "tag": "Từ loại", "ex": "Bổ nghĩa cho động từ “increased” cần trạng từ: significantly.", "vi": "Lợi nhuận công ty tăng đáng kể vào năm ngoái."}, {"t": "p5", "p": "If you ------- any problems with the printer, please call technical support.", "o": ["experience", "will experience", "experienced", "experiencing"], "a": 0, "tag": "Câu điều kiện", "ex": "Điều kiện loại 1: If + hiện tại đơn. Không dùng will trong mệnh đề if.", "vi": "Nếu bạn gặp sự cố với máy in, vui lòng gọi bộ phận kỹ thuật."}, {"t": "p5", "p": "The new employee handbook ------- to all staff last week.", "o": ["distributes", "distributed", "was distributed", "is distributing"], "a": 2, "tag": "Bị động", "ex": "Sổ tay được phát (không tự phát) + “last week”: quá khứ bị động was distributed.", "vi": "Sổ tay nhân viên mới đã được phát cho toàn bộ nhân viên tuần trước."}, {"t": "p5", "p": "Mr. Sato, ------- has 20 years of experience, will lead the project.", "o": ["which", "who", "whose", "whom"], "a": 1, "tag": "Đại từ quan hệ", "ex": "Thay cho người (Mr. Sato) và làm chủ ngữ của “has”: who.", "vi": "Ông Sato, người có 20 năm kinh nghiệm, sẽ dẫn dắt dự án."}, {"t": "p5", "p": "Please keep your receipt ------- you need to return the item.", "o": ["in case", "so that", "even though", "as well as"], "a": 0, "tag": "Liên từ", "ex": "in case = phòng khi. Giữ hoá đơn phòng khi cần trả hàng.", "vi": "Vui lòng giữ hoá đơn phòng khi bạn cần trả lại hàng."}, {"t": "p5", "p": "The museum is open every day ------- Mondays.", "o": ["except", "besides", "without", "among"], "a": 0, "tag": "Giới từ", "ex": "except = ngoại trừ. besides = ngoài ra còn (cộng thêm).", "vi": "Bảo tàng mở cửa mỗi ngày trừ thứ Hai."}, {"t": "p5", "p": "All orders are shipped ------- two business days.", "o": ["within", "between", "along", "beside"], "a": 0, "tag": "Giới từ", "ex": "within + khoảng thời gian = trong vòng.", "vi": "Mọi đơn hàng được gửi đi trong vòng hai ngày làm việc."}, {"t": "p5", "p": "The CEO thanked the staff for their hard work and -------.", "o": ["dedicate", "dedicated", "dedication", "dedicating"], "a": 2, "tag": "Từ loại", "ex": "Cấu trúc song song: their hard work and + danh từ: dedication (sự tận tâm).", "vi": "Giám đốc điều hành cảm ơn nhân viên vì sự chăm chỉ và tận tâm."}, {"t": "p5", "p": "The seminar was postponed because the guest speaker was -------.", "o": ["available", "unavailable", "availability", "avail"], "a": 1, "tag": "Từ vựng", "ex": "Hội thảo bị hoãn vì diễn giả không thể đến: unavailable.", "vi": "Hội thảo bị hoãn vì diễn giả khách mời không thể tham dự."}, {"t": "p5", "p": "Employees are encouraged ------- public transportation to work.", "o": ["use", "using", "to use", "used"], "a": 2, "tag": "Dạng động từ", "ex": "be encouraged + to V.", "vi": "Nhân viên được khuyến khích đi làm bằng phương tiện công cộng."}, {"t": "p5", "p": "Ms. Chen's presentation was ------- than the one she gave last year.", "o": ["clear", "clearer", "clearest", "clearly"], "a": 1, "tag": "So sánh", "ex": "Có “than” nên dùng so sánh hơn: clearer.", "vi": "Bài thuyết trình của cô Chen rõ ràng hơn bài năm ngoái."}, {"t": "p5", "p": "The library has extended its opening hours to ------- more students.", "o": ["accommodate", "accommodation", "accommodating", "accommodated"], "a": 0, "tag": "Dạng động từ", "ex": "to chỉ mục đích + V nguyên mẫu: to accommodate (đáp ứng, phục vụ).", "vi": "Thư viện kéo dài giờ mở cửa để phục vụ thêm nhiều sinh viên."}, {"t": "p5", "p": "Our new office is ------- located near the subway station.", "o": ["convenience", "convenient", "conveniently", "convenienced"], "a": 2, "tag": "Từ loại", "ex": "Trước phân từ “located” cần trạng từ: conveniently located (ở vị trí thuận tiện).", "vi": "Văn phòng mới của chúng tôi nằm ở vị trí thuận tiện gần ga tàu điện ngầm."}], "P6": [], "BT": [], "P3": [{"q": 1, "kind": "Hội thoại", "tag": "[1-3] W-Am / M-Cn", "au": "a/u9-1.mp3", "off": [0, 50.25, 62.64], "focus": "Mở đầu: luyện quy trình 3 bước. Câu 3 “offer to do” nghe I'll… ở cuối bài.", "lines": [["W", "I have good news, Joon. I just heard from Tom Mather, the time management consultant. <mark>He said that he's available to lead a workshop for our employees on the date we requested.</mark>"], ["M", "That's great! I know that he's in demand as a consultant, so <mark>I'm happy that he's able to do it then.</mark> Now we need to confirm the number of people who will attend so that we're sure to have a big enough room."], ["W", "I can take care of that. <mark>I'll go ahead and send an e-mail to all the department heads and ask them how many people they'll be sending to the workshop.</mark>"]], "qs": [["What are the speakers discussing?", ["A staff workshop", "A promotion decision", "A relocation plan", "A vacation schedule"]], ["What does the man say he is happy about?", ["A budget has been increased.", "A consultant is available.", "A deadline has been changed.", "A larger space will be reserved."]], ["What does the woman offer to do?", ["Bring more chairs to the room", "Choose a different date", "Conduct an interview", "Contact department managers"]]], "ans": ["A", "B", "D"], "kinds": ["Chủ đề", "Chi tiết", "Đề nghị"], "para": ["lead a workshop for our employees → A staff workshop", "he's available → A consultant is available.", "send an e-mail to all the department heads → Contact department managers"]}, {"q": 4, "kind": "Hội thoại", "tag": "[4-6] W-Br / M-Au", "au": "a/u9-2.mp3", "off": [0, 50.13, 62.5], "focus": "Câu mục đích cuộc gọi: I'm calling because… ngay câu đầu.", "lines": [["W", "Hi. <mark>I'm calling because I think I left my umbrella in your restaurant at lunch today.</mark> I was sitting at one of the tables near the window. Did you find it by any chance?"], ["M", "Umm... yes... actually there were two umbrellas left here earlier today. <mark>Could you describe yours for me?</mark>"], ["W", "It's blue with white dots and it has the brand name \"Watershield\" written on it."], ["M", "Ah yes, one of the umbrellas I have here looks just like that. If you'd like to come by for it today you still can, but just so you know, <mark>we'll be closing in an hour.</mark>"]], "qs": [["Why is the woman calling the restaurant?", ["To ask if her client is there", "To reserve a table by the window", "To ask about a missing item", "To request a special menu"]], ["What does the man ask the woman to do?", ["Provide a description", "Confirm a credit card number", "Supply a guest list", "Choose an event date"]], ["According to the man, what will happen in one hour?", ["A manager will call back.", "An announcement will be made.", "A transaction will be approved.", "A business will close."]]], "ans": ["C", "A", "D"], "kinds": ["Mục đích", "Yêu cầu", "Chi tiết"], "para": ["I left my umbrella → a missing item", "Could you describe yours? → Provide a description", "we'll be closing in an hour → A business will close."]}, {"q": 7, "kind": "Hội thoại", "tag": "[7-9] W-Am / M-Au", "au": "a/u9-3.mp3", "off": [0, 52.62, 64.33], "focus": "Câu người nói: không nói thẳng, đoán từ ngữ cảnh mua hàng online.", "lines": [["W", "Hi. I'm trying to order some camera equipment off your Web site. <mark>The problem is that I have a twenty percent off coupon, but I don't know how to use it for online purchases.</mark>"], ["M", "Oh, well if there's a five-digit code on it, you can type that in during your online checkout."], ["W", "It doesn't have a code on it anywhere, but I know the coupon is still valid because there's no expiration date."], ["M", "You probably have an older coupon then—we didn't start putting online codes on them until recently. <mark>Unfortunately, the only way you'll be able to get the discount is to actually come to one of our stores.</mark>"]], "qs": [["Who most likely is the man?", ["A computer repair person", "A customer service representative", "A photojournalist", "A graphic designer"]], ["What does the woman inquire about?", ["Taking a photography lesson", "Applying an online discount", "Replacing a camera battery", "Extending a warranty"]], ["According to the man, what should the woman do?", ["Visit a store", "Call a manufacturer", "Print some photographs", "Download an instruction manual"]]], "ans": ["B", "B", "A"], "kinds": ["Người nói", "Chi tiết", "Đề nghị"], "para": ["Khách hỏi mua trên web, mã giảm giá → nhân viên chăm sóc khách hàng (bẫy: camera → photojournalist)", "twenty percent off coupon… online purchases → Applying an online discount", "come to one of our stores → Visit a store"]}, {"q": 10, "kind": "Hội thoại", "tag": "[10-12] M-Cn / W-Am", "au": "a/u9-4.mp3", "off": [0, 58.31, 70.82], "focus": "Câu nơi làm việc: tên tờ báo + “newspaper like yours”. Cẩn thận bẫy professor.", "lines": [["M", "Thanks for inviting me for an interview here at The Toronto Daily Tribune, Ms. Sudwan. <mark>I'm really hoping to work for a large newspaper like yours.</mark>"], ["W", "I'm glad you could come in. <mark>Your journalism professor, Alex Stanford, used to work with me here</mark>, and he spoke very highly of you; he says you have enormous potential."], ["M", "Oh, well thank you. I'm really hoping to start making use of my journalism major."], ["W", "When I looked at your résumé, I was quite impressed. Now, we don't currently have any full-time job openings. <mark>However, I wanted to discuss the possibility of your joining us for an internship.</mark> That could be a good opportunity for you to gain practical experience."]], "qs": [["Where does the woman work?", ["At a university", "At a television station", "At a public library", "At a newspaper office"]], ["How does the woman know Alex Stanford?", ["They are writing a book together.", "They used to work at the same company.", "He recently submitted a resumé.", "He is a local celebrity."]], ["What does the woman suggest that the man do?", ["Visit a career fair", "Travel after graduation", "Participate in an internship", "Submit a writing sample"]]], "ans": ["D", "B", "C"], "kinds": ["Nơi làm việc", "Chi tiết", "Đề nghị"], "para": ["The Toronto Daily Tribune · a large newspaper like yours → At a newspaper office (bẫy: professor → university)", "used to work with me here → They used to work at the same company.", "joining us for an internship → Participate in an internship"]}, {"q": 13, "kind": "Hội thoại", "tag": "[13-15] W-Br / M-Cn", "au": "a/u9-5.mp3", "off": [0, 53.75, 67.27], "focus": "Câu chủ đề: nghe ý chính, không nghe từng chữ. Câu 3 việc tiếp theo: I'll go scan…", "lines": [["W", "Sorry, Shahid, but do you have a minute? <mark>I have to submit the receipts from my last business trip so I can get reimbursed for travel expenses.</mark> I haven't used the company's new system, though."], ["M", "Sure, I can help you. You can find the reimbursement request form online, and then you have to attach electronic versions of your receipts when you submit it. <mark>It's better than the old system because you'll get your reimbursement processed much more quickly.</mark>"], ["W", "OK, great. I only have paper copies of the receipts, but <mark>I'll go scan them into computer files and upload them to the request form.</mark>"]], "qs": [["What is the conversation mainly about?", ["Making travel arrangements", "Submitting receipts for expenses", "Applying for a business loan", "Having a computer repaired"]], ["According to the man, why is the new system better?", ["Payments are processed faster.", "It is less expensive to operate.", "Scheduling is done online.", "A warranty is included."]], ["What will the woman most likely do next?", ["Change an appointment time", "Consult with another colleague", "Create electronic documents", "Correct a bank statement"]]], "ans": ["B", "A", "C"], "kinds": ["Chủ đề", "Chi tiết", "Việc tiếp theo"], "para": ["submit the receipts… get reimbursed → Submitting receipts for expenses", "processed much more quickly → Payments are processed faster.", "scan them into computer files → Create electronic documents"]}, {"q": 16, "kind": "Hội thoại", "tag": "[16-18] W-Am / M-Au", "au": "a/u9-6.mp3", "off": [0, 57.39, 69.89], "focus": "Câu địa điểm: training workshop. Câu 3: summary = overview.", "lines": [["W", "Excuse me. <mark>I'm looking for the training workshop on assessing employee performance.</mark> Could you tell me if I'm in the right place?"], ["M", "Yes. Welcome. We're just about to begin. Did you receive an e-mail with the training manual attached when you registered for the workshop?"], ["W", "No, unfortunately, <mark>I didn't get any e-mails</mark>—probably because I signed up for the workshop at the last minute. Maybe I could share the manual with someone else."], ["M", "Actually, I brought some extras. They're on the table at the back of the room. And while we're waiting for everyone to arrive, <mark>please take a look at the first page in the handbook.</mark> There's a summary of the goals of the workshop and what will be covered."]], "qs": [["Where is the conversation taking place?", ["At a training session", "At a theater performance", "At a product demonstration", "At a staff meeting"]], ["What problem does the woman mention?", ["She cannot find a building.", "She did not receive an e-mail.", "She was unable to attend an event.", "She is having technical problems."]], ["What does the man ask the woman to do?", ["Turn off her mobile phone", "Take notes", "Sit in the back row", "Read an overview"]]], "ans": ["A", "B", "D"], "kinds": ["Địa điểm", "Vấn đề", "Yêu cầu"], "para": ["the training workshop → At a training session", "I didn't get any e-mails → She did not receive an e-mail.", "a summary of the goals (first page) → Read an overview"]}, {"q": 19, "kind": "Hội thoại", "tag": "[19-21] M-Au / W-Am", "au": "a/u9-7.mp3", "off": [0, 54.57, 66.35], "focus": "Câu mục đích: I'm calling to inquire about… Câu 3 đề nghị: Let me give you the number…", "lines": [["M", "Hi, <mark>I'm calling to inquire about the possibility of holding a large event in Wilson Park</mark> on Saturday, October seventeenth. I'm organizing a corporate retreat for my company."], ["W", "Let me check the schedule—It looks like the picnic area is available on that day. <mark>How many people do you expect?</mark>"], ["M", "We estimate about two hundred, weather permitting of course. How many picnic tables are available? We're planning to provide lunch."], ["W", "There are ten tables in the picnic area, but you'll probably need to rent some more. <mark>Let me give you the number of a rental company that other groups have used in the past.</mark>"]], "qs": [["Why is the man calling?", ["To invite the woman to a company picnic", "To reserve space for an event", "To volunteer to teach a course", "To inquire about parking rules"]], ["What does the woman ask about?", ["The size of an area", "The weather forecast", "The date and time of an event", "The number of people attending"]], ["What does the woman suggest?", ["Calling a rental company", "Bringing more food", "Going to another venue", "Using public transportation"]]], "ans": ["B", "D", "A"], "kinds": ["Mục đích", "Chi tiết", "Đề nghị"], "para": ["holding a large event in Wilson Park → To reserve space for an event", "How many people do you expect? → The number of people attending", "the number of a rental company → Calling a rental company"]}, {"q": 22, "kind": "Hội thoại 3 người", "tag": "[22-24] W-Am / M-Cn / M-Au", "au": "a/u9-8.mp3", "off": [0, 57.97, 70.53], "focus": "Hội thoại 3 người: câu 3 hỏi “the men” → nghe cả 2 người nam.", "lines": [["W", "Hi, Satoshi and John. <mark>Did you hear the city wants to remove the old railway line and build bicycle paths over it?</mark>"], ["M", "Oh yeah. I read about that! Those train tracks haven't been used for years, and we need more bike trails."], ["M", "I agree—I'd start riding my bike to work if they'd do that."], ["W", "Unfortunately, there's a problem. <mark>The City Budget Office announced there isn't sufficient funding to start the construction this year.</mark>"], ["M", "I know. <mark>But I heard there's a meeting at the community center tomorrow night to discuss it. I think I'll attend.</mark>"], ["M", "I'll come with you, John. I'd like to find out how to get involved."]], "qs": [["What are the speakers mainly discussing?", ["Improved train service", "New bicycle pathways", "A community festival", "A renovation to city hall"]], ["What problem does the woman mention?", ["A lack of funding", "A shortage of volunteers", "Some travel delays", "Some broken equipment"]], ["What do the men plan to do?", ["E-mail some friends", "Call some city officials", "Post an online announcement", "Attend a meeting"]]], "ans": ["B", "A", "D"], "kinds": ["Chủ đề", "Vấn đề", "Việc tiếp theo"], "para": ["build bicycle paths → New bicycle pathways (bẫy: railway → train service)", "isn't sufficient funding → A lack of funding", "a meeting… I think I'll attend / I'll come with you → Attend a meeting"]}], "P7": [{"q": 1, "kind": "Quảng cáo", "docs": [{"head": [], "body": "🌿 Ground Design\n\n43 Elston Street\nBrisbane, Queensland 400\n3229 2626\nwww.grounddesign.com.au\n\nWe have over 24 years of experience in residential outdoor construction and landscaping in the Brisbane area.\n\nWe specialize in building:\n\n• Natural stone and block walls\n\n• Patios\n\n• Driveways and walkways\n\nWe enhance these with garden designs, lighting, and trees to complete your look. We are a fully licensed business and can provide a complete colour portfolio of work we have done for previous clients. Please contact us Monday-Friday to schedule a complimentary consultation."}], "w": [["fountains", "đài phun nước"], ["portfolio", "danh mục công trình"]], "vi": "Ground Design chuyên về xây dựng và cảnh quan ngoài trời tại Brisbane. Chuyên xây tường đá, sân hiên, đường lái xe và lối đi. Kết hợp với thiết kế vườn, đèn chiếu sáng và cây xanh. Có danh mục ảnh công trình đã làm. Tư vấn miễn phí từ Thứ Hai đến Thứ Sáu.", "qs": [{"q": 1, "t": "What is NOT a service that Ground Design advertises?", "o": ["Planting trees", "Building walls", "Installing lights", "Designing fountains"], "a": "D", "tag": "NOT / TRUE", "ex": "Fountains không được đề cập → D. 'Fountains' KHÔNG được đề cập.", "ev": "We enhance these with garden designs, lighting, and trees", "why": ["'Trees' được đề cập.", "'Walls' được đề cập.", "'Lighting' được đề cập.", ""]}, {"q": 2, "t": "What does Ground Design offer potential clients?", "o": ["A discount on large projects", "Images of past jobs", "Rapid completion of work", "Complimentary painting supplies"], "a": "B", "tag": "Chi tiết", "ex": "Portfolio of past work → B. 'Colour portfolio of work we have done'.", "ev": "complete colour portfolio of work we have done for previous clients", "why": ["Không đề cập giảm giá.", "", "Không đề cập về tốc độ.", "Tư vấn miễn phí, không phải vật tư sơn."]}]}, {"q": 3, "kind": "Thông báo", "docs": [{"head": [], "body": "🚶 Walking Tour of Bridgeton\n\nSaturday, October 26, at 10:30 A.M.\n\nDid you know that the current Bridgeton Town Hall building was originally the Bridgeton National Bank, built in 1890? Are you aware that the Finesco Hardware Store, located on the corner of Broad and Main Streets, opened fifty years ago and once was the site of the first public library? Join us for an informative Saturday morning stroll and learn about historic Bridgeton.\n\nLibrarian Vera Rosenski will lead the tour with facts and stories about Bridgeton's early years. The tour will begin at the library's main entrance and conclude in front of the Northside Coffeehouse around noon.\n\nLocal artist Bill Takata will hold a creative drawing class for children ages 5 to 12 while adults participate in the tour. Class size is limited, so please sign up at the library before Saturday!"}], "w": [["stroll", "đi dạo"], ["once", "từng"], ["while", "trong khi"]], "vi": "Chuyến tham quan đi bộ khám phá lịch sử Bridgeton vào 26/10 lúc 10:30 sáng. Tòa thị chính từng là ngân hàng (1890). Cửa hàng Finesco từng là thư viện công cộng đầu tiên. Vera Rosenski (thủ thư) dẫn tour. Bill Takata tổ chức lớp vẽ cho trẻ 5-12 tuổi. Đăng ký tại thư viện trước thứ Bảy.", "qs": [{"q": 3, "t": "What is the purpose of the notice?", "o": ["To invite people to a community event", "To attract support for a new service", "To show off a renovated town hall", "To celebrate a town's anniversary"], "a": "A", "tag": "NOT / TRUE", "ex": "Inviting to walking tour → A. 'Join us for a stroll' = mời tham gia sự kiện.", "ev": "Join us for an informative Saturday morning stroll and learn about historic Bridgeton.", "why": ["", "Không phải dịch vụ mới.", "Lịch sử tòa thị chính được đề cập, không phải cải tạo.", "Không phải kỷ niệm."]}, {"q": 4, "t": "What used to be located at Broad and Main Streets in Bridgeton's early years?", "o": ["A coffeehouse", "A library", "A bank", "An art studio"], "a": "B", "tag": "Chi tiết", "ex": "Library at Broad & Main → B. 'Once was the site of the first public library'.", "ev": "once was the site of the first public library", "why": ["Coffeehouse là điểm kết thúc, không phải thời kỳ đầu.", "", "Ngân hàng ở vị trí tòa thị chính, không phải Broad & Main.", "Không đề cập."]}, {"q": 5, "t": "What is suggested about the activity led by Ms. Rosenski?", "o": ["It is not intended for young children.", "It includes a free lunch.", "It is promoting a recent book.", "It will be canceled in case of rain."], "a": "A", "tag": "Suy luận", "ex": "Tour for adults, not young children → A. 'While adults participate in the tour' → tour dành cho người lớn.", "ev": "Local artist Bill Takata will hold a creative drawing class for children ages 5 to 12 while adults participate in the tour.", "why": ["", "Không đề cập bữa trưa miễn phí.", "Không quảng bá sách.", "Không đề cập hủy vì mưa."]}]}, {"q": 6, "kind": "Bài báo", "docs": [{"head": [], "body": "🌬️ Positive Change for Mechelen\n\nWind Dynamics, the leading producer of wind turbines and wind energy technology across Europe, has announced plans to open a production plant in Mechelen, Belgium. [1] The Dutch company is spending more than €15 million to purchase, renovate, and equip the abandoned Cantek Telephone factory. The venture is expected to create about two hundred new production jobs and fifty new office jobs over the next two years. This is good news for Mechelen, an industrial area that has been hit hard by factory closures and job loss in recent years. [2] Battel Builders has already been contracted to undertake the plant's transformations. [3]\n\nThe plant will primarily be used for the assembly and testing of gear drives to be incorporated in the company's wind turbines. [4] Wind Dynamics, in cooperation with the Mechelen Business Development Association (MBDA), will provide development grants to train its incoming workforce in green technology. Jane Arens, MBDA president, says \"Mechelen is proud to be part of something that contributes to energy conservation and to the economic growth of our region.\""}], "w": [["facility", "cơ sở"], ["renovate", "cải tạo"], ["association", "hiệp hội"], ["anticipates", "dự kiến"]], "vi": "Wind Dynamics (Hà Lan) mở nhà máy sản xuất tua-bin gió tại Mechelen, Bỉ. Đầu tư €15 triệu vào nhà máy cũ Cantek Telephone. Tạo 200 việc làm sản xuất và 50 việc làm văn phòng trong 2 năm. Battel Builders được thuê để cải tạo. Hợp tác với MBDA đào tạo nhân lực về công nghệ xanh. Jane Arens là chủ tịch MBDA.", "qs": [{"q": 6, "t": "What does the article mainly discuss?", "o": ["The appointment of a new company CEO", "The merger of two companies", "The process of producing wind turbines", "The opening of a facility"], "a": "D", "tag": "Mục đích", "ex": "Opening of a production plant → D. 'Plans to open a production plant'.", "ev": "Wind Dynamics... has announced plans to open a production plant in Mechelen, Belgium.", "why": ["Không đề cập bổ nhiệm CEO.", "Không đề cập sáp nhập.", "Lắp ráp/kiểm tra được đề cập nhưng không phải chủ đề chính.", ""]}, {"q": 7, "t": "What will happen to the Cantek Telephone factory?", "o": ["It will be restored as a historic site.", "It will be used by a different industry.", "It will be moved to a new location.", "It will be demolished to create an open space."], "a": "B", "tag": "Chi tiết", "ex": "Different industry → B. Từ nhà máy điện thoại sang sản xuất tua-bin gió.", "ev": "The Dutch company is spending more than €15 million to purchase, renovate, and equip the abandoned Cantek Telephone factory.", "why": ["Không phục hồi di tích lịch sử.", "", "Không di chuyển.", "Không bị phá hủy."]}, {"q": 8, "t": "Who is Ms. Arens?", "o": ["A Wind Dynamics employee", "A newspaper journalist", "The president of an association", "The mayor of a town in Belgium"], "a": "C", "tag": "Chi tiết", "ex": "President of MBDA → C. 'MBDA president'.", "ev": "Jane Arens, MBDA president", "why": ["Cô là chủ tịch MBDA, không phải nhân viên Wind Dynamics.", "Không phải nhà báo.", "", "Không phải thị trưởng."]}, {"q": 9, "t": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"It also anticipates hiring additional workers to complete the construction project.\"", "o": ["[1]", "[2]", "[3]", "[4]"], "a": "C", "tag": "Chèn câu", "ex": "After Battel Builders mentioned → C. Sau Battel Builders (nhà thầu xây dựng).", "ev": "Battel Builders has already been contracted to undertake the plant's transformations", "why": ["Quá sớm — trước chi tiết nhà máy.", "Sau số liệu việc làm — ít liên quan.", "", "Sau thông tin sản xuất — quá muộn."]}]}, {"q": 10, "kind": "Bản ghi nhớ", "docs": [{"head": [], "body": "📋 MEMORANDUM\nDATE: January 28\n\nTO: Building M community\n\nFROM: Janis Ting, Director of the Office Space Committee\n\nSUBJECT: Jay Voon Auditorium Renovation\n\nWe wanted to alert you to the fact that the renovation of the Jay Voon Auditorium, the first Phase of a two-phase project, will begin in mid-February. The second phase, reconstruction of the first-floor offices adjacent to the auditorium, could begin as early as August, with an intended completion date of late November.\n\nA project of this scope, in such a central location, will necessarily cause a certain degree of disruption to our community, and every effort will be made to minimize this disruption. Plans have already been made to provide alternative venues during renovation; for those of you who anticipate needing to schedule events for these alternative venues, inform Lidia Ibrahim (ext. 3372, librahim@m.galleries.com) as soon as possible.\n\nShould these time lines change in any way as this work progresses, we will keep the community informed.\n\nWe greatly appreciate your patience as we continue to enhance our facilities."}], "w": [["disruption", "sự gián đoạn"], ["reconstruction", "xây dựng lại"], ["completion", "hoàn thành"], ["alternative venues", "địa điểm thay thế"]], "vi": "Cải tạo Jay Voon Auditorium bắt đầu từ giữa tháng 2 (giai đoạn 1). Giai đoạn 2: xây lại văn phòng tầng 1, bắt đầu từ tháng 8, hoàn thành cuối tháng 11. Sẽ có gián đoạn nhưng sẽ giảm thiểu. Có địa điểm thay thế, liên hệ Lidia Ibrahim để đặt lịch.", "qs": [{"q": 10, "t": "Why was the memo written?", "o": ["To announce alternative venues", "To warn about possible disruptions", "To revise the schedule for a project", "To inform employees about new staff"], "a": "B", "tag": "Mục đích", "ex": "Warning about disruptions → B. 'Cause a certain degree of disruption' = cảnh báo về sự gián đoạn.", "ev": "A project of this scope... will necessarily cause a certain degree of disruption to our community, and every effort will be made to minimize this disruption.", "why": ["Địa điểm thay thế được đề cập nhưng không phải mục đích chính.", "", "Không điều chỉnh lịch.", "Không về nhân viên mới."]}, {"q": 11, "t": "What does the second phase of the renovation involve?", "o": ["Adding another floor", "Reconstructing office space", "Centralizing event facilities", "Upgrading an adjacent building"], "a": "B", "tag": "Chi tiết", "ex": "Reconstructing office space → B. 'Reconstruction of the first-floor offices'.", "ev": "The second phase, reconstruction of the first-floor offices adjacent to the auditorium...", "why": ["Không thêm tầng.", "", "Không tập trung cơ sở tổ chức sự kiện.", "Văn phòng cạnh khán phòng, nhưng không nâng cấp tòa nhà liền kề."]}, {"q": 12, "t": "When is the project expected to be completed?", "o": ["In January", "In February", "In August", "In November"], "a": "D", "tag": "Chi tiết", "ex": "Late November → D. 'Intended completion date of late November'.", "ev": "with an intended completion date of late November.", "why": ["Tháng 1 là ngày gửi memo.", "Tháng 2 là bắt đầu giai đoạn 1.", "Tháng 8 là bắt đầu giai đoạn 2.", ""]}, {"q": 13, "t": "What should people who want to reserve a large space do?", "o": ["E-mail Janis Ting", "Contact Lidia Ibrahim", "Complete the new forms", "Fill out an online application"], "a": "B", "tag": "Chi tiết", "ex": "Contact Lidia Ibrahim → B. 'Inform Lidia Ibrahim... as soon as possible'.", "ev": "for those of you who anticipate needing to schedule events for these alternative venues, inform Lidia Ibrahim (ext. 3372, librahim@m.galleries.com) as soon as possible.", "why": ["Janis Ting viết memo, không phải liên hệ địa điểm.", "", "Không đề cập về biểu mẫu.", "Không về đơn đăng ký trực tuyến."]}]}, {"q": 14, "kind": "Tuyển dụng", "docs": [{"head": [], "body": "🏭 REGIONAL APPLIANCES, INCORPORATED\nRegional Appliances, Inc., (RAI) is a privately owned manufacturing company. We manufacture and warehouse air-conditioning units for domestic and international distribution. With fresh projects under way, the company is seeking talented professionals for the following positions:\n\nHUMAN RESOURCES MANAGER-Toronto (#4699)\nThis exciting role focuses on staff recruitment and retention within the organization. The human resources manager will ensure sufficient labor availability to meet operational requirements. Proven negotiation skills are essential.\n\nPROJECT MANAGER-Toronto (#4654)\nThe project management team organizes and reports on RAI's mechanical projects while maintaining quality standards and client relations. This role requires a minimum of five years' project management experience.\n\nSENIOR QUANTITY SURVEYOR–Calgary (#4827)\nThis position covers project administration with regard to finance and budgeting, providing project managers and accountants with timely financial reports. The senior quantity surveyor will oversee a team of junior quantity surveyors and provide annual performance evaluations.\n\nACCOUNTANT–Calgary and Toronto (#4222)\nThis is a senior-level position requiring extensive accounting experience. The ideal candidate will be a licensed accountant and have a proven track record of accurate bookkeeping for a fast-growing company.\n\nTo apply for one of these positions, e-mail your résumé to elevine@raijobs.com, quoting the four-digit position code in the subject line."}], "w": [["distribution", "phân phối"], ["oversee", "giám sát"], ["client relations", "quan hệ khách hàng"], ["quoting", "trích dẫn/ghi rõ"]], "vi": "RAI sản xuất và phân phối máy điều hòa trong nước và quốc tế. Tuyển HR Manager (Toronto), Project Manager (Toronto), Senior Quantity Surveyor (Calgary), Accountant (Calgary & Toronto). Ứng tuyển gửi CV kèm mã số vị trí.", "qs": [{"q": 14, "t": "What is suggested about Regional Appliances, Inc.?", "o": ["Its products are sold in multiple countries.", "Its main factory is in Calgary.", "It is relocating its warehouse.", "It has recently hired several mechanical engineers."], "a": "A", "tag": "Suy luận", "ex": "International distribution → A. 'International distribution' = bán ở nhiều quốc gia.", "ev": "We manufacture and warehouse air-conditioning units for domestic and international distribution.", "why": ["", "Calgary là một địa điểm, không phải nhà máy chính.", "Không di dời kho.", "Không đề cập thuê kỹ sư cơ khí."]}, {"q": 15, "t": "According to the advertisement, who would be responsible for supervising a group of employees?", "o": ["The human resources manager", "The project manager", "The senior quantity surveyor", "The accountant"], "a": "C", "tag": "Chi tiết", "ex": "Senior quantity surveyor oversees team → C. 'Oversee a team of junior quantity surveyors'.", "ev": "The senior quantity surveyor will oversee a team of junior quantity surveyors and provide annual performance evaluations.", "why": ["HR tập trung vào tuyển dụng, không giám sát đội nhóm.", "Project manager quản lý dự án, không giám sát đội nhóm.", "", "Accountant xử lý sổ sách."]}, {"q": 16, "t": "What is indicated about project managers?", "o": ["They must interact with clients.", "They must sign a five-year contract.", "They often travel between Calgary and Toronto.", "They often negotiate project costs."], "a": "A", "tag": "Suy luận", "ex": "Client relations → interact with clients → A. 'Maintaining quality standards and client relations'.", "ev": "The project management team organizes and reports on RAI's mechanical projects while maintaining quality standards and client relations.", "why": ["", "Không đề cập hợp đồng 5 năm.", "Không về đi lại.", "Kỹ năng thương lượng dành cho HR, không phải project manager."]}, {"q": 17, "t": "What are applicants asked to provide along with a résumé?", "o": ["Salary requirements", "A list of references", "A job number", "Proof of professional licensure"], "a": "C", "tag": "Chi tiết", "ex": "Quote position code → C. 'Quoting the four-digit position code'.", "ev": "e-mail your résumé to elevine@raijobs.com, quoting the four-digit position code in the subject line.", "why": ["Không đề cập yêu cầu lương.", "Không đề cập người tham khảo.", "", "Chứng chỉ yêu cầu cho kế toán nhưng không yêu cầu cung cấp bằng chứng."]}]}, {"q": 18, "kind": "Bài báo", "docs": [{"head": [], "body": "📦 Boulland to Penalize Wholesalers\n\n(Oct. 5)\n\nLaboratory equipment retailer Boulland reported today that, as part of a push for greater inventory control, it will begin charging its wholesale suppliers penalties if they do not meet agreed-upon delivery windows at least 90 percent of the time.\n\n\"There is a significant financial cost when we do not maintain an optimal amount of stock on our shelves,\" says Joca Galvan, Boulland's chief receiving officer. \"So it is critical that our suppliers deliver their goods as soon as our stores need them. We have had them sign updated service agreements with these new terms clearly stated.\"\n\nWhile suppliers understand Boulland's goal of timely delivery, some say imposing charges will not solve the problem unless challenges faced by suppliers are also taken into account.\n\n\"There are situations when on-time delivery is out of our control,\" says Enrique Zapata, a shipping supervisor at one of Boulland's suppliers. \"My company often struggles to fulfill orders on time when retailers fail to notify us before their inventories fall to critically low levels. Last-minute adjustments to orders are a significant cause of delayed delivery.\"\n\nMr. Zapata insists that if Boulland were to adopt better communication strategies, the issue could be readily resolved. Boulland, however, intends to move forward with its plan and reassess it next year."}], "w": [["penalties", "hình phạt"], ["terms", "điều kiện"], ["reassess", "đánh giá lại"], ["resolve", "giải quyết"]], "vi": "Boulland (bán thiết bị phòng thí nghiệm) sẽ phạt nhà cung cấp nếu giao hàng không đúng hẹn ít nhất 90% thời gian. Joca Galvan (chief receiving officer) nói việc này quan trọng để kiểm soát hàng tồn kho. Enrique Zapata (nhà cung cấp) cho rằng cần cải thiện giao tiếp từ phía Boulland.", "qs": [{"q": 18, "t": "According to the article, what action by a supplier could result in a penalty?", "o": ["Missing delivery deadlines", "Packaging items improperly", "Mislabeling product shipments", "Failing to report inventory updates"], "a": "A", "tag": "Chi tiết", "ex": "Missing delivery deadlines → A. 'If they do not meet agreed-upon delivery windows'.", "ev": "it will begin charging its wholesale suppliers penalties if they do not meet agreed-upon delivery windows at least 90 percent of the time.", "why": ["", "Không đề cập về đóng gói.", "Không đề cập về ghi nhãn.", "Không đề cập về báo cáo tồn kho."]}, {"q": 19, "t": "The word \"terms\" in paragraph 2, line 8, is closest in meaning to", "o": ["conditions", "periods", "reports", "figures"], "a": "A", "tag": "Đồng nghĩa", "ex": "Terms = conditions → A. 'Terms' = điều kiện của hợp đồng.", "ev": "We have had them sign updated service agreements with these new terms clearly stated.", "why": ["", "Periods = khoảng thời gian, không phù hợp.", "Reports = báo cáo, không phù hợp.", "Figures = con số, không phù hợp."]}, {"q": 20, "t": "What is suggested about Boulland's plan?", "o": ["The company's leadership must approve the details.", "The publicity will be good for business.", "Suppliers are eager to put it into action.", "Further actions may be necessary."], "a": "D", "tag": "Suy luận", "ex": "Reassess next year → further actions → D. 'Reassess it next year' = có thể cần hành động tiếp theo.", "ev": "Boulland, however, intends to move forward with its plan and reassess it next year.", "why": ["Lãnh đạo đã phê duyệt.", "Không đề cập về công khai.", "Nhà cung cấp nghi ngờ, không háo hức.", ""]}, {"q": 21, "t": "Why does Mr. Zapata mention communication strategies?", "o": ["To question a marketing decision", "To propose a new marketing idea", "To offer advice about improving job satisfaction", "To suggest a solution to supply problems"], "a": "D", "tag": "Chi tiết", "ex": "Suggest solution to supply problems → D. 'Better communication strategies... issue resolved' = giải pháp cho vấn đề cung ứng.", "ev": "Mr. Zapata insists that if Boulland were to adopt better communication strategies, the issue could be readily resolved.", "why": ["Không đặt câu hỏi về quyết định tiếp thị.", "Không phải ý tưởng tiếp thị.", "Không về sự hài lòng trong công việc.", ""]}]}], "V3": [["rent", "n/v", "tiền thuê / thuê"], ["lease", "n", "hợp đồng thuê"], ["tenant", "n", "người thuê nhà"], ["landlord", "n", "chủ nhà"], ["utilities", "n", "điện, nước, ga"], ["property", "n", "bất động sản"], ["real estate agent", "n", "môi giới nhà đất"], ["move in", "v", "dọn vào"]], "V7": [["consultant", "n", "chuyên gia tư vấn"], ["workshop", "n", "buổi hội thảo, tập huấn"], ["department head", "n", "trưởng phòng"], ["reimburse", "v", "hoàn trả chi phí"], ["receipt", "n", "biên lai, hoá đơn"], ["internship", "n", "kỳ thực tập"], ["overview", "n", "phần tóm tắt, tổng quan"], ["funding", "n", "kinh phí"]]};
+const IMG={};
+
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.slide')],L="ABCD";
+const K="b2712_",ls={g:k=>{try{return localStorage.getItem(K+k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let cur=+(ls.g('cur')||0),tLeft=0,tRun=null,fs=+(ls.g('fs')||1);
+document.documentElement.style.setProperty('--fs',fs);
+$('#ag').innerHTML=S.map((s,i)=>`<li data-go="${i}"><span class="t">${s.dataset.t}</span><span class="n">${s.dataset.n}</span><span class="p">📖 ${s.dataset.p} · ${s.dataset.m} phút</span></li>`).join('');
+$('#coverAg').innerHTML=S.slice(1).map((s,i)=>`<div data-go="${i+1}"><b>${s.dataset.t}</b>${s.dataset.n}<br><small>📖 ${s.dataset.p}</small></div>`).join('');
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||.9;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang)&&/natural|samantha|google|aria|jenny/i.test(v.name))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices()}catch(e){}
+const vcards=V=>V.map(w=>`<div class="vc cov" data-flip><button class="say" data-say="${esc(w[0])}">🔊</button><span class="w">${esc(w[0])}</span><span class="ty">(${w[1]})</span><span class="m">${esc(w[2])}</span></div>`).join('');
+$('#v3').innerHTML=vcards(D.V3);$('#v7').innerHTML=vcards(D.V7);
+
+/* ---------- BÀI TẬP THÊM 1 ---------- */
+if($('#bt'))$('#bt').innerHTML=D.BT.map(r=>`<tr class="cov" data-flip><td><b>${r[0]}</b></td><td class="a"><b>${esc(r[1])}</b></td><td><span class="tag">${r[2]}</span></td><td class="a">${esc(r[3])}</td></tr>`).join('');
+
+/* ---------- PART 6 + PART 7 (văn bản + câu hỏi) ---------- */
+function markEv(html,ev){if(!ev)return html;const parts=String(ev).split(/…|\.\.\./).map(s=>s.trim()).filter(s=>s.length>6);parts.forEach(p=>{const e=esc(p),i=html.indexOf(e);if(i>=0)html=html.slice(0,i)+'<mark class="ev">'+e+'</mark>'+html.slice(i+e.length)});return html}
+const RD={
+ p6:{data:D.P6,idx:+(ls.g('p6i')||0),ans:{},vi:{},blank:true,lbl:(p,i)=>`Đoạn ${i+1} · ${p.kind}`},
+ p7:{data:D.P7,idx:+(ls.g('p7i')||0),ans:{},vi:{},blank:false,lbl:(p,i)=>`Bài ${i+1} · ${p.kind}`}};
+for(const k in RD){try{RD[k].ans=JSON.parse(ls.g(k+'a')||'{}')}catch(e){}}
+let T={};try{T=JSON.parse(ls.g('tal')||'{}')}catch(e){}
+function tally(key,n,ai){const t=T[key]||[0,0,0,0].slice(0,n),tot=t.reduce((a,b)=>a+b,0);
+ const pc=ai>=0&&tot?Math.round(t[ai]*100/tot):null;
+ return `<div class="tally"><span class="tl">👥 Lớp chọn</span>${t.map((c,j)=>`<button class="tb ${ai===j&&pc!==null?'tok':''}" data-tal="${key}:${j}" title="Bấm +1 · chuột phải −1"><i>${L[j]}</i><b>${c}</b>${tot?`<s style="width:${c*100/tot}%"></s>`:''}</button>`).join('')}${pc!==null?`<span class="pc ${pc<50?'lo':pc<80?'mid':'hi'}">${pc}% đúng</span>`:''}${tot?`<button class="tr" data-talr="${key}" title="Xoá đếm">↺</button>`:''}</div>`}
+function renderRD(k){if(!document.getElementById(k)||!RD[k].data.length)return;const R=RD[k];if(R.idx>=R.data.length)R.idx=0;const P=R.data[R.idx],A=R.ans;
+ $('#'+k+'tabs').innerHTML=R.data.map((p,i)=>{const ok=p.qs.filter(q=>A[q.q]!==undefined&&L[A[q.q]]===q.a).length,dn=p.qs.filter(q=>A[q.q]!==undefined).length,last=p.qs[p.qs.length-1].q;return `<button data-rdt="${k}:${i}" class="${i===R.idx?'on':''}">${R.lbl(p,i)} <span class="sc">${p.q}–${last}${dn?` · ${ok}/${dn}`:''}</span></button>`}).join('');
+ let body=esc(P.docs[0].body);
+ P.qs.forEach(q=>{if(A[q.q]!==undefined)body=markEv(body,q.ev)});
+ if(R.blank)body=body.replace(/\[(\d{3})\]/g,(m,n)=>{const q=P.qs.find(x=>x.q==+n),a=A[n],sent=q.tag==='Điền câu';if(a!==undefined){const t=q.o[L.indexOf(q.a)];return `<span class="bk ${sent?'sent':''} ok" data-rdgo="${k}:${n}">(${n}) ${esc(t)}</span>`}return `<span class="bk ${sent?'sent':''}" data-rdgo="${k}:${n}">(${n})${sent?' chèn câu':' ______'}</span>`});
+ const hd=(P.docs[0].head||[]).map(([a,v])=>`<div><b>${a}:</b> ${esc(v)}</div>`).join('');
+ const paras=body.split(/\n\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+ const qs=P.qs.map(q=>{const a=A[q.q],done=a!==undefined,ai=L.indexOf(q.a),sent=q.tag==='Điền câu'||q.o.some(o=>o.length>45);
+  return `<div class="qq ${done?'done':''} ${sent?'sentq':''}" id="q_${k}_${q.q}"><h5>${q.q}. <span class="tag">${done||!R.blank?q.tag:'?'}</span>${R.blank?'':esc(q.t||'')}</h5><div class="opts">${q.o.map((o,j)=>{let c='opt';if(done){if(j===ai)c+=' ok';else if(j===a)c+=' no'}return `<button class="${c}" data-rdk="${k}:${q.q}:${j}"><i>${L[j]}</i>${esc(o)}</button>`}).join('')}</div>
+  <div class="exp">✅ <b>${q.a}. ${esc(q.o[ai])}</b> — ${esc(q.ex)}${q.ev?`<div class="evd">🔎 Dấu hiệu: <i>“${esc(q.ev)}”</i></div>`:''}${q.why?`<div class="why"><b>Vì sao các đáp án khác sai</b>${q.o.map((o,j)=>j===ai?'':`<div><span>${L[j]}</span>${esc(q.why[j])}</div>`).join('')}</div>`:''}</div>${tally(k+':'+q.q,q.o.length,done?ai:-1)}</div>`}).join('');
+ $('#'+k).innerHTML=`<div class="p6"><div><div class="doc">${hd?`<div class="hd">${hd}</div>`:''}${paras}
+  <div class="sbar" style="margin:.6em 0 0">${P.vi?`<button class="btn" data-rdvi="${k}">🇻🇳 ${R.vi[R.idx]?'Ẩn':'Hiện'} bản dịch</button>`:''}<button class="btn" data-rdrs="${k}">↺ Làm lại bài này</button></div>
+  ${P.vi&&R.vi[R.idx]?`<div class="vi">${esc(P.vi)}</div>`:''}<div class="wl">${P.w.map(w=>`<span><b>${esc(w[0])}</b> ${esc(w[1])}</span>`).join('')}</div></div></div><div>${qs}</div></div>`}
+
+/* ---------- PART 3 ---------- */
+let p3i=+(ls.g('p3i')||0),p3a={},cdT=null,p3rate=1,p3scr={};try{p3a=JSON.parse(ls.g('p3a')||'{}')}catch(e){}
+function renderP3(){if(p3i>=D.P3.length)p3i=0;const P=D.P3[p3i],A=p3a[P.q]||{};const oa=$('#au3'),keep=oa&&oa.getAttribute('src')===P.au?{t:oa.currentTime,pl:!oa.paused}:null;
+ $('#p3tabs').innerHTML=D.P3.map((t,i)=>{const n=Object.keys(p3a[t.q]||{}).length,ok=Object.entries(p3a[t.q]||{}).filter(([j,k])=>L[k]===t.ans[j]).length;return `<button data-p3t="${i}" class="${i===p3i?'on':''}">${t.q}–${t.q+2}${t.kind.includes('3 người')?' ★':''}<span class="sc">${n?` · ${ok}/${n}`:''}</span></button>`}).join('');
+ let mi=0;const lines=P.lines.map(([sp,t])=>`<p class="l3"><b class="spk">${sp==='W'?'👩 W':'👨 M'}</b> ${t.replace(/<mark>/g,()=>`<mark class="ev" data-mq="${mi++}">`)}</p>`).join('');
+ const marks=[];P.lines.forEach(([,t])=>{const r=/<mark>(.*?)<\/mark>/g;let x;while((x=r.exec(t)))marks.push(x[1])});
+ const qs=P.qs.map((q,j)=>{const a=A[j],done=a!==undefined,ai=L.indexOf(P.ans[j]);return `<div class="qq ${done?'done':''}"><h5>${P.q+j}. <span class="tag">${esc(P.kinds[j])}</span>${esc(q[0])} <button class="btn sm3" data-p3seek="${j}" title="Nghe lại câu hỏi">🔊</button></h5><div class="opts">${q[1].map((o,k)=>{let c='opt';if(done){if(k===ai)c+=' ok';else if(k===a)c+=' no'}return `<button class="${c}" data-p3k="${j}:${k}"><i>${L[k]}</i>${esc(o)}</button>`}).join('')}</div>
+  <div class="exp" ${done?'':'hidden'}>✅ <b>${P.ans[j]}. ${esc(q[1][ai])}</b><div class="evd">🔎 Câu bằng chứng: <i>“${marks[j]||''}”</i></div><div class="evd">🔁 Paraphrase: ${esc(P.para[j])}</div></div>${tally('p3:'+(P.q+j),4,done?ai:-1)}</div>`}).join('');
+ $('#p3').innerHTML=`<div class="p4"><div><div class="player"><div class="sbar" style="margin:0"><b>Hội thoại ${p3i+1}/${D.P3.length} · câu ${P.q}–${P.q+2}</b><span class="kind">${esc(P.kind)} · ${esc(P.tag)}</span></div>
+  <div class="prev"><button class="btn" data-cd>⏱ 15 giây đọc trước câu hỏi</button><span class="cd" id="cd"></span></div>
+  <audio id="au3" controls preload="auto" src="${P.au}" style="width:100%;margin:.5em 0 .2em"></audio>
+  <div class="sbar" style="margin:.2em 0 0">${[.75,1,1.25].map(r=>`<button class="btn ${p3rate===r?'pri':''}" data-p3r="${r}">${r}×</button>`).join('')}<button class="btn" data-p3b>⏪ 5 giây</button><button class="btn" data-p3s>📜 ${p3scr[p3i]?'Ẩn':'Hiện'} lời thoại</button><button class="btn" data-p3rs>↺ Làm lại</button></div>
+  <div class="note" style="margin:.6em 0 0">🎯 <b>Trọng tâm khi chữa:</b> ${esc(P.focus)}</div>
+  ${p3scr[p3i]?`<div class="doc scr3" style="margin-top:.6em">${lines}</div>`:''}</div></div><div>${qs}</div></div>`;
+ const au=$('#au3');if(au){au.playbackRate=p3rate;if(keep){const go2=()=>{au.currentTime=keep.t;if(keep.pl)au.play().catch(()=>{})};if(au.readyState>0)go2();else au.addEventListener('loadedmetadata',go2,{once:true})}}}
+
+function findQ(k,n){for(const p of RD[k].data)for(const q of p.qs)if(q.q===n)return q}
+function saveT(){ls.s('tal',JSON.stringify(T));renderRD('p6');renderRD('p7');renderP3();renderSum()}
+document.addEventListener('contextmenu',e=>{const tb=e.target.closest('[data-tal]');if(!tb)return;e.preventDefault();const [a,b,c]=tb.dataset.tal.split(':'),key=a+':'+b;if(T[key]&&T[key][+c]>0){T[key][+c]--;saveT()}});
+function renderSum(){const rows=[];
+ for(const k of ['p6','p7'])for(const p of RD[k].data)for(const q of p.qs){const t=T[k+':'+q.q];if(!t)continue;const tot=t.reduce((a,b)=>a+b,0);if(!tot)continue;const ai=L.indexOf(q.a),pc=Math.round(t[ai]*100/tot),wj=t.map((c,j)=>[c,j]).filter(x=>x[1]!==ai).sort((x,y)=>y[0]-x[0])[0];rows.push({k,q:q.q,pc,tot,tag:q.tag,trap:wj&&wj[0]?L[wj[1]]:''})}
+ for(const s of D.P3)for(let i=0;i<3;i++){const n=s.q+i,t=T['p3:'+n];if(!t)continue;const tot=t.reduce((a,b)=>a+b,0);if(!tot)continue;const a=L.indexOf(s.ans[i]);const wj=t.map((c,j)=>[c,j]).filter(x=>x[1]!==a).sort((x,y)=>y[0]-x[0])[0];rows.push({k:'p3',q:n,pc:Math.round(t[a]*100/tot),tot,tag:s.kinds[i],trap:wj&&wj[0]?L[wj[1]]:''})}
+ rows.sort((a,b)=>a.pc-b.pc);
+ $('#tsum').innerHTML=rows.length?`<table class="tbl"><tr><th>Câu</th><th>Part</th><th>Dạng</th><th>Tỉ lệ đúng</th><th>Lớp hay chọn sai</th></tr>${rows.map(r=>`<tr><td><b>${r.q}</b></td><td>${{p6:'Part 6',p7:'Part 7',p3:'Part 3'}[r.k]}</td><td>${esc(r.tag)}</td><td><div class="pbar"><s class="${r.pc<50?'lo':r.pc<80?'mid':'hi'}" style="width:${Math.max(r.pc,3)}%"></s><b>${r.pc}%</b> <small>(${r.tot} em)</small></div></td><td>${r.trap}</td></tr>`).join('')}</table><p class="sm">Câu dưới 50% (đỏ) nên chữa lại đầu buổi sau hoặc đưa vào bài tập bổ trợ.</p>`:'<p class="sm">Chưa có số liệu. Khi chữa bài, bấm vào ô 👥 Lớp chọn dưới mỗi câu để đếm số em chọn từng đáp án; bảng này tự tổng hợp các câu lớp sai nhiều nhất.</p>'}
+/* nav, timer */
+S.forEach((sl,i)=>{const d=document.createElement('div');d.className='gvnote';d.innerHTML=`<label>📝 Ghi chú giáo viên · ${sl.dataset.n}<span class="sv" style="font-weight:500;opacity:.7">tự lưu</span></label><textarea data-gv="${i}" placeholder="Lỗi lớp hay sai, câu cần chữa lại, học sinh cần nhắc, việc cho buổi sau…"></textarea>`;d.querySelector('textarea').value=ls.g('note_'+i)||'';sl.appendChild(d)});
+const fmt=s=>{const n=Math.abs(s);return (s<0?'−':'')+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const paint=()=>{$('#timer').textContent=fmt(tLeft);$('#timer').classList.toggle('over',tLeft<0)};
+const stopT=()=>{clearInterval(tRun);tRun=null;$('#tBtn').textContent='⏱ Bắt đầu'};
+const startT=()=>{if(tRun){stopT();return}tRun=setInterval(()=>{tLeft--;paint()},1000);$('#tBtn').textContent='⏸ Dừng'};
+function go(i){try{gstop()}catch(e){}try{const a=$('#au3');if(a)a.pause()}catch(e){}cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ document.querySelectorAll('#ag li').forEach((li,k)=>{li.classList.toggle('on',k===cur);li.classList.toggle('done',k<cur)});
+ const s=S[cur];$('#stepLbl').textContent=cur?`Bước ${cur}/${S.length-1} · ${s.dataset.t}`:'Mở đầu';$('#bookLbl').textContent='📖 '+s.dataset.p;
+ stopT();tLeft=+s.dataset.m*60;paint();$('#stage').scrollTop=0;ls.s('cur',cur);try{speechSynthesis.cancel()}catch(e){}}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const tb=e.target.closest('[data-tal]');if(tb){const [a,b,c]=tb.dataset.tal.split(':'),key=a+':'+b,n=a==='p7'?(findQ(a,+b).o.length):4;T[key]=T[key]||Array(n).fill(0);T[key][+c]++;saveT();return}
+ const trr=e.target.closest('[data-talr]');if(trr){delete T[trr.dataset.talr];saveT();return}
+ const sy=e.target.closest('[data-say]');if(sy){e.stopPropagation();say(sy.dataset.say,.85);return}
+ const fl=e.target.closest('[data-flip]');if(fl){fl.classList.toggle('cov');return}
+ if(e.target.closest('[data-btall]')){document.querySelectorAll('#bt tr').forEach(r=>r.classList.remove('cov'));return}
+ if(e.target.closest('[data-btnone]')){document.querySelectorAll('#bt tr').forEach(r=>r.classList.add('cov'));return}
+ const rt=e.target.closest('[data-rdt]');if(rt){const [k,i]=rt.dataset.rdt.split(':');RD[k].idx=+i;ls.s(k+'i',i);renderRD(k);return}
+ const rk=e.target.closest('[data-rdk]');if(rk){const [k,q,j]=rk.dataset.rdk.split(':');if(RD[k].ans[q]===undefined){RD[k].ans[q]=+j;ls.s(k+'a',JSON.stringify(RD[k].ans));renderRD(k)}return}
+ const rg=e.target.closest('[data-rdgo]');if(rg){const [k,n]=rg.dataset.rdgo.split(':');const el=$('#q_'+k+'_'+n);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{boxShadow:'0 0 0 4px #E86A97'},{boxShadow:'0 0 0 0 transparent'}],{duration:1200})}return}
+ const rv=e.target.closest('[data-rdvi]');if(rv){const R=RD[rv.dataset.rdvi];R.vi[R.idx]=!R.vi[R.idx];renderRD(rv.dataset.rdvi);return}
+ const rr=e.target.closest('[data-rdrs]');if(rr){const k=rr.dataset.rdrs,R=RD[k];R.data[R.idx].qs.forEach(q=>delete R.ans[q.q]);ls.s(k+'a',JSON.stringify(R.ans));renderRD(k);return}
+ const t3=e.target.closest('[data-p3t]');if(t3){p3i=+t3.dataset.p3t;ls.s('p3i',p3i);clearInterval(cdT);renderP3();return}
+ const k3=e.target.closest('[data-p3k]');if(k3){const key=D.P3[p3i].q,[j,k]=k3.dataset.p3k.split(':').map(Number);p3a[key]=p3a[key]||{};if(p3a[key][j]===undefined){p3a[key][j]=k;ls.s('p3a',JSON.stringify(p3a));renderP3();renderSum()}return}
+ const pr=e.target.closest('[data-p3r]');if(pr){p3rate=+pr.dataset.p3r;const au=$('#au3');if(au)au.playbackRate=p3rate;document.querySelectorAll('[data-p3r]').forEach(b=>b.classList.toggle('pri',+b.dataset.p3r===p3rate));return}
+ if(e.target.closest('[data-p3b]')){const au=$('#au3');if(au)au.currentTime=Math.max(0,au.currentTime-5);return}
+ const pk=e.target.closest('[data-p3seek]');if(pk){const au=$('#au3'),o=D.P3[p3i].off[+pk.dataset.p3seek]||0;if(au){au.currentTime=o;au.play().catch(()=>{})}return}
+ if(e.target.closest('[data-p3s]')){p3scr[p3i]=!p3scr[p3i];renderP3();return}
+ if(e.target.closest('[data-p3rs]')){delete p3a[D.P3[p3i].q];ls.s('p3a',JSON.stringify(p3a));renderP3();renderSum();return}
+ if(e.target.closest('[data-cd]')){clearInterval(cdT);let n=15;const el=$('#cd');el.textContent=n;cdT=setInterval(()=>{n--;el.textContent=n>0?n:'▶ Nghe';if(n<=0)clearInterval(cdT)},1000);return}
+});
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-copy]');if(!c)return;const t=$('#toast');try{await navigator.clipboard.writeText(c.dataset.copy);t.textContent='Đã copy link'}catch(x){t.textContent=c.dataset.copy}t.style.display='block';setTimeout(()=>t.style.display='none',2500)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-gv]');if(t){ls.s('note_'+t.dataset.gv,t.value);const sv=t.parentNode.querySelector('.sv');sv.textContent='đã lưu ✓';clearTimeout(sv.h);sv.h=setTimeout(()=>sv.textContent='tự lưu',1200)}});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#tBtn').onclick=startT;
+const setfs=()=>{document.documentElement.style.setProperty('--fs',fs);ls.s('fs',fs)};
+$('#fUp').onclick=()=>{fs=Math.min(1.6,+(fs+.1).toFixed(2));setfs()};$('#fDown').onclick=()=>{fs=Math.max(.7,+(fs-.1).toFixed(2));setfs()};
+function full(){document.body.classList.toggle('full');try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
+$('#fullBtn').onclick=full;
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);else if(e.key==='f'||e.key==='F')full();else if(e.key==='t'||e.key==='T')startT()});
+
+/* ---------- KHỞI ĐỘNG: GAME ---------- */
+const GQ=[
+ {t:'vi',p:'Họ hàng',o:['relative','sibling','spouse','neighbor'],a:0,w:'relative',m:'họ hàng',ex:'Many relatives came to the celebration.'},
+ {t:'en',p:'sibling',o:['anh chị em ruột','vợ / chồng','người quen','hàng xóm'],a:0,w:'sibling',m:'anh chị em ruột',ex:'She has two siblings.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['spouse','spice','space','sauce'],a:0,w:'spouse',m:'vợ / chồng',ex:'Employees may bring their spouses to the dinner.'},
+ {t:'fi',p:'The company will ______ its 20th anniversary next month.',o:['celebrate','confirm','expire','reimburse'],a:0,w:'celebrate',m:'tổ chức kỷ niệm',ex:'The company will celebrate its 20th anniversary.'},
+ {t:'en',p:'retirement',o:['sự nghỉ hưu','ngày kỷ niệm','người quen','chính sách'],a:0,w:'retirement',m:'sự nghỉ hưu',ex:'We are planning a party for Mr. Lee\'s retirement.'},
+ {t:'vi',p:'Người quen',o:['acquaintance','attachment','anniversary','inquiry'],a:0,w:'acquaintance',m:'người quen',ex:'He is an old acquaintance of mine.'},
+ {t:'fi',p:'Thank you for your ______ about our delivery service.',o:['inquiry','invoice','policy','valid'],a:0,w:'inquiry',m:'câu hỏi, yêu cầu thông tin',ex:'Thank you for your inquiry about our delivery service.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['invoice','invite','involve','invoke'],a:0,w:'invoice',m:'hoá đơn',ex:'Please pay the invoice by Friday.'},
+ {t:'vi',p:'Hoàn trả chi phí',o:['reimburse','confirm','expire','attach'],a:0,w:'reimburse',m:'hoàn trả chi phí',ex:'The company will reimburse your travel expenses.'},
+ {t:'fi',p:'Your coupon will ______ at the end of the month.',o:['expire','confirm','celebrate','reimburse'],a:0,w:'expire',m:'hết hạn',ex:'Your coupon will expire at the end of the month.'},
+ {t:'en',p:'valid',o:['còn hiệu lực','hết hạn','tệp đính kèm','chính sách'],a:0,w:'valid',m:'còn hiệu lực',ex:'This ticket is valid for one year.'},
+ {t:'ls',p:'Nghe và chọn từ đúng',o:['policy','polish','police','policies'],a:0,w:'policy',m:'chính sách',ex:'Please read our return policy.'}];
+const TL={vi:'Nghĩa → Từ',en:'Từ → Nghĩa',ls:'Nghe → Chọn từ',fi:'Điền vào câu',p5:'Part 5'},IC={vi:'🇻🇳',en:'🔤',ls:'🎧',fi:'✍️',p5:'📝'},SH=['▲','◆','●','■'];
+let AC=null,GA=null;
+function beep(f,d,t='sine',v=.08){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const chime=()=>{beep(660,.15);setTimeout(()=>beep(880,.15),120);setTimeout(()=>beep(1320,.35),240)};
+function makeGame(cfg){
+ const K2='game_'+cfg.id;let G={ph:'start',i:0,order:[],pts:{},hist:[],flag:[]};try{G=Object.assign(G,JSON.parse(ls.g(K2)||'{}'))}catch(e){}
+ let T=null,left=cfg.sec;const Q=()=>cfg.qs[G.order[G.i]];const box=()=>document.getElementById(cfg.el);
+ const save=()=>ls.s(K2,JSON.stringify(G));
+ const rank=()=>Object.entries(G.pts).sort((a,b)=>b[1]-a[1]);
+ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const bx=box();const c=['#E2465B','#2F7DE1','#E8A317','#23A26D','#C41F63'];for(let k=0;k<70;k++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'%';s.style.background=c[k%5];s.style.animationDelay=(Math.random()*.4)+'s';bx.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+ function stop(){clearInterval(T);T=null}
+ function paint(){const b=box().querySelector('.gbar'),n=box().querySelector('.gnum');if(b){b.style.width=(left/cfg.sec*100)+'%';b.classList.toggle('hot',left<=5)}if(n)n.textContent=left}
+ function timer(){stop();left=cfg.sec;paint();T=setInterval(()=>{left--;paint();if(left<=3&&left>0)beep(520,.12,'square',.05);if(left<=0){stop();beep(220,.4,'sawtooth',.05);reveal()}},1000)}
+ function start(n){const idx=cfg.qs.map((_,k)=>k);if(n&&n<idx.length){for(let k=idx.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[idx[k],idx[r]]=[idx[r],idx[k]]}idx.length=n;idx.sort((x,y)=>x-y)}G={ph:'q',i:0,order:idx,pts:{},hist:[],flag:[]};save();render();timer();if(Q().t==='ls')say(Q().w,.8)}
+ function reveal(){stop();G.last=left;G.ph='rev';save();render();chime();const q=Q();if(q.w)say(q.w,.85)}
+ function next(){if(G.i>=G.order.length-1){G.ph='end';save();render();chime();confetti();return}G.i++;G.ph='q';save();render();timer();if(Q().t==='ls')setTimeout(()=>say(Q().w,.8),300)}
+ function award(name){name=(name||'').trim();if(!name)return;const p=100+Math.max(0,G.last||0)*10;G.pts[name]=(G.pts[name]||0)+p;G.hist.push({i:G.i,n:name,p});save();render();confetti()}
+ function render(){const bx=box();if(!bx)return;const r=rank();
+  const board=r.length?`<div class="lb"><b>🏆 Bảng điểm</b>${r.slice(0,6).map(([n,p],k)=>`<div class="lr"><span>${['🥇','🥈','🥉','4','5','6'][k]}</span><span class="ln">${esc(n)}</span><span class="lp">${p}</span></div>`).join('')}</div>`:'';
+  if(G.ph==='start'){bx.innerHTML=`<div class="gstart"><div class="gbadge">${cfg.badge}</div><h1>${cfg.title}</h1><p>${cfg.sub}</p>${cfg.types?`<div class="gtypes">${cfg.types}</div>`:''}
+   <ol class="grule"><li>Cô hiện câu hỏi, đồng hồ chạy ${cfg.sec} giây.</li><li>Học viên gõ <b>A, B, C hoặc D</b> vào chat Meet.</li><li>Em <b>đúng và nhanh nhất</b> được <b>100 điểm + thưởng tốc độ</b>.</li></ol>
+   <div class="go">${(cfg.modes||[[0,'▶ Bắt đầu']]).map(([n,l],k)=>`<button class="gbtn ${k===0?'pri':''} big" data-gm="${cfg.id}:${n}">${l}</button>`).join(' ')}</div></div>`;return}
+  if(G.ph==='end'){const p=r.slice(0,3),fl=G.flag.map(i=>cfg.qs[i]);bx.innerHTML=`<div class="gend"><div class="gbadge">🎉 KẾT QUẢ</div><h1>Bảng vàng</h1>
+   ${p.length?`<div class="pod">${[1,0,2].filter(k=>p[k]).map(k=>`<div class="pc${k+1}"><div class="pn">${esc(p[k][0])}</div><div class="pp">${p[k][1]} điểm</div><div class="pb">${k+1}</div></div>`).join('')}</div>`:'<p>Chưa ai ghi điểm.</p>'}
+   ${r.length>3?`<div class="rest">${r.slice(3).map(([n,s],k)=>`<span>${k+4}. ${esc(n)} · ${s}</span>`).join('')}</div>`:''}
+   ${fl.length?`<div class="gflag"><b>⚑ Câu cần chữa lại (${fl.length})</b>${fl.map(q=>`<div><span class="gtag sm">${esc(q.tag||TL[q.t])}</span> ${esc(q.p).replace('-------','<u>'+esc(q.o[q.a])+'</u>')} <i>— ${esc(q.ex||q.m||'')}</i></div>`).join('')}</div>`:''}
+   <div class="gnav c"><button class="gbtn" data-gm="${cfg.id}:again">↺ Chơi lại</button>${cfg.after?`<button class="gbtn pri" data-go="${cfg.after[0]}">${cfg.after[1]}</button>`:''}</div></div>`;return}
+  const q=Q(),rev=G.ph==='rev',won=G.hist.find(h=>h.i===G.i),flagged=G.flag.includes(G.order[G.i]);
+  const blank=s=>esc(s).replace(/-{4,}|_{4,}/,rev?`<u class="okb">${esc(q.o[q.a])}</u>`:'<u>______</u>');
+  const prompt=q.t==='ls'?`<button class="gls" data-say="${esc(q.w)}">🔊<span>Bấm để nghe lại</span></button>`:(q.t==='fi'||q.t==='p5')?`<div class="gp fi">${blank(q.p)}</div>`:`<div class="gp ${q.t==='en'?'en':''}">${esc(q.p)}</div>`;
+  bx.innerHTML=`<div class="ghead"><span class="gtag">${IC[q.t]} ${q.t==='p5'&&rev?esc(q.tag):TL[q.t]}</span><div class="dots">${G.order.map((_,k)=>`<i class="${k<G.i?'d':k===G.i?'c':''}"></i>`).join('')}</div><span class="gcnt">Câu ${G.i+1}/${G.order.length}</span></div>
+  <div class="gtime"><div class="gtrack"><div class="gbar"></div></div><b class="gnum">${rev?'✓':left}</b></div>
+  <div class="gq">${q.t==='ls'?`<div class="gsub">${esc(q.p)}</div>`:''}${prompt}</div>
+  <div class="tiles">${q.o.map((o,k)=>`<button class="tile t${k} ${rev?(k===q.a?'win':'dim'):''}" ${rev?'disabled':''}><span class="sh">${SH[k]}</span><span class="tk">${L[k]}</span><span class="tt">${esc(o)}</span>${rev&&k===q.a?'<span class="chk">✓</span>':''}</button>`).join('')}</div>
+  ${rev?`<div class="grev">${q.t==='p5'?`<div class="gw"><b>${L[q.a]}. ${esc(q.o[q.a])}</b> — ${esc(q.ex)}</div><div class="gex">🇻🇳 ${esc(q.vi)} <button class="say" data-say="${esc(q.p.replace(/-{4,}/,q.o[q.a]))}">🔊</button></div>`:`<div class="gw"><button class="say" data-say="${esc(q.w)}">🔊</button><b>${esc(q.w)}</b> = ${esc(q.m)}</div><div class="gex">“${esc(q.ex)}” <button class="say" data-say="${esc(q.ex)}">🔊</button></div>`}
+   ${won?`<div class="gwon">⭐ <b>${esc(won.n)}</b> +${won.p} điểm</div>`:`<div class="gaw"><span>Ai đúng nhanh nhất?</span><input class="gname" placeholder="Gõ tên học viên rồi Enter" autocomplete="off">${r.slice(0,6).map(([n])=>`<button class="chip" data-gn="${cfg.id}:${esc(n)}">${esc(n)}</button>`).join('')}<button class="gbtn" data-gm="${cfg.id}:add">+ Cộng điểm</button></div>`}</div>`:''}
+  <div class="gnav">${rev?`<button class="gbtn pri big" data-gm="${cfg.id}:next">${G.i>=G.order.length-1?'🏆 Xem bảng vàng':'Câu tiếp →'}</button><button class="gbtn ${flagged?'on':''}" data-gm="${cfg.id}:flag">⚑ ${flagged?'Đã đánh dấu':'Lớp sai nhiều · chữa lại'}</button>`:`<button class="gbtn" data-gm="${cfg.id}:pause">${T?'⏸ Dừng giờ':'▶ Chạy giờ'}</button><button class="gbtn pri" data-gm="${cfg.id}:reveal">👀 Hiện đáp án</button>`}<span class="sp"></span><span class="gkey">Phím cách: ${rev?'câu tiếp':'hiện đáp án'}</span></div>
+  ${board}`;
+  if(rev)bx.querySelector('.gbar').style.width='0%';else paint();
+  const inp=bx.querySelector('.gname');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();award(inp.value)}})}
+ function act(a,arg){if(a==='again')start(G.n||0);else if(a==='reveal')reveal();else if(a==='next')next();else if(a==='pause'){if(T)stop();else timer();render()}else if(a==='add')award((box().querySelector('.gname')||{}).value);else if(a==='name')award(arg);else if(a==='flag'){const id=G.order[G.i],k=G.flag.indexOf(id);if(k<0)G.flag.push(id);else G.flag.splice(k,1);save();render()}else{G.n=+a;start(+a)}}
+ function key(){if(G.ph==='q')reveal();else if(G.ph==='rev')next();else start((cfg.modes||[[0]])[0][0])}
+ return {render,act,key,stop,id:cfg.id};
+}
+const GAMES={
+ wu:makeGame({id:'wu',el:'game',qs:GQ,sec:15,badge:'⚡ GAME KHỞI ĐỘNG',title:'Ai nhanh hơn?',sub:'12 câu · 4 kiểu câu hỏi · 15 giây mỗi câu',types:Object.entries(TL).filter(([k])=>k!=='p5').map(([k,v])=>`<span>${IC[k]} ${v}</span>`).join(''),after:[2,'Vào bài: Chữa Part 7 →']}),
+ p5:makeGame({id:'p5',el:'game5',qs:D.P5,sec:20,badge:'📝 ĐẤU TRƯỜNG PART 5',title:'Thử thách 30 câu Part 5',sub:'Từ loại · thì · giới từ · liên từ · đại từ · bị động · so sánh · 20 giây mỗi câu',modes:[[0,'▶ Cả 30 câu'],[10,'⚡ 10 câu ngẫu nhiên'],[15,'15 câu ngẫu nhiên']],after:[7,'Tổng kết →']})};
+function renderWU(){GAMES.wu.render();GAMES.p5.render()}
+function gstop(){GAMES.wu.stop();GAMES.p5.stop()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g){const [id,a]=g.dataset.gm.split(':');GAMES[id].act(a);return}
+ const n=e.target.closest('[data-gn]');if(n){const s=n.dataset.gn,i=s.indexOf(':');GAMES[s.slice(0,i)].act('name',s.slice(i+1))}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.key!==' ')return;const sl=S[cur];if(!sl)return;const gm=sl.querySelector('#game')?GAMES.wu:sl.querySelector('#game5')?GAMES.p5:null;if(!gm)return;e.preventDefault();e.stopImmediatePropagation();gm.key()},true);
+renderWU();renderRD('p7');renderP3();renderSum();go(Math.min(cur,S.length-1));
+
+</script>
+</body></html>
