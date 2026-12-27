@@ -42,7 +42,7 @@ async function sync(){
   try{const u=await CLOUD.user();if(!u||u.mail!==who){state="out";return}
     const r=await CLOUD.pull(u);if(!me||me.mail!==who)return;
     S=join(S,r);ls.s(key(),S);const k=streak(),n=ALL.filter(x=>S.done[x]).length;
-    await CLOUD.push(u,S,{done:n,said:S.said,streak:k.n,last:S.days.at(-1)||"",days:S.days.slice(-60),week:S.wk[monday()]||0});
+    await CLOUD.push(u,S,{done:n,said:S.said,talks:Object.keys(S.c).length,streak:k.n,last:S.days.at(-1)||"",days:S.days.slice(-60),week:S.wk[monday()]||0});
     if(S.nick)await CLOUD.board(u,{nick:S.nick,w:monday(),xp:Math.min(20000,S.wk[monday()]||0)}).catch(()=>{});
     state="ok"}
   catch(e){state=e.code==="permission-denied"?"rules":"local"}
@@ -181,6 +181,7 @@ function review(){
   tab("on",`<div class="wrap stack"><h1>Luyện tập</h1>
   <div class="card" style="--c:${UC[tk-1]}"><div class="stage">${ART.scene(tk)}<p class="say" lang="en">Hey, let's talk!</p></div><div class="hero"><p>Trò chuyện thật, khoảng 2 phút</p><h2>${esc(CALLS[tk-1].w)}</h2><p>${esc(CALLS[tk-1].s)}</p><button class="go" data-go="noi-${tk}">Bắt đầu nói</button></div></div>
   <div class="two"><button data-go="phanxa" style="--c:#5b46c9"><i>${ic("bolt")}</i>Phản xạ 6 giây<small>Nghe một câu, đáp lại thật nhanh</small></button><button ${d.length?'data-go="onbai"':"disabled"} style="--c:#08756b"><i>${ic("rev")}</i>${d.length?`Ôn ${Math.min(12,d.length)} câu`:"Ôn câu cũ"}<small>${d.length?"Nhìn tiếng Việt, bật ra tiếng Anh":t?`Lượt tới: ${near.split("-").reverse().slice(0,2).join("/")}`:"Học xong một bài là có câu để ôn"}</small></button></div>
+  <button class="wide" data-go="nghe"><i>${ic("play")}</i><span>Nghe và nhại theo<small>Tự chạy, hợp lúc đi bộ hay nấu ăn</small></span></button>
   <section class="g"><h2>Chọn người để nói chuyện</h2><div class="ppl">${CALLS.map((c,i)=>`<button data-go="noi-${i+1}" style="--c:${UC[i]}"><span class="pic">${ART.bust(i)}</span>${esc(DATA[i].t)}<small>${S.c[i+1]?`${S.c[i+1]} lần`:esc(c.w.split(",")[0])}</small></button>`).join("")}</div></section>
   ${t?`<section><h2>Kho câu của bạn (${t})</h2>${LES.filter(k=>S.srs[k+"-0"]).map(k=>{const x=get(k);return`<details class="acc"><summary>${esc(x.l.t)}${ic("down")}</summary><div class="chat">${x.l.p.map((p,i)=>`<button class="ln" data-p="${k}|p${i}">${esc(p[0])}<small>${esc(p[1])}</small></button>`).join("")}</div></details>`}).join("")}</section>`:""}</div>`)}
 /* tìm câu: gõ tiếng Việt có dấu hoặc không dấu, hoặc tiếng Anh */
@@ -278,7 +279,19 @@ function lesson(id){
 function party(){const d=document.createElement("div");d.className="conf2";d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${[...UC,"#ffd23f"][i%13]};animation-delay:${Math.random()*.7}s"></i>`).join("");document.body.append(d);setTimeout(()=>d.remove(),3500)}
 function finish(old,xp,{t,can,n,before,after,a,extra="",who}){
   const first=studied(xp),k=streak(),nw=[...won()].filter(x=>!old.has(x));party();
-  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny"><h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${me?"":`<div class="note"><p>Bạn đang học thử. Vào mục Của tôi để lưu lộ trình bằng Gmail.</p></div>`}</main><div class="foot"><button class="go" data-go="hoc">Về lộ trình</button></div></div>`;scrollTo(0,0)}
+  app.className="";app.innerHTML=`<div class="ses"><main class="main" style="justify-content:center"><div class="big peek">${ART.bust(who??(a||1)-1)}<p>${t}</p><b>${can?esc(can[0].toUpperCase()+can.slice(1)):"Giỏi lắm!"}</b>${before&&after>before?`<p>Tự tin tăng từ ${before} lên ${after} chỉ sau một bài.</p>`:""}</div><div class="nums"><div><b>${n}</b>câu vừa nói</div><div><b>+${xp}</b>điểm tuần</div><div><b>${k.n}</b>ngày liên tiếp</div></div>${extra}${nw.length?`<div class="note sunny"><h3>Huy hiệu mới: ${nw.join(", ")}</h3></div>`:""}${first?weekRow(k):""}${me?"":`<div class="note"><p>Bạn đang học thử. Vào mục Của tôi để lưu lộ trình bằng Gmail.</p></div>`}</main><div class="foot"><button class="go" data-go="hoc">Về lộ trình</button><button class="txt" id="shr">Khoe với bạn bè</button></div></div>`;scrollTo(0,0);$("#shr").onclick=e=>brag(e.currentTarget,who??(a||1)-1,a||1,can||t)}
+
+/* ảnh khoe kết quả: không có tên hay Gmail của người học */
+async function brag(b,who,a,text){
+  b.disabled=true;const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d"),f=(w,s)=>g.font=`${w} ${s}px "Be Vietnam Pro",sans-serif`,k=streak();
+  g.fillStyle=UC[a-1];g.fillRect(0,0,1080,1350);g.fillStyle="#ffd23f";g.beginPath();g.arc(790,1010,330,0,7);g.fill();
+  try{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ART.bust(who,'xmlns="http://www.w3.org/2000/svg" width="640" height="640"'));await im.decode();g.drawImage(im,470,710,640,640)}catch(e){}
+  g.fillStyle="#fff";g.beginPath();g.roundRect(70,80,940,560,[60,60,60,14]);g.fill();g.fillStyle="#5b6080";f(700,38);g.fillText("Hôm nay mình luyện nói tiếng Anh",130,170);
+  g.fillStyle="#1b1f3b";let z=74,L;do{f(800,z);L=[""];for(const w of (text[0].toUpperCase()+text.slice(1)).split(" ")){const n=(L.at(-1)+" "+w).trim();if(g.measureText(n).width>820)L.push(w);else L[L.length-1]=n}}while(L.length>4&&(z-=6)>40);L.forEach((x,i)=>g.fillText(x,130,275+i*z*1.2));
+  g.fillStyle="#fff";[[k.n,"ngày liên tiếp"],[S.said,"câu đã nói"]].forEach(([n,t],i)=>{f(800,110);g.fillText(n,80,830+i*200);f(700,36);g.fillText(t,84,880+i*200)});f(800,44);g.fillText("Nói được ngay",80,1270);
+  c.toBlob(async bl=>{b.disabled=false;const file=new File([bl],"noi-duoc-ngay.png",{type:"image/png"}),link=location.href.split("#")[0];
+    if(navigator.canShare?.({files:[file]})&&navigator.maxTouchPoints){try{await navigator.share({files:[file],text:link});return}catch(e){if(e.name==="AbortError")return}}
+    const m=$(".main");if(!m)return;$("#brg")?.remove();const d=document.createElement("div");d.id="brg";d.className="g";d.innerHTML=`<img alt="Ảnh kết quả học hôm nay" src="${URL.createObjectURL(bl)}"><a download="noi-duoc-ngay.png" href="${URL.createObjectURL(bl)}">Tải ảnh về</a>`;m.append(d);d.scrollIntoView()},"image/png")}
 
 /* ---------- Thử thách nói 60 giây ---------- */
 function challenge(id){
@@ -347,6 +360,19 @@ function talk(a){
     m.innerHTML=`<h1>Bạn vừa nói chuyện với ${esc(name)}</h1><div class="nums"><div><b>${ans}/6</b>lượt máy nghe được</div><div><b>${alone}</b>lượt không cần câu mẫu</div><div><b>${w||"–"}</b>từ bạn đã nói</div></div><p class="dim">So câu của bạn với hai cách nói khác. Bấm để nghe.</p>${C.l.map((x,k)=>`<section class="chat turn"><button class="ln" lang="en" data-p="${f}|q${k}">${esc(x[0])}<small lang="vi">${esc(x[1])}</small></button>${log[k].txt?`<div class="ln me" lang="en">${esc(log[k].txt)}${norm(log[k].txt).length<4?'<small lang="vi">Hơi ngắn. Lần sau thêm một chi tiết nữa nhé.</small>':""}</div>`:log[k].url?`<audio controls src="${log[k].url}"></audio>`:""}<div class="alt"><button lang="en" data-p="${f}|a${k}">${ic("play")}<span>${esc(x[3])}</span></button><button lang="en" data-p="${f}|b${k}">${ic("play")}<span>${esc(x[4])}</span></button></div></section>`).join("")}`;scrollTo(0,0);
     btn(ft,"Hoàn thành",()=>{S.c[a]=(S.c[a]||0)+1;mark("t");finish(old,15+(S.said-said0),{t:"Nói chuyện thật, không nhìn chữ",can:`Xong một cuộc trò chuyện với ${name}`,n:S.said-said0,a})})}}
 
+/* ---------- Nghe và nhại theo, không cần chạm máy ---------- */
+async function radio(){
+  const pool=LES.filter(k=>S.done[k]),q=(pool.length?pool.reverse():[`${S.start}-1`]).flatMap(id=>get(id).l.p.map((p,i)=>({id,i,p})));let n=0,run=true,turn=0,lock;
+  app.className="";app.innerHTML=`<div class="ses"><div class="bar"><button aria-label="Thoát">${ic("x")}</button><b style="flex:1">Nghe và nhại theo</b></div><main class="main" tabindex="-1"></main><div class="foot"><div class="row tri"><button id="pv">Câu trước</button><button id="nx">Câu sau</button></div><button class="go" id="pp">Tạm dừng</button></div></div>`;
+  const page=$(".ses"),m=$(".main"),ok=t=>page.isConnected&&run&&t===turn,wait=ms=>new Promise(r=>setTimeout(r,ms));$(".bar button").onclick=()=>go("on");
+  try{lock=await navigator.wakeLock?.request("screen")}catch(e){}if(!page.isConnected){lock?.release();return}
+  const loop=async()=>{const t=++turn;while(ok(t)){const{id,i,p}=q[n],g=get(id);tint(g.a);m.innerHTML=`<div class="big peek">${ART.bust(ART.partner(g.a,g.b))}<p>${esc(g.l.t)}, câu ${n+1}/${q.length}</p><b lang="en">${esc(p[0])}</b><p>${esc(p[1])}</p></div><p class="turnp" aria-hidden="true"></p><p class="dim">Mỗi câu đọc hai lần, giữa hai lần có khoảng trống để bạn nhại theo. Giữ màn hình mở nhé.</p>`;
+      const cue=$(".turnp",m);let bad=false;for(let k=0;k<2&&ok(t);k++){cue.textContent="Nghe…";const y=await play(id,"p"+i);if(!ok(t))return;if(!y){bad=true;break}cue.textContent="Bạn nói!";await wait(Math.max(1800,(au.duration||2)*1500))}
+      if(!ok(t))return;if(bad){run=false;$("#pp").textContent="Tiếp tục";cue.textContent="Đang dừng";return}n=(n+1)%q.length}};
+  const jump=d=>{n=(n+d+q.length)%q.length;run=true;$("#pp").textContent="Tạm dừng";hush();loop()};
+  $("#pv").onclick=()=>jump(-1);$("#nx").onclick=()=>jump(1);$("#pp").onclick=e=>{run=!run;e.currentTarget.textContent=run?"Tạm dừng":"Tiếp tục";if(run)loop();else{turn++;hush();$(".turnp",m).textContent="Đang dừng"}};
+  addEventListener("hashchange",()=>lock?.release(),{once:true});loop()}
+
 /* ---------- Phản xạ 6 giây ---------- */
 function reflex(){
   const pool=LES.filter(k=>S.done[k]),src=pool.length?pool:[`${S.start}-1`],old=won(),said0=S.said,q=mix(src.flatMap(id=>[0,2,4].map(i=>[id,i]))).slice(0,8);let fast=0;
@@ -365,7 +391,7 @@ function route(){
   const h=location.hash.slice(1)||"hoc";if(h==="hoc"||h==="on")route.from=h;const c=/^noi-(\d+)$/.exec(h),m=/^bai-(\d+-\d)$/.exec(h);
   if(m&&ALL.includes(m[1])){m[1].endsWith("-5")?challenge(m[1]):lesson(m[1]);return}
   if(c&&CALLS[c[1]-1]){talk(+c[1]);return}
-  ({on:review,phanxa:reflex,onbai:drill,cuu:rescue,toi:mine}[h]||home)();
+  ({on:review,phanxa:reflex,nghe:radio,onbai:drill,cuu:rescue,toi:mine}[h]||home)();
   if(h==="hoc"&&route.at){scrollTo(0,route.at)}else scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest(".bub");if(b){route.at=scrollY;route.open=+b.closest(".unit").id.slice(1)}},true);
 addEventListener("hashchange",route);addEventListener("online",()=>me&&sync());
