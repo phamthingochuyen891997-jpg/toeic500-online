@@ -622,28 +622,29 @@ renderWU();renderRD('p6');renderRD('e6');renderP3();renderSum();applyAllHL(docum
 <script>/* thanh cuộn câu hỏi luôn hiện: ▲ · thanh kéo · ▼ */
 (function(){
 const st=document.createElement('style');st.textContent=`
-#qrail{position:fixed;z-index:60;width:30px;display:none;flex-direction:column;align-items:center;gap:6px;user-select:none}
-#qrail button{width:30px;height:30px;border-radius:50%;border:0;background:#5F7A3A;color:#fff;font:700 14px Arial;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-#qrail button:hover{background:#4A5E2A}
-#qrail .tr{flex:1;width:14px;border-radius:8px;background:#E6E2CC;position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px #D3DBB4}
-#qrail .th{position:absolute;left:0;right:0;border-radius:8px;background:#7E9845;min-height:40px;cursor:grab}
-#qrail .th:active{cursor:grabbing;background:#5F7A3A}
-#qrail .pc{font:700 11px Arial;color:#5F7A3A}`;document.head.appendChild(st);
-const R=document.createElement('div');R.id='qrail';R.innerHTML='<button data-r="-1" title="Cuộn lên">▲</button><div class="tr"><div class="th"></div></div><button data-r="1" title="Cuộn xuống">▼</button><span class="pc"></span>';document.body.appendChild(R);
-const tr=R.querySelector('.tr'),th=R.querySelector('.th'),pc=R.querySelector('.pc');let col=null;
-function find(){const s=document.querySelector('section.slide.on')||[...document.querySelectorAll('section.slide')].find(x=>getComputedStyle(x).display!=='none');if(!s)return null;const c=s.querySelectorAll('.p6>div:last-child,.p4>div:last-child');for(const e of c)if(e.offsetParent&&e.scrollHeight>e.clientHeight+4)return e;return null}
-function upd(){const c=find();if(c!==col){col&&col.removeEventListener('scroll',upd);col=c;col&&col.addEventListener('scroll',upd,{passive:true})}
- if(!col){R.style.display='none';return}const r=col.getBoundingClientRect(),top=Math.max(r.top,60),bot=Math.min(r.bottom,innerHeight-86);if(bot-top<120){R.style.display='none';return}
- R.style.display='flex';R.style.left=(r.right+4)+'px';R.style.top=top+'px';R.style.height=(bot-top)+'px';
- const H=tr.clientHeight,ratio=col.clientHeight/col.scrollHeight,h=Math.max(40,H*ratio),max=col.scrollHeight-col.clientHeight,p=max?col.scrollTop/max:0;th.style.height=h+'px';th.style.top=(p*(H-h))+'px';pc.textContent=Math.round(p*100)+'%'}
-R.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&col){col.scrollBy({top:+b.dataset.r*col.clientHeight*.8,behavior:'smooth'})}});
-let hold=null;R.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-r]');if(b&&col){clearInterval(hold);const d=+b.dataset.r;hold=setTimeout(()=>{hold=setInterval(()=>col.scrollBy({top:d*40}),40)},350)}});
-addEventListener('pointerup',()=>{clearTimeout(hold);clearInterval(hold)});
-tr.addEventListener('pointerdown',e=>{if(!col)return;e.preventDefault();const H=tr.clientHeight,h=th.offsetHeight,max=col.scrollHeight-col.clientHeight,tb=tr.getBoundingClientRect();
- let off=e.target===th?e.clientY-th.getBoundingClientRect().top:h/2;
- const mv=ev=>{const y=Math.min(Math.max(ev.clientY-tb.top-off,0),H-h);col.scrollTop=(H-h)?y/(H-h)*max:0;upd()};mv(e);
- const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
-tr.addEventListener('wheel',e=>{if(col){col.scrollTop+=e.deltaY;e.preventDefault()}},{passive:false});
+.qrail{position:fixed;z-index:60;width:30px;display:none;flex-direction:column;align-items:center;gap:6px;user-select:none}
+.qrail button{width:30px;height:30px;border-radius:50%;border:0;background:#5F7A3A;color:#fff;font:700 14px Arial;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.qrail button:hover{background:#4A5E2A}
+.qrail .tr{flex:1;width:14px;border-radius:8px;background:#E6E2CC;position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px #D3DBB4}
+.qrail .th{position:absolute;left:0;right:0;border-radius:8px;background:#7E9845;min-height:40px;cursor:grab}
+.qrail .th:active{cursor:grabbing;background:#5F7A3A}
+.qrail .pc{font:700 11px Arial;color:#5F7A3A}`;document.head.appendChild(st);
+function mk(){const R=document.createElement('div');R.className='qrail';R.innerHTML='<button data-r="-1" title="Cuộn lên">▲</button><div class="tr"><div class="th"></div></div><button data-r="1" title="Cuộn xuống">▼</button><span class="pc"></span>';document.body.appendChild(R);
+ const o={R,tr:R.querySelector('.tr'),th:R.querySelector('.th'),pc:R.querySelector('.pc'),col:null};
+ R.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b&&o.col)o.col.scrollBy({top:+b.dataset.r*o.col.clientHeight*.8,behavior:'smooth'})});
+ let hold=null;R.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-r]');if(b&&o.col){const d=+b.dataset.r;hold=setTimeout(()=>{hold=setInterval(()=>o.col.scrollBy({top:d*40}),40)},350)}});
+ addEventListener('pointerup',()=>{clearTimeout(hold);clearInterval(hold)});
+ o.tr.addEventListener('pointerdown',e=>{const col=o.col;if(!col)return;e.preventDefault();const H=o.tr.clientHeight,h=o.th.offsetHeight,max=col.scrollHeight-col.clientHeight,tb=o.tr.getBoundingClientRect();
+  const off=e.target===o.th?e.clientY-o.th.getBoundingClientRect().top:h/2;
+  const mv=ev=>{const y=Math.min(Math.max(ev.clientY-tb.top-off,0),H-h);col.scrollTop=(H-h)?y/(H-h)*max:0;upd()};mv(e);
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+ o.tr.addEventListener('wheel',e=>{if(o.col){o.col.scrollTop+=e.deltaY;e.preventDefault()}},{passive:false});return o}
+const RS=[mk(),mk()];
+function cols(){const s=[...document.querySelectorAll('section.slide')].find(x=>getComputedStyle(x).display!=='none');if(!s)return[];return [...s.querySelectorAll('.p6>div,.p4>div')].filter(e=>e.offsetParent&&e.scrollHeight>e.clientHeight+4).slice(0,2)}
+function upd(){const C=cols();RS.forEach((o,i)=>{const c=C[i]||null;if(c!==o.col){o.col&&o.col.removeEventListener('scroll',upd);o.col=c;c&&c.addEventListener('scroll',upd,{passive:true})}
+ const R=o.R,col=o.col;if(!col){R.style.display='none';return}const r=col.getBoundingClientRect(),top=Math.max(r.top,60),bot=Math.min(r.bottom,innerHeight-86);if(bot-top<120){R.style.display='none';return}
+ const last=col===col.parentElement.lastElementChild;R.style.display='flex';R.style.left=(last?r.right+4:r.right+11)+'px';R.style.top=top+'px';R.style.height=(bot-top)+'px';
+ const H=o.tr.clientHeight,h=Math.max(40,H*col.clientHeight/col.scrollHeight),max=col.scrollHeight-col.clientHeight,p=max?col.scrollTop/max:0;o.th.style.height=h+'px';o.th.style.top=(p*(H-h))+'px';o.pc.textContent=Math.round(p*100)+'%'})}
 addEventListener('resize',upd);document.addEventListener('scroll',upd,true);document.addEventListener('click',()=>setTimeout(upd,60));document.addEventListener('keyup',()=>setTimeout(upd,60));
 new MutationObserver(()=>requestAnimationFrame(upd)).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});setInterval(upd,800);upd();
 })();
