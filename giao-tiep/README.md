@@ -20,6 +20,8 @@ Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Ti
 - `data.js`: nội dung bài học
 - `calls.js`: 16 cuộc trò chuyện thật (giọng đọc: `audio/c1.json` đến `c16.json`)
 - `samples.js`: câu trả lời mẫu cho trò chuyện, thử thách và nhiệm vụ (giọng đọc: `audio/s1.json` đến `s16.json`)
+- `my.js`: 12 câu hỏi của Sổ của tôi (`audio/my.json`) và câu hỏi khác cho lần nói lại (`audio/v1.json` đến `v16.json`)
+- `dict.js`: nghĩa từng từ khi bấm vào chữ (giọng đọc từ lẻ: `audio/w0.json` đến `w47.json`). Thêm bài có từ mới thì thêm nghĩa ở đây.
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
@@ -28,7 +30,7 @@ Học viên đăng nhập bằng Gmail bất kỳ, không cần kích hoạt. Ti
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
