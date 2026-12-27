@@ -33,3 +33,5 @@ Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `art.js` hoặc `data.js`
 Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Nunito (SIL OFL). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Nội dung bài học biên soạn riêng cho app.
 
 © Ms. Ngọc Huyền
+
+- Ảnh màn hình chào (`img/chao.webp`) và bìa khi chia sẻ link (`img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên.

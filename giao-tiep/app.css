@@ -139,3 +139,14 @@ nav{box-shadow:0 -6px 20px -12px rgb(27 31 59/.25);background:var(--card);border
 .top b{visibility:hidden}.top,.sky .stage{max-width:1000px}.sky .scene{aspect-ratio:auto;height:290px}.sky .scene .bust{right:14%;height:94%}.sky .scene .p1{width:150px;left:36%}.sky .scene .p2{width:88px;left:26%}.sky .scene .p3{width:70px;left:53%}.sky .say{font-size:19px;top:26px;max-width:36%}
 .tabs .wrap{max-width:1000px;padding-inline:28px}.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:start}.lead{position:sticky;top:20px}.rt{margin-top:4px}.tabs .stack>*{min-width:0}.tabs .ppl{grid-template-columns:repeat(6,minmax(0,1fr))}.pass{grid-template-columns:repeat(6,minmax(0,1fr))}.bad{grid-template-columns:1fr 1fr;column-gap:32px}.scr{flex-wrap:wrap;margin:0;padding:0}.tabs section.g:has(>.res){grid-template-columns:1fr 1fr}.tabs section.g:has(>.res)>h2{grid-column:1/-1}.tabs .card{display:grid;grid-template-columns:1.1fr 1fr}.tabs .card .hero{align-content:center}.ses{max-width:680px}}
 .week i{background:color-mix(in srgb,var(--ink) 8%,transparent)}.pass i{background:color-mix(in srgb,var(--ink) 7%,transparent)!important}.pass .on i{background:color-mix(in srgb,var(--c) 18%,var(--card))!important}
+
+/* v5: màn hình chào dùng ảnh từ Canva */
+.gate.hi{background:linear-gradient(#d9554f,#d63a24 46%);align-content:start;padding-top:0}
+.hi .stage img{display:block;width:100%;height:min(46vh,380px);object-fit:cover;object-position:88% 20%;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}
+.gate.hi .stage .talk{inset:auto auto 15% 20px;max-width:52%}
+@media(min-width:900px){
+.gate.hi{align-content:center;padding:28px 40px}
+.hi>div{width:min(1080px,100%);grid-template-columns:1.15fr 1fr;column-gap:56px;align-items:center;grid-template-rows:1fr repeat(6,auto) 1fr}.hi h1{align-self:end}
+.hi>div>:not(.stage){grid-column:2}.hi .stage{grid-column:1;grid-row:1/span 8;margin:0;border-radius:32px}
+.hi .stage img{height:560px;object-position:55% 50%;-webkit-mask:none;mask:none}
+.gate.hi .stage .talk{inset:28px auto auto 28px;max-width:36%;font-size:18px}}
