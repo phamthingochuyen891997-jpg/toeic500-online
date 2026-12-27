@@ -285,6 +285,14 @@ mark.ev{background:#FFE9A8!important}
 /* ô giải thích: tiếng Việt dùng Arial */
 .exp,.exp *:not(.en),.dx,.dx *:not(.en),.evd,.vi1{font-family:Arial,Helvetica,sans-serif!important}
 
+/* thanh kéo riêng cho bài đọc và câu hỏi */
+@media (min-width:900px){.p6>div,.p4>div{max-height:calc(100vh - 130px);overflow-y:auto;position:sticky;top:0;padding-right:10px;scrollbar-gutter:stable;overscroll-behavior:contain}}
+.stage,.p6>div,.p4>div,.scr3{scrollbar-width:auto;scrollbar-color:#7E9845 #ECE8D4}
+.stage::-webkit-scrollbar,.p6>div::-webkit-scrollbar,.p4>div::-webkit-scrollbar,.scr3::-webkit-scrollbar{width:16px}
+.stage::-webkit-scrollbar-track,.p6>div::-webkit-scrollbar-track,.p4>div::-webkit-scrollbar-track,.scr3::-webkit-scrollbar-track{background:#ECE8D4;border-radius:10px}
+.stage::-webkit-scrollbar-thumb,.p6>div::-webkit-scrollbar-thumb,.p4>div::-webkit-scrollbar-thumb,.scr3::-webkit-scrollbar-thumb{background:#7E9845;border-radius:10px;border:3px solid #ECE8D4;min-height:60px}
+.stage::-webkit-scrollbar-thumb:hover,.p6>div::-webkit-scrollbar-thumb:hover,.p4>div::-webkit-scrollbar-thumb:hover{background:#5F7A3A}
+
 </style>
 </head>
 <body>
