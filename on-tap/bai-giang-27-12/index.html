@@ -241,6 +241,8 @@ mark.ev{background:#FFF1A8;padding:0 .15em;border-radius:4px}
 .tbl th{color:#fff}
 .qrbox{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #E6E2CC;border-radius:16px;padding:12px 16px;margin:.2em 0 1em}.qrbox small{color:var(--mut)}#qr7 img,#qr7 canvas{display:block}
 .scr3{max-height:46vh;overflow:auto}.scr3 .l3{margin:.35em 0}.scr3 .spk{color:var(--acc,#5F7A3A);margin-right:.3em}.sm3{padding:.1em .45em;font-size:.8em;margin-left:.3em}.exp[hidden]{display:none}
+.qnote textarea{width:100%;margin-top:.5em;border:1.5px dashed #D3DBB4;border-radius:14px;background:#FFFEF7;padding:.45em .7em;font:500 .9em/1.45 Nunito,system-ui,sans-serif;color:#2E3320;resize:vertical;min-height:2.3em}.qnote textarea:focus{outline:none;border-style:solid;border-color:#5F7A3A;background:#fff}
+mark.uhl{background:#FFD98A;color:inherit;border-radius:4px;padding:0 1px;box-shadow:0 0 0 1px #F2C46A inset;cursor:pointer}mark.uhl mark.ev,mark.ev mark.uhl{background:#FFC46B}
 
 /* ===== Giao diện "Trại xanh" (theo mẫu chị gửi): trời đào, đồi xanh ô-liu, thẻ bo tròn ===== */
 :root{--pk:#5F7A3A;--pk2:#E3742F;--bg:#FCEBDD;--ink:#2E3320;--mut:#757A62}
@@ -296,6 +298,7 @@ mark.ev{background:#FFE9A8!important}
   <p><span class="pill">📖 Sách tr. 135–139 (Part 7 Bài 2) · tr. 98–100 (Part 3) · tr. 99, 103 (từ vựng) · BTVN tr. 101, 103</span></p>
   <p style="margin:.4em 0"><a class="btn pri" target="_blank" rel="noopener" href="https://claude.ai/artifact/BfK7S6a3ayF3GxmpxMEjM2">🎧 Part 1 · ETS 2027 · 6 câu ↗</a> <a class="btn pri" target="_blank" rel="noopener" href="https://wayground.com/admin/quiz/64d063b59317610008def36a/toeic-grammar-test">🎮 Wayground · Part 5 · 10 câu khởi động ↗</a></p>
   <p class="sm" style="margin:.2em 0">🧰 Nút hồng góc phải dưới: <b>G</b> gọi tên ngẫu nhiên · <b>D</b> đồng hồ nhanh · <b>B</b> bút vẽ lên màn hình · <b>W</b> bảng trắng · <b>S</b> bảng điểm đội · <b>L</b> đèn chiếu · bôi đen chữ tiếng Anh để 🔊 đọc to</p>
+  <p class="sm" style="margin:.2em 0">🖍 <b>Tô chuột</b> vào chữ bất kỳ là chữ được highlight vàng (tự lưu) · bấm vào chỗ tô để bỏ · dưới mỗi câu hỏi có ô <b>📝 ghi chú</b> riêng.</p>
   <div class="agenda" id="coverAg"></div>
 </section>
 
@@ -432,9 +435,9 @@ function renderRD(k){if(!document.getElementById(k)||!RD[k].data.length)return;c
  const hd=(P.docs[0].head||[]).map(([a,v])=>`<div><b>${a}:</b> ${esc(v)}</div>`).join('');
  const paras=body.split(/\n\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
  const qs=P.qs.map(q=>{const a=A[q.q],done=a!==undefined,ai=L.indexOf(q.a),sent=q.tag==='Điền câu'||q.o.some(o=>o.length>45);
-  return `<div class="qq ${done?'done':''} ${sent?'sentq':''}" id="q_${k}_${q.q}"><h5>${q.q}. <span class="tag">${done||!R.blank?q.tag:'?'}</span>${R.blank?'':esc(q.t||'')}</h5><div class="opts">${q.o.map((o,j)=>{let c='opt';if(done){if(j===ai)c+=' ok';else if(j===a)c+=' no'}return `<button class="${c}" data-rdk="${k}:${q.q}:${j}"><i>${L[j]}</i>${esc(o)}</button>`}).join('')}</div>
-  <div class="exp">✅ <b>${q.a}. ${esc(q.o[ai])}</b> — ${esc(q.ex)}${q.ev?`<div class="evd">🔎 Dấu hiệu: <i>“${esc(q.ev)}”</i></div>`:''}${q.why?`<div class="why"><b>Vì sao các đáp án khác sai</b>${q.o.map((o,j)=>j===ai?'':`<div><span>${L[j]}</span>${esc(q.why[j])}</div>`).join('')}</div>`:''}</div>${tally(k+':'+q.q,q.o.length,done?ai:-1)}</div>`}).join('');
- $('#'+k).innerHTML=`<div class="p6"><div><div class="doc">${hd?`<div class="hd">${hd}</div>`:''}${paras}
+  return `<div class="qq ${done?'done':''} ${sent?'sentq':''}" id="q_${k}_${q.q}"><h5 data-hl="${k}q${q.q}">${q.q}. <span class="tag">${done||!R.blank?q.tag:'?'}</span>${R.blank?'':esc(q.t||'')}</h5><div class="opts">${q.o.map((o,j)=>{let c='opt';if(done){if(j===ai)c+=' ok';else if(j===a)c+=' no'}return `<button class="${c}" data-rdk="${k}:${q.q}:${j}"><i>${L[j]}</i>${esc(o)}</button>`}).join('')}</div>
+  <div class="exp">✅ <b>${q.a}. ${esc(q.o[ai])}</b> — ${esc(q.ex)}${q.ev?`<div class="evd">🔎 Dấu hiệu: <i>“${esc(q.ev)}”</i></div>`:''}${q.why?`<div class="why"><b>Vì sao các đáp án khác sai</b>${q.o.map((o,j)=>j===ai?'':`<div><span>${L[j]}</span>${esc(q.why[j])}</div>`).join('')}</div>`:''}</div>${tally(k+':'+q.q,q.o.length,done?ai:-1)}${QN(k+'_'+q.q)}</div>`}).join('');
+ $('#'+k).innerHTML=`<div class="p6"><div><div class="doc" data-hl="${k}d${R.idx}">${hd?`<div class="hd">${hd}</div>`:''}${paras}
   <div class="sbar" style="margin:.6em 0 0">${P.vi?`<button class="btn" data-rdvi="${k}">🇻🇳 ${R.vi[R.idx]?'Ẩn':'Hiện'} bản dịch</button>`:''}<button class="btn" data-rdrs="${k}">↺ Làm lại bài này</button></div>
   ${P.vi&&R.vi[R.idx]?`<div class="vi">${esc(P.vi)}</div>`:''}<div class="wl">${P.w.map(w=>`<span><b>${esc(w[0])}</b> ${esc(w[1])}</span>`).join('')}</div></div></div><div>${qs}</div></div>`}
 
@@ -444,14 +447,14 @@ function renderP3(){if(p3i>=D.P3.length)p3i=0;const P=D.P3[p3i],A=p3a[P.q]||{};c
  $('#p3tabs').innerHTML=D.P3.map((t,i)=>{const n=Object.keys(p3a[t.q]||{}).length,ok=Object.entries(p3a[t.q]||{}).filter(([j,k])=>L[k]===t.ans[j]).length;return `<button data-p3t="${i}" class="${i===p3i?'on':''}">${t.q}–${t.q+2}${t.kind.includes('3 người')?' ★':''}<span class="sc">${n?` · ${ok}/${n}`:''}</span></button>`}).join('');
  let mi=0;const lines=P.lines.map(([sp,t])=>`<p class="l3"><b class="spk">${sp==='W'?'👩 W':'👨 M'}</b> ${t.replace(/<mark>/g,()=>`<mark class="ev" data-mq="${mi++}">`)}</p>`).join('');
  const marks=[];P.lines.forEach(([,t])=>{const r=/<mark>(.*?)<\/mark>/g;let x;while((x=r.exec(t)))marks.push(x[1])});
- const qs=P.qs.map((q,j)=>{const a=A[j],done=a!==undefined,ai=L.indexOf(P.ans[j]);return `<div class="qq ${done?'done':''}"><h5>${P.q+j}. <span class="tag">${esc(P.kinds[j])}</span>${esc(q[0])} <button class="btn sm3" data-p3seek="${j}" title="Nghe lại câu hỏi">🔊</button></h5><div class="opts">${q[1].map((o,k)=>{let c='opt';if(done){if(k===ai)c+=' ok';else if(k===a)c+=' no'}return `<button class="${c}" data-p3k="${j}:${k}"><i>${L[k]}</i>${esc(o)}</button>`}).join('')}</div>
-  <div class="exp" ${done?'':'hidden'}>✅ <b>${P.ans[j]}. ${esc(q[1][ai])}</b><div class="evd">🔎 Câu bằng chứng: <i>“${marks[j]||''}”</i></div><div class="evd">🔁 Paraphrase: ${esc(P.para[j])}</div></div>${tally('p3:'+(P.q+j),4,done?ai:-1)}</div>`}).join('');
+ const qs=P.qs.map((q,j)=>{const a=A[j],done=a!==undefined,ai=L.indexOf(P.ans[j]);return `<div class="qq ${done?'done':''}"><h5 data-hl="p3q${P.q+j}">${P.q+j}. <span class="tag">${esc(P.kinds[j])}</span>${esc(q[0])} <button class="btn sm3" data-p3seek="${j}" title="Nghe lại câu hỏi">🔊</button></h5><div class="opts">${q[1].map((o,k)=>{let c='opt';if(done){if(k===ai)c+=' ok';else if(k===a)c+=' no'}return `<button class="${c}" data-p3k="${j}:${k}"><i>${L[k]}</i>${esc(o)}</button>`}).join('')}</div>
+  <div class="exp" ${done?'':'hidden'}>✅ <b>${P.ans[j]}. ${esc(q[1][ai])}</b><div class="evd">🔎 Câu bằng chứng: <i>“${marks[j]||''}”</i></div><div class="evd">🔁 Paraphrase: ${esc(P.para[j])}</div></div>${tally('p3:'+(P.q+j),4,done?ai:-1)}${QN('p3_'+(P.q+j))}</div>`}).join('');
  $('#p3').innerHTML=`<div class="p4"><div><div class="player"><div class="sbar" style="margin:0"><b>Hội thoại ${p3i+1}/${D.P3.length} · câu ${P.q}–${P.q+2}</b><span class="kind">${esc(P.kind)} · ${esc(P.tag)}</span></div>
   <div class="prev"><button class="btn" data-cd>⏱ 15 giây đọc trước câu hỏi</button><span class="cd" id="cd"></span></div>
   <audio id="au3" controls preload="auto" src="${P.au}" style="width:100%;margin:.5em 0 .2em"></audio>
   <div class="sbar" style="margin:.2em 0 0">${[.75,1,1.25].map(r=>`<button class="btn ${p3rate===r?'pri':''}" data-p3r="${r}">${r}×</button>`).join('')}<button class="btn" data-p3b>⏪ 5 giây</button><button class="btn" data-p3s>📜 ${p3scr[p3i]?'Ẩn':'Hiện'} lời thoại</button><button class="btn" data-p3rs>↺ Làm lại</button></div>
   <div class="note" style="margin:.6em 0 0">🎯 <b>Trọng tâm khi chữa:</b> ${esc(P.focus)}</div>
-  ${p3scr[p3i]?`<div class="doc scr3" style="margin-top:.6em">${lines}</div>`:''}</div></div><div>${qs}</div></div>`;
+  ${p3scr[p3i]?`<div class="doc scr3" data-hl="p3s${p3i}" style="margin-top:.6em">${lines}</div>`:''}</div></div><div>${qs}</div></div>`;
  const au=$('#au3');if(au){au.playbackRate=p3rate;if(keep){const go2=()=>{au.currentTime=keep.t;if(keep.pl)au.play().catch(()=>{})};if(au.readyState>0)go2();else au.addEventListener('loadedmetadata',go2,{once:true})}}}
 
 function findQ(k,n){for(const p of RD[k].data)for(const q of p.qs)if(q.q===n)return q}
@@ -569,7 +572,24 @@ function gstop(){GAMES.wu.stop();GAMES.p5.stop()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g){const [id,a]=g.dataset.gm.split(':');GAMES[id].act(a);return}
  const n=e.target.closest('[data-gn]');if(n){const s=n.dataset.gn,i=s.indexOf(':');GAMES[s.slice(0,i)].act('name',s.slice(i+1))}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.key!==' ')return;const sl=S[cur];if(!sl)return;const gm=sl.querySelector('#game')?GAMES.wu:sl.querySelector('#game5')?GAMES.p5:null;if(!gm)return;e.preventDefault();e.stopImmediatePropagation();gm.key()},true);
-renderWU();renderRD('p7');renderP3();renderSum();go(Math.min(cur,S.length-1));
+/* ---------- GHI CHÚ TỪNG CÂU + TÔ CHUỘT ĐỂ HIGHLIGHT ---------- */
+const QN=k=>{let v='';try{v=ls.g('qn_'+k)||''}catch(e){}return `<div class="qnote"><textarea data-qn="${k}" rows="1" placeholder="📝 Ghi chú câu này: lỗi lớp hay sai, từ cần giảng, mẹo…">${esc(v)}</textarea></div>`};
+document.addEventListener('input',e=>{const t=e.target.closest('[data-qn]');if(!t)return;ls.s('qn_'+t.dataset.qn,t.value);t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'});
+let HL={};try{HL=JSON.parse(ls.g('uhl')||'{}')}catch(e){}
+const saveHL=()=>ls.s('uhl',JSON.stringify(HL));
+function hlNodes(box){const out=[],w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('textarea,button,.tally,.qnote,script,style'))return NodeFilter.FILTER_REJECT;if(p.closest('[data-hl]')!==box)return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});let n;while((n=w.nextNode()))out.push(n);return out}
+function unHL(box){box.querySelectorAll('mark.uhl').forEach(m=>{if(m.closest('[data-hl]')!==box)return;m.replaceWith(...m.childNodes)});box.normalize()}
+function applyHL(box){const key=box.dataset.hl,list=HL[key]||[];unHL(box);if(!list.length)return;
+ list.forEach((str,si)=>{const nodes=hlNodes(box);let full='',map=[];nodes.forEach(n=>{map.push([n,full.length]);full+=n.nodeValue});const at=full.indexOf(str);if(at<0)return;const end=at+str.length;
+  map.forEach(([n,st])=>{const a=Math.max(at,st),b=Math.min(end,st+n.nodeValue.length);if(a>=b)return;let node=n;if(b-st<node.nodeValue.length)node.splitText(b-st);if(a-st>0)node=node.splitText(a-st);const m=document.createElement('mark');m.className='uhl';m.dataset.hs=si;m.title='Bấm để bỏ tô';node.replaceWith(m);m.appendChild(node)})})}
+function applyAllHL(root){(root||document).querySelectorAll('[data-hl]').forEach(applyHL)}
+document.addEventListener('mouseup',e=>{if(e.target.closest('textarea,input,button,.gvt-pen,.gvt-ov'))return;setTimeout(()=>{const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;const r=sel.getRangeAt(0);const a=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('[data-hl]'),b=(r.endContainer.nodeType===1?r.endContainer:r.endContainer.parentElement).closest('[data-hl]');
+ if(!a||a!==b)return;const str=sel.toString().replace(/\s+$/,'').replace(/^\s+/,'');if(str.length<2)return;const k=a.dataset.hl;HL[k]=HL[k]||[];if(!HL[k].includes(str))HL[k].push(str);saveHL();applyHL(a);try{sel.removeAllRanges()}catch(x){}},40)});
+document.addEventListener('click',e=>{const m=e.target.closest('mark.uhl');if(!m||getSelection().toString())return;const box=m.closest('[data-hl]');if(!box)return;const k=box.dataset.hl,txt=[...box.querySelectorAll('mark.uhl[data-hs="'+m.dataset.hs+'"]')].map(x=>x.textContent).join('');HL[k]=(HL[k]||[]).filter((s,i)=>String(i)!==m.dataset.hs);saveHL();applyHL(box)});
+(function(){const r1=renderRD,r3=renderP3;renderRD=function(k){r1(k);const el=document.getElementById(k);if(el)applyAllHL(el);el&&el.querySelectorAll('[data-qn]').forEach(t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'})};renderP3=function(){r3();const el=document.getElementById('p3');if(el){applyAllHL(el);el.querySelectorAll('[data-qn]').forEach(t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight,240)+'px'})}}})();
+S.forEach((sl,i)=>{if(!sl.dataset.hl)sl.dataset.hl='s'+i});
+
+renderWU();renderRD('p7');renderP3();renderSum();applyAllHL(document);go(Math.min(cur,S.length-1));
 
 </script>
 <script src="../tools/tools.js?v=1"></script>
