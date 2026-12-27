@@ -17,7 +17,7 @@ const get=id=>{const[a,b]=id.split("-").map(Number);return{u:DATA[a-1],a,b,l:DAT
 const tint=a=>root.style.setProperty("--c",UC[(a||1)-1]);
 
 /* ---------- Tiến độ ---------- */
-const fresh=()=>({v:1,done:{},days:[],srs:{},m:{},said:0,rv:0,c:{},fx:0,q:{},wk:{},start:1,why:"",nick:"",set:{},my:{},vq:{},pr:{h:[],g:{}},pw:{},t:0});
+const fresh=()=>({v:1,done:{},days:[],srs:{},m:{},said:0,rv:0,c:{},fx:0,q:{},wk:{},start:1,why:"",nick:"",set:{},my:{},vq:{},pr:{h:[],g:{}},pw:{},nh:{},td:{},t:0});
 let me=ls.g("gt:me"),S=null;
 const key=()=>"gt:s:"+(me?me.mail:"khach");
 const max=(a,b)=>Math.max(a||0,b||0);
@@ -32,6 +32,7 @@ function join(a,b){
   o.c={...b.c};for(const k in a.c)o.c[k]=max(a.c[k],(b.c||{})[k]);
   o.my={...b.my};for(const k in a.my){const x=a.my[k],y=o.my[k];o.my[k]=y&&(y.at||0)>(x.at||0)?y:x}
   o.vq={...b.vq};for(const k in a.vq)o.vq[k]=max(a.vq[k],(b.vq||{})[k]);
+  for(const f of["nh","td"]){o[f]={...b[f]};for(const k in a[f])o[f][k]=max(a[f][k],(b[f]||{})[k])}
   /* phát âm: lịch sử điểm gộp theo thời điểm, nhóm âm và từ hay sai lấy bản mới hơn (số cuối là thời điểm) */
   const newer=(x={},y={})=>{const z={...y};for(const k in x)z[k]=z[k]&&z[k].at(-1)>x[k].at(-1)?z[k]:x[k];return z};
   o.pr={h:[...new Map([...(a.pr?.h||[]),...(b.pr?.h||[])].map(x=>[x.at(-1),x])).values()].sort((x,y)=>x.at(-1)-y.at(-1)).slice(-30),g:newer(a.pr?.g,b.pr?.g)};o.pw=newer(a.pw,b.pw);
@@ -121,7 +122,7 @@ const shut=()=>$("#wp")?.remove();
 /* chỉ dẫn cho người mới, tự biến mất sau lần đầu bấm vào một từ */
 const tipw=()=>S.set.tw?"":`<p class="tipw">${em("1f446")}<span>Không hiểu từ nào thì <b>bấm vào từ đó</b> để xem nghĩa.</span></p>`;
 document.addEventListener("click",e=>{
-  if(e.target.closest("#wp"))return;shut();const el=e.target.closest("[lang=en]");if(!el||el.matches("input")||el.closest(".opts,.res")||el.querySelector("u"))return;
+  if(e.target.closest("#wp"))return;shut();const el=e.target.closest("[lang=en]");if(!el||el.matches("input")||el.closest(".opts,.res,.syls")||el.querySelector("u"))return;
   const h=wordAt(el,e.clientX,e.clientY),d=h&&look(h.w);if(!d)return;
   const w=h.w.toLowerCase().replace(/’/g,"'"),k="w:"+d[0],c=chunks().filter(([,,t])=>{for(let i=Math.max(0,h.i-t.length+1);i<=h.i;i++)if(t.every((q,j)=>q===h.all[i+j]))return true}).sort((a,b)=>b[2].length-a[2].length)[0];
   const p=document.createElement("div");p.id="wp";p.setAttribute("role","dialog");p.setAttribute("aria-label","Nghĩa của từ "+w);
@@ -324,7 +325,7 @@ function review(){
   <button class="wide" data-go="giong"><i>${em("1f5e3")}</i><span>Đánh giá phát âm<small>${S.pr.h.length?`Lần gần nhất ${S.pr.h.at(-1)[1]}%. Xem âm cần sửa`:"Đọc 9 câu, biết âm nào cần sửa trước"}</small></span></button>
   <button class="wide q" data-go="viec"><i>${em("1f4bc")}</i><span>Tình huống theo nghề<small>${JOBS.map(g=>g.t.toLowerCase()).join("; ").replace(/^./,x=>x.toUpperCase())}</small></span></button>
   <button class="wide q" data-go="so"><i>${em("1f4d4")}</i><span>Sổ của tôi<small>${MY.filter((_,i)=>mySay(i)).length}/${MY.length} câu về bạn, ${Object.keys(S.srs).filter(k=>k[0]==="w"&&kept(k)).length} từ đã lưu</small></span></button>
-  <button class="wide q" data-go="video"><i>${em("1f3ac")}</i><span>Video theo chủ đề<small>${VIDEO.flat().length} video YouTube, có bài tập, đã làm ${Object.keys(S.vq).length}</small></span></button>
+  <button class="wide q" data-go="video"><i>${em("1f3ac")}</i><span>Video theo chủ đề<small>${VIDEO.flat().length} video YouTube, có bài tập và nhại từng câu</small></span></button>
   <button class="wide q" data-go="nghe"><i>${em("1f3a7")}</i><span>Nghe và nhại theo<small>Tự chạy, hợp lúc đi bộ hay nấu ăn</small></span></button>
   <section class="g"><h2>Chọn người để nói chuyện</h2><div class="ppl">${CALLS.map((c,i)=>`<button data-go="noi-${i+1}" style="--c:${UC[i]}"><span class="pic">${ART.bust(i)}</span>${esc(DATA[i].t)}<small>${S.c[i+1]?`${S.c[i+1]} lần`:esc(c.w.split(",")[0])}</small></button>`).join("")}</div></section>
   ${t?`<section><h2>Kho câu của bạn (${t})</h2>${LES.filter(k=>S.srs[k+"-0"]).map(k=>{const x=get(k);return`<details class="acc"><summary>${esc(x.l.t)}${ic("down")}</summary><div class="chat">${x.l.p.map((p,i)=>`<button class="ln" data-p="${k}|p${i}">${esc(p[0])}<small>${esc(p[1])}</small></button>`).join("")}</div></details>`}).join("")}</section>`:""}</div>`)}
@@ -588,7 +589,7 @@ function reflex(){
 /* ---------- Điều hướng ---------- */
 const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 /* ---------- Video YouTube luyện thêm (videos.js) ---------- */
-const vcard=(a,j)=>{const[id,ch,len,t]=VIDEO[a-1][j];return`<div class="vid" style="--c:${UC[a-1]}"><button class="vp" data-yt="${id}" aria-label="Xem video ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" width="320" height="180" loading="lazy" alt="" onerror="this.hidden=true"><i>${ic('<path fill="currentColor" d="M8 5v14l11-7z"/>')}</i><u>${len}</u></button><b>${esc(DATA[a-1].l[j].t)}</b><p class="dim"><span lang="en">${esc(t)}</span>, kênh ${esc(ch)}. <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Mở trên YouTube</a></p><button class="btv${S.vq[a+"-"+(j+1)]!=null?" done":""}" data-go="bt-${a}-${j+1}">${S.vq[a+"-"+(j+1)]!=null?`${ic("ok")}Đã làm, đúng ${S.vq[a+"-"+(j+1)]}/3. Làm lại`:"Làm bài tập của video"}</button></div>`};
+const vcard=(a,j)=>{const[id,ch,len,t]=VIDEO[a-1][j];return`<div class="vid" style="--c:${UC[a-1]}"><button class="vp" data-yt="${id}" aria-label="Xem video ${esc(t)}"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" width="320" height="180" loading="lazy" alt="" onerror="this.hidden=true"><i>${ic('<path fill="currentColor" d="M8 5v14l11-7z"/>')}</i><u>${len}</u></button><b>${esc(DATA[a-1].l[j].t)}</b><p class="dim"><span lang="en">${esc(t)}</span>, kênh ${esc(ch)}. <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Mở trên YouTube</a></p><div class="vb2"><button class="btv${S.vq[a+"-"+(j+1)]!=null?" done":""}" data-go="bt-${a}-${j+1}">${S.vq[a+"-"+(j+1)]!=null?`${ic("ok")}Đúng ${S.vq[a+"-"+(j+1)]}/3, làm lại`:"Làm bài tập"}</button><button class="btv${S.nh[a+"-"+(j+1)]?" done":""}" data-go="nhai-${a}-${j+1}">${S.nh[a+"-"+(j+1)]?ic("ok"):ic("mic")}Nhại từng câu</button></div></div>`};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!b)return;hush();
   $$(".vp iframe").forEach(f=>{const p=f.parentNode;p.outerHTML=p.dataset.old});
   const d=document.createElement("div");d.className="vp";d.dataset.old=b.outerHTML;d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=vi" title="${esc(b.getAttribute("aria-label"))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;b.replaceWith(d)});
@@ -596,11 +597,50 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-yt]");if(!b)ret
 function vquiz(a,j){
   const Z=QUIZ[a-1][j],id=`${a}-${j+1}`,[y,ch,len,t]=VIDEO[a-1][j],old=won(),said0=S.said;tint(a);pack("b"+a).catch(()=>{});let ok=0;
   session([
-    (m,f,next)=>{m.innerHTML=`<div><p class="tag">Bài tập video, chặng ${a}</p><h1>${esc(DATA[a-1].l[j].t)}</h1></div>${vcard(a,j).replace(/<button class="btv.*?<\/button>/,"")}<div class="note"><h3>Xem để trả lời ba câu này</h3><ol>${Z.q.map(q=>`<li>${esc(q[0])}</li>`).join("")}</ol></div>`;btn(f,"Tôi xem xong, trả lời",next)},
+    (m,f,next)=>{m.innerHTML=`<div><p class="tag">Bài tập video, chặng ${a}</p><h1>${esc(DATA[a-1].l[j].t)}</h1></div>${vcard(a,j).replace(/<div class="vb2">.*?<\/div>/,"")}<div class="note"><h3>Xem để trả lời ba câu này</h3><ol>${Z.q.map(q=>`<li>${esc(q[0])}</li>`).join("")}</ol></div>`;btn(f,"Tôi xem xong, trả lời",next)},
     ...Z.q.map(([q,...o],n)=>(m,f,next)=>{m.innerHTML=`<div><p class="dim">Câu ${n+1}/3</p><h2>${esc(q)}</h2></div><div class="opts">${mix(o).map(x=>`<button>${esc(x)}</button>`).join("")}</div><p class="said" aria-live="polite"></p>`;const g=btn(f,"Tiếp tục",next,true);let first=true;
       $$(".opts button",m).forEach(b=>b.onclick=()=>{if(!g.disabled)return;const r=b.textContent===o[0];b.classList.add(r?"ok":"no");if(r){if(first)ok++;ding();g.disabled=false;$(".said",m).textContent=first?"Đúng rồi!":"Đây mới là ý đúng."}else{first=false;b.disabled=true;$(".said",m).textContent="Chưa đúng, chọn lại nhé."}})}),
     (m,f,next)=>{const p=Z.s;m.innerHTML=`<div><p class="tag">Nói theo ý bạn</p><h2>${esc(p[0])}</h2></div><p class="dim">Học câu mẫu, đổi thành chuyện của bạn, rồi ghi âm.</p>${model([p[1],p[2]],"b"+a,"s"+j)}${tipw()}<div id="vr"></div>`;voice($("#vr"),"video"+id);btn(f,"Hoàn thành",()=>{S.said++;save();next()});play("b"+a,"s"+j)}],
     {back:"video-"+a,end(){S.vq[id]=max(ok,S.vq[id]);mark("t");finish(old,10+ok*2,{t:`Đúng ${ok}/3 câu ngay lần đầu`,can:`Xong bài tập video: ${DATA[a-1].l[j].t}`,n:S.said-said0,a,extra:j<3?`<button data-go="bt-${a}-${j+2}">Video tiếp theo của chặng</button>`:""})}})}
+/* ---------- Nhại từng câu trong video (clips.js): lặp một đoạn ngắn, ghi âm, nghe hai bản cạnh nhau ---------- */
+/* điều khiển trình phát YouTube bằng tin nhắn, không cần tải thêm thư viện */
+function tube(box,id,at){
+  const O="https://www.youtube-nocookie.com",f=document.createElement("iframe"),T={t:at,on:false,dead:false,tick:null,ready:false};
+  f.src=`${O}/embed/${id}?enablejsapi=1&playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en&hl=vi&start=${Math.floor(at)}&origin=${encodeURIComponent(location.origin)}`;f.title="Video luyện nhại";f.allow="autoplay; encrypted-media; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";
+  const post=o=>f.contentWindow?.postMessage(JSON.stringify(o),O),hear=e=>{if(!f.isConnected){removeEventListener("message",hear);clearInterval(hi);return}if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+    T.ready=true;const n=d.info;if(d.event==="onError"){T.dead=true;T.tick?.();return}if(n&&typeof n==="object"){if(n.playerState!=null)T.on=n.playerState===1;if(n.currentTime!=null)T.t=n.currentTime;T.tick?.()}};
+  const hi=setInterval(()=>{if(!f.isConnected||T.ready){clearInterval(hi);return}post({event:"listening",id:1,channel:"widget"})},400);
+  addEventListener("message",hear);T.cmd=(func,...args)=>post({event:"command",func,args});box.append(f);return T}
+function shadow(a,j){
+  const id=`${a}-${j+1}`,[y,ch,len,t]=VIDEO[a-1][j],C=(CLIP[id]||[]).map(([s,d])=>[s,s+d+.6]),old=won(),said0=S.said,heard=new Set();tint(a);let k=C.length?0:-1,cur=C[0]?[...C[0]]:null,loop=false,slow=false,want=false,url="",turn=0;
+  app.className="";app.innerHTML=`<div class="ses"><div class="bar"><button aria-label="Thoát">${ic("x")}</button><b style="flex:1">Nhại từng câu</b></div><main class="main" tabindex="-1"><div class="vp" id="yt"></div><p class="dim" id="hd"></p>${C.length?`<div class="chips" id="ck">${C.map((_,i)=>`<button data-c="${i}">Đoạn ${i+1}</button>`).join("")}<button data-c="-1">Tự chọn</button></div>`:""}<div class="row tri"><button id="pl">${ic("play")}Nghe</button><button id="sl" aria-pressed="false">${ic("slow")}Chậm</button><button id="lp" aria-pressed="false">${ic("rev")}Lặp</button></div><button id="pk">Lặp câu tôi vừa nghe</button><div class="mic" id="mc"><button aria-label="Ghi âm">${ic("mic")}</button><p class="dim" aria-live="polite">Nghe vài lần, rồi bấm micro và nói theo</p></div><div class="g" id="my"></div><div class="row nud"><button class="txt" id="n1">Lùi đầu đoạn 1 giây</button><button class="txt" id="n2">Dài thêm 1 giây</button></div></main><div class="foot"></div></div>`;scrollTo(0,0);
+  const page=$(".ses"),yt=tube($("#yt"),y,cur?cur[0]:0),hd=$("#hd"),mb=$("#mc button"),mp=$("#mc p");$(".bar button").onclick=()=>go("video-"+a);
+  const mm=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,"0")}`;
+  const draw=()=>{hd.textContent=yt.dead?"Video này chưa phát được ở đây. Bạn mở trên YouTube, hoặc chọn video khác nhé.":cur?`Đoạn ${mm(cur[0])} đến ${mm(cur[1])}. Chưa thấy phụ đề thì bấm nút CC.`:"Bấm phát video. Nghe tới câu bạn thích thì bấm “Lặp câu tôi vừa nghe”.";$$("#ck button").forEach(b=>{const v=+b.dataset.c===k;b.classList.toggle("sel",v);b.setAttribute("aria-pressed",v)});
+    for(const x of["pl","n1","n2","lp"])$("#"+x).disabled=!cur;$("#pk").hidden=k>=0;$(".nud",page).hidden=!cur;mb.disabled=!cur};
+  /* phát đúng đoạn; khi tới cuối thì dừng hoặc lặp */
+  let done=null,since=0;const stop=()=>{want=false;yt.cmd("pauseVideo");done?.();done=null};
+  const seg=()=>new Promise(ok=>{hush();done?.();done=ok;want=true;since=Date.now();yt.cmd("setPlaybackRate",slow?.75:1);yt.cmd("seekTo",cur[0],true);yt.cmd("playVideo");
+    setTimeout(()=>{if(want&&!yt.on&&page.isConnected)toast("Nếu video chưa chạy, bấm vào giữa video một lần nhé.")},2500)});
+  yt.tick=()=>{if(yt.dead)draw();if(!want||!cur||!yt.on||Date.now()-since<700||yt.t<cur[1]||yt.t>cur[1]+20)return;
+    if(loop){since=Date.now();yt.cmd("seekTo",cur[0],true)}else stop()};
+  const free=()=>{if(live)cut();turn++;stop();au.pause()};
+  $("#pl").onclick=()=>{free();seg()};
+  const tog=(b,v)=>{b.classList.toggle("sel",v);b.setAttribute("aria-pressed",v)};
+  $("#sl").onclick=e=>{slow=!slow;tog(e.currentTarget,slow);yt.cmd("setPlaybackRate",slow?.75:1)};$("#lp").onclick=e=>{loop=!loop;tog(e.currentTarget,loop);if(loop&&!want){free();seg()}};
+  $("#n1").onclick=()=>{cur[0]=Math.max(0,cur[0]-1);draw();free();seg()};$("#n2").onclick=()=>{cur[1]+=1;draw();free();seg()};
+  $("#pk").onclick=()=>{if(yt.t<2){toast("Bấm phát video và nghe tới một câu bạn thích trước nhé.");return}cur=[Math.max(0,yt.t-5),yt.t+.3];wipe();draw();free();seg()};
+  const wipe=()=>{$("#my").innerHTML="";url=""};
+  const choose=i=>{free();k=i;cur=C[i]?[...C[i]]:null;wipe();draw();if(cur)seg()};$$("#ck button").forEach(b=>b.onclick=()=>choose(+b.dataset.c));
+  mb.onclick=async()=>{if(live){cut();return}free();loop=false;tog($("#lp"),false);let st,tm;mb.disabled=true;mp.textContent="Đang mở micro…";
+    try{st=await record(bl=>{clearTimeout(tm);mb.classList.remove("live");mb.innerHTML=ic("mic");mp.textContent="Bấm micro để nói lại.";S.said++;heard.add(k<0?"t"+Math.round(cur[0]):k);save();url=URL.createObjectURL(bl);
+      $("#my").innerHTML=`<audio controls src="${url}"></audio><button id="cp">${ic("play")}Nghe video rồi nghe tôi</button>`;$("#cp").onclick=async()=>{free();const n=turn;loop=false;tog($("#lp"),false);await seg();if(n!==turn||!page.isConnected)return;$("#my audio")?.play().catch(()=>{})};foot();$("#my").scrollIntoView({block:"center",behavior:"smooth"})})}
+    catch(e){mb.disabled=false;mp.textContent="Chưa dùng được micro. Bạn kiểm tra quyền micro trong trình duyệt nhé.";return}
+    mb.disabled=false;if(!page.isConnected){st(true);return}mb.classList.add("live");mb.innerHTML=ic("stop");mp.textContent="Đang ghi. Nói xong bấm lần nữa.";live=()=>st(!page.isConnected);tm=setTimeout(cut,20000)};
+  const foot=()=>{const nx=C.findIndex((_,i)=>!heard.has(i));if(heard.size&&nx>=0&&k>=0){btn($(".foot"),`Sang đoạn ${nx+1}`,()=>{choose(nx);foot()});$(".foot").insertAdjacentHTML("beforeend",'<button class="txt">Dừng ở đây</button>');$(".foot .txt").onclick=end;return}
+    btn($(".foot"),heard.size?"Hoàn thành":"Nói theo ít nhất một câu",end,!heard.size)};
+  const end=()=>{free();S.nh[id]=max(S.nh[id],heard.size);mark("t");finish(old,8+heard.size*3,{t:"Nhại theo video",can:`Nói theo ${heard.size} câu trong video ${DATA[a-1].l[j].t.toLowerCase()}`,n:S.said-said0,a,extra:`<button data-go="${j<3?`nhai-${a}-${j+2}`:`video-${a}`}">${j<3?"Nhại video tiếp theo":"Xem các video của chặng"}</button>`})};
+  addEventListener("hashchange",()=>{turn++;done?.()},{once:true});draw();foot()}
 /* gói tình huống theo nghề (jobs.js) */
 const jobTalk=n=>JOBS[Math.floor((n-100)/10)-1]?.c[n%10-1];
 function jobs(){
@@ -644,12 +684,51 @@ function voiceTest(){
       const now=Date.now(),v=R.length?pct(R.reduce((n,x)=>n+x.r,0)/R.length):null,self=R.some(x=>x.self),bad=[...R].sort((x,y)=>x.k-y.k).filter(x=>x.k<.8).slice(0,3);
       R.forEach(x=>S.pr.g[x.i]=[pct(x.k),now]);if(R.length>=5)S.pr.h=[...S.pr.h,[day(),v,fl?.wpm||0,self?1:0,now]].slice(-30);mark("t");
       finish(old,20+(S.said-said0),{t:v===null?"Đã đo tốc độ đọc":self?"Điểm bạn tự chấm":"Máy nghe ra được",can:v===null?`${fl.wpm} từ mỗi phút`:`${v}% số từ. ${grade(v)}`,n:S.said-said0,a:6,extra:`${fl&&v!==null?`<div class="note"><h3>Độ trôi chảy</h3><p>${flowText(fl)}</p></div>`:""}${bad.length?`<section class="g"><h3>Nên luyện trước</h3>${bad.map(x=>soundRow(x.i)).join("")}</section>`:R.length?`<div class="note"><h3>Chưa thấy nhóm âm nào yếu rõ</h3><p>Vào từng nhóm để thử cặp từ dễ lẫn, phần đó khó hơn.</p></div>`:""}<button data-go="giong">Xem bảng phát âm của tôi</button>`})}})}
+/* ---------- Trọng âm và ngữ điệu (stress.js, pitch.js) ---------- */
+let AC;const decode=async buf=>{AC??=new(window.AudioContext||window.webkitAudioContext)();const b=await AC.decodeAudioData(buf);return voiceLine(b.getChannelData(0),b.sampleRate)};
+const lines={};const modelLine=(f,k)=>lines[f+k]??=pack(f).then(p=>decode(Uint8Array.from(atob(p[k]),c=>c.charCodeAt(0)).buffer)).catch(()=>{delete lines[f+k];return null});
+/* vẽ đường giọng: ngang là thời gian, dọc là cao độ, nét dày là chỗ đọc to. Hai đường được kéo về cùng chiều dài để dễ so */
+const curve=(l,c)=>{let out="",run=[];const Y=s=>60-Math.max(-8,Math.min(8,s))*6,flush=()=>{if(run.length>2)for(let i=2;i<run.length;i+=2){const p=run[i-2],q=run[i];out+=`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke-width="${(2.5+7*q[2]).toFixed(1)}"/>`}run=[]};
+  l.st.forEach((s,i)=>{if(s===null)flush();else run.push([8+304*i/l.n,Y(s),l.e[i]])});flush();return`<g class="${c}">${out}</g>`};
+function tonePad(box,{f,k,text,judge,done}){
+  box.innerHTML=`<div class="tone"><svg viewBox="0 0 320 120" role="img" aria-label="Đường lên xuống của giọng"><path class="ax" d="M8 60H312"/><g id="gm"></g><g id="gy"></g></svg><p class="lg"><span class="a">Giọng mẫu</span><span class="b">Giọng bạn</span></p></div><div class="mic"><button aria-label="Ghi âm">${ic("mic")}</button><p class="dim" aria-live="polite">Nghe mẫu, rồi bấm micro và nói: <span lang="en">${esc(text)}</span></p></div><div class="g" id="tv" aria-live="polite"></div>`;
+  const b=$(".mic button",box),p=$(".mic p",box);let M=null,tm;const ready=modelLine(f,k).then(l=>{M=l;const g=$("#gm",box);if(l&&g)g.innerHTML=curve(l,"m")});
+  b.onclick=async()=>{if(live){cut();return}hush();let stop;b.disabled=true;p.textContent="Đang mở micro…";
+    try{stop=await record(async bl=>{clearTimeout(tm);b.classList.remove("live");b.innerHTML=ic("mic");p.textContent="Đang vẽ giọng của bạn…";await ready;let l=null;try{l=await decode(await bl.arrayBuffer())}catch(e){}if(!box.isConnected||!$("#tv",box))return;S.said++;save();p.textContent="Bấm micro để nói lại.";
+      $("#gy",box).innerHTML=l?curve(l,"y"):"";$("#tv",box).innerHTML=`${l?judge(l,M):"<p>Bản ghi hơi nhỏ nên chưa vẽ được. Bạn nói to và gần máy hơn nhé.</p>"}<audio controls src="${URL.createObjectURL(bl)}"></audio>`;done()})}
+    catch(e){b.disabled=false;p.textContent="Chưa dùng được micro. Bạn kiểm tra quyền micro trong trình duyệt nhé.";done();return}
+    b.disabled=false;if(!box.isConnected){stop(true);return}b.classList.add("live");b.innerHTML=ic("stop");p.textContent="Đang ghi. Nói xong bấm lần nữa.";live=()=>stop(!box.isConnected);tm=setTimeout(cut,10000)}}
+const tip2=(ok,t)=>`<p class="tj ${ok?"y":"n"}">${ic(ok?"ok":"bulb")}<span>${t}</span></p>`;
+/* chữ có đánh dấu âm nhấn */
+const syl=x=>x[1].split("·").map((y,i)=>i+1===x[2]?`<u class="st">${esc(y)}</u>`:esc(y)).join("·");
+function stressDrill(n){
+  const g=STRESS[n],old=won(),said0=S.said;let ok=0;tint(7);pack("st").catch(()=>{});
+  session([(m,f,next)=>{m.innerHTML=`<div class="big"><p>Trọng âm từ</p><b>${esc(g.t)}</b><p>${g.how}</p></div><h2>Bấm để nghe</h2><div class="g">${g.l.map((x,i)=>`<button class="sw" data-p="st|${n}_${i}">${ic("play")}<span><b lang="en">${syl(x)}</b><small>${esc(x[3])}</small></span></button>`).join("")}</div>`;btn(f,"Tôi nghe xong",next)},
+    ...mix(g.l.map((x,i)=>i)).slice(0,4).flatMap((i,q)=>{const x=g.l[i],k=`${n}_${i}`;return[
+      (m,f,next)=>{m.innerHTML=`<div><p class="dim">Từ ${q+1}/4</p><h2>Âm nào được nhấn?</h2></div><div class="row">${sndBtns("st",k)}</div><div class="syls" lang="en">${x[1].split("·").map((y,z)=>`<button data-x="${z+1}">${esc(y)}</button>`).join("")}</div><p class="said" aria-live="polite"></p>`;const c=btn(f,"Tiếp tục",next,true);
+        $$(".syls button",m).forEach(b=>b.onclick=()=>{if(!c.disabled)return;const y=+b.dataset.x===x[2];b.classList.add(y?"ok":"no");if(y){ok++;ding()}else $(`.syls [data-x="${x[2]}"]`,m).classList.add("ok");$(".said",m).innerHTML=`${y?"Đúng rồi!":"Âm được nhấn là"} <span lang="en">${syl(x)}</span>`;c.disabled=false});play("st",k)},
+      (m,f,next)=>{m.innerHTML=`<div class="big"><b lang="en">${syl(x)}</b><p>${esc(x[3])}</p><div class="row">${sndBtns("st",k)}</div></div><div></div>`;const go1=speakFoot(f,next);tonePad(m.lastChild,{f:"st",k,text:x[0],done:go1,judge:()=>`<p class="dim">Nhìn hai đường: chỗ cao và dày nhất của bạn có nằm cùng chỗ với mẫu không? Máy chưa tự chấm được trọng âm, nên bạn nghe lại và so bằng tai nhé.</p>`})}]})],
+    {back:"nhip",end(){S.td["t"+n]=max(S.td["t"+n],Math.max(1,ok*25));mark("t");finish(old,12+(S.said-said0),{t:"Luyện trọng âm",can:`Nghe đúng ${ok}/4 từ`,n:S.said-said0,a:7,extra:`<button data-go="nhip">Chọn phần khác</button>`})}})}
+function toneDrill(n){
+  const g=TONE[n],old=won(),said0=S.said;let good=0;tint(7);pack("nd").catch(()=>{});
+  const mk=x=>x[0].split(" ").map((w,i)=>x[2].includes(i)?`<span class="key">${esc(w)}</span>`:esc(w)).join(" ")+` <i class="ar" aria-label="${g.end>0?"lên giọng":"xuống giọng"}">${ic(g.end>0?'<path d="M5 18 19 6m0 0h-8m8 0v8"/>':'<path d="M5 6l14 12m0 0h-8m8 0v-8"/>')}</i>`;
+  session([(m,f,next)=>{m.innerHTML=`<div class="big"><p>Ngữ điệu câu</p><b>${esc(g.t)}</b><p>${g.how}</p></div><h2>Bấm để nghe</h2><div class="g">${g.l.map((x,i)=>`<button class="sw" data-p="nd|${n}_${i}">${ic("play")}<span><b lang="en">${mk(x)}</b><small>${esc(x[1])}</small></span></button>`).join("")}</div>`;btn(f,"Tôi nghe xong",next)},
+    ...g.l.map((x,i)=>(m,f,next)=>{const k=`${n}_${i}`;let hit=false;m.innerHTML=`<div class="big"><p>Câu ${i+1}/${g.l.length}</p><b lang="en">${mk(x)}</b><p>${esc(x[1])}</p><div class="row">${sndBtns("nd",k)}</div></div><div></div>`;const go1=speakFoot(f,next);
+      tonePad(m.lastChild,{f:"nd",k,text:x[0],done:go1,judge:(l,M)=>{const e=lineEnd(l),rg=lineRange(l),y=e===g.end,R=M?l.n/M.n:1;if(y&&!hit){hit=true;good++}
+        const need=Math.min(4.5,(M?lineRange(M):9)*.6);return tip2(y,y?`Cuối câu bạn ${g.end>0?"lên":"xuống"} giọng, đúng kiểu câu này.`:`Cuối câu bạn ${e===0?"giữ giọng ngang":e>0?"lên giọng":"xuống giọng"}. Câu này cần ${g.end>0?"lên":"xuống"} giọng.`)+tip2(rg>=need,rg>=need?"Giọng bạn có lên có xuống, nghe tự nhiên.":"Giọng bạn còn hơi đều. Thử đẩy từ gạch chân lên cao hơn hẳn.")+(R>1.7?tip2(false,"Bạn đọc chậm hơn mẫu nhiều. Nối các từ nhỏ lại với nhau."):"")}});play("nd",k)})],
+    {back:"nhip",end(){S.td["c"+n]=max(S.td["c"+n],Math.max(1,Math.round(good/g.l.length*100)));mark("t");finish(old,12+(S.said-said0),{t:"Luyện ngữ điệu",can:`Đúng hướng giọng ở ${good}/${g.l.length} câu`,n:S.said-said0,a:7,extra:`<button data-go="nhip">Chọn phần khác</button>`})}})}
+function rhythm(){
+  tint(7);const row=(h,g,ar)=>`<button class="sr" data-go="${h}"><i>${ar}</i><span><b>${esc(g.t)}</b><small>${S.td[h.replace("trongam-","t").replace("ngudieu-","c").replace(/\d$/,x=>x-1)]?"Đã luyện":h[0]==="t"?`${g.l.length} từ`:`${g.l.length} câu`}</small></span>${ic('<path d="m9 5 7 7-7 7"/>')}</button>`;
+  tab("on",`<div class="wrap stack"><div class="g"><button class="txt" data-go="giong" style="justify-self:start">Quay lại</button><h1>Trọng âm và ngữ điệu</h1><p class="dim">Nói đúng âm mà đều giọng thì người nghe vẫn khó theo. App vẽ đường lên xuống của giọng bạn cạnh giọng mẫu để bạn nhìn thấy chỗ khác nhau.</p></div>
+  <section class="g"><h2>Ngữ điệu câu</h2>${TONE.map((g,i)=>row("ngudieu-"+(i+1),g,ic(g.end>0?'<path d="M5 18 19 6m0 0h-8m8 0v8"/>':'<path d="M5 6l14 12m0 0h-8m8 0v-8"/>'))).join("")}</section>
+  <section class="g"><h2>Trọng âm từ</h2>${STRESS.map((g,i)=>row("trongam-"+(i+1),g,["Oo","oO","oOo","-ion"][i])).join("")}</section></div>`)}
 const soundRow=i=>{const g=SOUNDS[i],v=S.pr.g[i]?.[0];return`<button class="sr" data-go="giong-${i+1}"><i lang="en">${g.k}</i><span><b>${esc(g.t)}</b><small>${v==null?"Chưa đo":`${v}%, ${grade(v).toLowerCase()}`}</small><span class="mt"><i style="width:${v||0}%"></i></span></span>${ic('<path d="m9 5 7 7-7 7"/>')}</button>`};
 function sounds(){
   tint(6);const h=S.pr.h,z=h.at(-1),w=weakList().slice(0,12);
   tab("on",`<div class="wrap stack"><div class="g"><button class="txt" data-go="on" style="justify-self:start">Quay lại</button><h1>Đánh giá phát âm</h1></div>
   <div class="big ps">${z?`<p>Lần gần nhất, ${z[0].split("-").reverse().slice(0,2).join("/")}${z[3]?", tự chấm":""}</p><b>${z[1]}%</b><p>${grade(z[1])}${z[2]?`, đọc ${z[2]} từ mỗi phút`:""}</p>${h.length>1?`<div class="hist" role="img" aria-label="Điểm các lần: ${h.slice(-8).map(x=>x[1]).join(", ")}">${h.slice(-8).map(x=>`<span><i style="height:${Math.max(6,x[1]*.7)}px"></i>${x[1]}</span>`).join("")}</div>`:""}`:`<b>Người nước ngoài nghe bạn rõ tới đâu?</b><p>Đọc chín câu ngắn và một đoạn. App chỉ ra từ nào chưa rõ và nhóm âm cần sửa trước.</p>`}<button class="go" data-go="giong-test">${z?"Kiểm tra lại":"Kiểm tra giọng, khoảng 3 phút"}</button></div>
   ${w.length?`<section class="g"><h2>Từ bạn hay bị nghe nhầm</h2><div class="chips">${w.map(([k,o])=>`<button data-word="${esc(k)}">${ic("play")}<span lang="en">${esc(k)}</span>${o[1]?`<small class="dim">nghe thành ${esc(o[1])}</small>`:""}</button>`).join("")}</div><button data-go="giong-tu">Luyện nói ${Math.min(8,w.length)} từ này</button></section>`:""}
+  <button class="wide q" data-go="nhip"><i>${em("1f3a4")}</i><span>Trọng âm và ngữ điệu<small>Xem giọng bạn lên xuống cạnh giọng mẫu</small></span></button>
   <section class="g"><h2>Luyện từng nhóm âm</h2>${SOUNDS.map((_,i)=>soundRow(i)).join("")}</section>
   <div class="note"><h3>Điểm này có nghĩa là gì?</h3><p>Điểm cho biết máy nhận giọng nói nghe ra bao nhiêu phần trăm số từ của bạn. Máy đôi khi tự đoán theo ngữ cảnh, nên điểm chỉ để tham khảo. Muốn biết chắc hơn, bạn nghe lại bản ghi hoặc nhờ giáo viên nghe giúp.</p></div></div>`)}
 /* luyện một nhóm âm: cách đặt miệng, nghe phân biệt, nói từng từ, nói cả câu */
@@ -678,12 +757,14 @@ function route(){
   if(m&&ALL.includes(m[1])){m[1].endsWith("-5")?challenge(m[1]):lesson(m[1]);return}
   if(c&&CALLS[c[1]-1]){talk(+c[1]);return}
   const q=/^bt-(\d+)-([1-4])$/.exec(h);if(q&&QUIZ[q[1]-1]){vquiz(+q[1],q[2]-1);return}
+  const nh=/^nhai-(\d+)-([1-4])$/.exec(h);if(nh&&VIDEO[nh[1]-1]){shadow(+nh[1],nh[2]-1);return}
+  const tr=/^(trongam|ngudieu)-([1-4])$/.exec(h);if(tr){(tr[1]==="trongam"?stressDrill:toneDrill)(tr[2]-1);return}
   const jb=/^viec-(1\d\d)$/.exec(h);if(jb&&jobTalk(+jb[1])){talk(+jb[1]);return}
   if(h==="giong-test"){voiceTest();return}if(h==="giong-tu"){weakDrill();return}
   const sd=/^giong-(\d)$/.exec(h);if(sd&&SOUNDS[sd[1]-1]){soundDrill(sd[1]-1);return}
   const v=/^video-(\d+)$/.exec(h);if(v&&VIDEO[v[1]-1]){videos(+v[1]);scrollTo(0,0);return}
   const b=/^so-(\d+)$/.exec(h);if(b&&MY[b[1]]){compose(+b[1]);return}
-  ({giong:sounds,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),cuu:rescue,toi:mine}[h]||home)();
+  ({giong:sounds,nhip:rhythm,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),cuu:rescue,toi:mine}[h]||home)();
   if(h==="hoc"&&route.at){scrollTo(0,route.at)}else scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest(".nd,.vb");if(b){route.at=scrollY;route.open=+b.closest(".unit").id.slice(1)}},true);
 addEventListener("hashchange",route);addEventListener("online",()=>me&&sync());

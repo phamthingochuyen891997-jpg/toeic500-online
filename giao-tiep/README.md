@@ -25,6 +25,8 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `videos.js`, `quiz.js`: 64 video YouTube và bài tập kèm theo (câu mẫu: `audio/b1.json` đến `b16.json`)
 - `jobs.js`: gói tình huống theo nghề (giọng đọc: `audio/c111.json` đến `c133.json`)
 - `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
+- `clips.js`: mốc giờ các đoạn để nhại theo trong video. Video chưa có mốc thì người học tự chọn câu.
+- `stress.js`, `pitch.js`: bài trọng âm, ngữ điệu và phần đo cao độ giọng trong máy (giọng đọc: `audio/st.json`, `audio/nd.json`)
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
@@ -33,7 +35,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `quiz.js`, `jobs.js`, `sounds.js`, `videos.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `quiz.js`, `jobs.js`, `sounds.js`, `videos.js`, `clips.js`, `stress.js`, `pitch.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
