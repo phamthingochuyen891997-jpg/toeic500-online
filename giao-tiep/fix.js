@@ -15,7 +15,7 @@ const GRAM=(()=>{
   R("i(?:'m| am) (want|need|have|think|live|know|come|work|study|love|go|understand|believe)\\b(?! experience)",(_,v)=>"I "+v,"Bỏ “am” khi sau đó đã có động từ."),
   R("i(?:'m| am) not (understand|know|want|have|like|think|remember|agree)\\b",(_,v)=>"I don't "+v,"Phủ định của động từ thường dùng “don't”."),
   R("i (?:not|no) (understand|know|want|have|like|think|need|remember|eat|drink|agree)\\b",(_,v)=>"I don't "+v,"Phủ định của động từ thường dùng “don't”."),
-  R("i (allergic|busy|tired|hungry|thirsty|sorry|interested|worried|ready|late|sick|happy|excited|nervous|free|from|here|sure|afraid|looking|staying|working|calling|going|waiting|traveling)\\b",(_,w)=>"I'm "+w,"Thiếu “am”: tiếng Việt bỏ được, tiếng Anh thì phải có."),
+  R("(?<!\\bam )i (allergic|busy|tired|hungry|thirsty|sorry|interested|worried|ready|late|sick|happy|excited|nervous|free|from|here|sure|afraid|looking|staying|working|calling|going|waiting|traveling)\\b",(_,w)=>"I'm "+w,"Thiếu “am”: tiếng Việt bỏ được, tiếng Anh thì phải có."),
   R("i has\\b","I have","“I” đi với “have”."),R("(we|they|you) (has)\\b",(_,a)=>a+" have","“We, they, you” đi với “have”."),
   R("(he|she|it) (?:don't|do not)\\b",(_,a)=>a+" doesn't","“He, she, it” đi với “doesn't”."),
   R("(we|they|you) was\\b",(_,a)=>a+" were","“We, they, you” đi với “were”."),

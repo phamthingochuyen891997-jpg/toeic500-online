@@ -74,8 +74,10 @@ const mark=k=>{if(S.q.d!==day())S.q={d:day()};S.q[k]=1};const did=k=>S.q.d===day
 /* câu vừa học hôm nay, chưa tới hạn: ôn nhanh cho nhớ, không đổi lịch ôn */
 const newly=()=>Object.keys(S.srs).filter(k=>k[1]!==":"&&S.srs[k][0]===0&&S.srs[k][1]>day()&&day(new Date(S.srs[k][2]))===day()&&phrase(k)).sort((a,b)=>S.srs[b][2]-S.srs[a][2]).slice(0,5);
 const due=()=>Object.keys(S.srs).filter(k=>S.srs[k][1]<=day()&&phrase(k));
-/* khóa ôn: "1-2-0" là câu trong bài, "w:gift" là từ đã lưu, "m:3" là câu tự soạn; bậc âm nghĩa là đã bỏ lưu */
-const phrase=k=>{if(k[1]===":"){const x=k.slice(2);return S.srs[k]?.[0]<0?null:k[0]==="w"?Object.hasOwn(DICT,x)?[x,DICT[x]]:null:mySay(+x)}const[a,b,c]=k.split("-").map(Number);return DATA[a-1]?.l[b-1]?.p[c]};
+/* khóa ôn: "1-2-0" là câu trong bài, "w:gift" là từ đã lưu, "f:3-12" là thẻ từ vựng (chủ đề 3, từ thứ 12), "m:3" là câu tự soạn; bậc âm nghĩa là đã bỏ lưu */
+/* thẻ từ vựng theo khóa "3-12": [chủ đề, thứ tự, [từ, nghĩa]] */
+const fcard=x=>{const[a,i]=x.split("-").map(Number),c=CARDS[a-1]?.[i];return c&&[a,i,[c[0],c[2]]]};
+const phrase=k=>{if(k[1]===":"){const x=k.slice(2);return S.srs[k]?.[0]<0?null:k[0]==="w"?Object.hasOwn(DICT,x)?[x,DICT[x]]:null:k[0]==="f"?fcard(x)?.[2]:mySay(+x)}const[a,b,c]=k.split("-").map(Number);return DATA[a-1]?.l[b-1]?.p[c]};
 const learn=k=>{S.srs[k]=[0,add(day(),1),Date.now()];save()},kept=k=>S.srs[k]?.[0]>=0;
 /* câu tự soạn: ghép khung câu với từ đã điền, trả về [tiếng Anh, tiếng Việt] */
 const opts=o=>o.split("|").map(x=>x.split("=")),low=x=>x.trim().toLowerCase();
@@ -347,7 +349,7 @@ function home(){
   tab("hoc",`<header class="hey"><div class="top"><p class="greet">Chào ${me?esc(me.name.split(" ").at(-1)):"bạn"} ${em("1f44b")}<small>Hôm nay mình nói gì nhỉ?</small></p><span class="pill" aria-label="${k.n} ngày liên tiếp">${em("1f525")}${k.n}</span><span class="pill" aria-label="${S.said} câu đã nói">${em("1f399")}${S.said}</span></div><section class="frame"><div class="art" style="background-image:url(${ART.paint(a)})"></div><span class="script" lang="en" aria-hidden="true">Let’s talk!</span><div class="now"><p class="tag">${at<0?"Học hôm nay":`Học hôm nay, bước ${at+1} trên 3`}</p><h1>${nx.t}</h1><p>${nx.s}</p><button class="go" data-go="${nx.h}">${at<0?id?"Học thêm một bài":"Luyện tập thêm":ls.g("gt:pos")?.id===id&&nx.k==="l"?"Học tiếp":`${at?"Tiếp tục":"Học hôm nay"}, khoảng ${nx.m} phút`}</button></div></section></header><div class="sheet"><div class="wrap cols"><div class="stack lead">${stepsRow(T)}
   <section class="g">${weekRow(k)}<p class="dim" style="font-size:14px">${S.why?`Bạn học để: ${esc(S.why.toLowerCase())}. `:""}${k.fz?`Bạn đang có ${k.fz} ngày nghỉ có phép, bận một hôm chuỗi vẫn giữ.`:"Học đủ 5 ngày được tặng 1 ngày nghỉ có phép."}</p></section>${newFb()?`<button class="wide" data-go="gopy"><i>${em("1f4ac")}</i><span>Cô vừa góp ý bài nói của bạn<small>Bấm để đọc</small></span></button>`:""}${S.pr.h.length?LES.filter(k=>S.done[k]).length>2&&!S.mn.some(x=>x[0].startsWith(month()))?`<button class="wide" data-go="mucnoi"><i>${em("1f4c8")}</i><span>Đo mức nói tháng ${+month().slice(5)}<small>Nói 60 giây, xem mình trôi chảy hơn chưa</small></span></button>`:"":`<button class="wide" data-go="giong"><i>${em("1f5e3")}</i><span>Mới: đánh giá phát âm<small>Đọc 9 câu, biết âm nào cần sửa trước</small></span></button>`}</div>
   <div><h2 class="rt">Lộ trình ${DATA.length} chặng</h2>
-  ${[...new Set(DATA.map(u=>u.lv))].map(lv=>{const U=DATA.map((u,i)=>[u,i]).filter(x=>x[0].lv===lv),N=U.map(x=>x[1]+1),k=ALL.filter(x=>N.includes(+x.split("-")[0])&&S.done[x]).length;return`<details class="lvl"${N.includes(open)?" open":""}><summary><span><b>Trình độ ${lv}</b><small>Chặng ${N[0]} đến ${N.at(-1)}, xong ${k}/${N.length*5} phần</small></span>${ic("down")}</summary>${U.map(([u,i])=>{const c=i+1,dn=[1,2,3,4,5].map(j=>!!S.done[`${c}-${j}`]),all=dn.every(Boolean);return`<details class="unit" id="c${c}" style="--c:${UC[i]}"${c===open?" open":""}><summary><span class="pic" style="background-image:url(${ART.paint(c)})">${ART.bust(i)}</span><span class="ut"><b>${esc(u.t)}</b><small>${esc(u.sub)}</small><span class="seg" role="img" aria-label="Xong ${dn.filter(Boolean).length} trên 5 phần">${dn.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>${all?`<span class="stp">${ic("ok")}</span>`:ic("down")}</summary><div class="path">${TRAIL}${[1,2,3,4,5].map(j=>{const x=`${c}-${j}`,l=u.l[j-1],ok=S.done[x];return`<button class="nd${ok?" done":""}${x===id?" next":""}" data-go="bai-${x}"><span class="orb">${em(ART.icon(c,j))}${ok?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>${l?esc(l.t):"Thử thách 60 giây"}</b><small>${x===id?"Bài tiếp theo của bạn":l?esc(l.can[0].toUpperCase()+l.can.slice(1)):"Nói một mạch về cả chặng"}</small></span></button>`}).join("")}<button class="nd tk${S.c[c]?" done":""}" data-go="noi-${c}"><span class="orb">${ART.bust(i)}${S.c[c]?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>Nói chuyện với ${esc(CALLS[i].w.split(",")[0])}</b><small>${S.c[c]?`Đã nói ${S.c[c]} lần`:"Có hội thoại mẫu để học trước"}</small></span></button></div><button class="vb" data-go="video-${c}">${em("1f3ac")}<span><b>Video luyện thêm</b><small>4 video YouTube cùng chủ đề</small></span></button></details>`}).join("")}</details>`}).join("")}</div></div></div>`);
+  ${[...new Set(DATA.map(u=>u.lv))].map(lv=>{const U=DATA.map((u,i)=>[u,i]).filter(x=>x[0].lv===lv),N=U.map(x=>x[1]+1),k=ALL.filter(x=>N.includes(+x.split("-")[0])&&S.done[x]).length;return`<details class="lvl"${N.includes(open)?" open":""}><summary><span><b>Trình độ ${lv}</b><small>Chặng ${N[0]} đến ${N.at(-1)}, xong ${k}/${N.length*5} phần</small></span>${ic("down")}</summary>${U.map(([u,i])=>{const c=i+1,dn=[1,2,3,4,5].map(j=>!!S.done[`${c}-${j}`]),all=dn.every(Boolean);return`<details class="unit" id="c${c}" style="--c:${UC[i]}"${c===open?" open":""}><summary><span class="pic" style="background-image:url(${ART.paint(c)})">${ART.bust(i)}</span><span class="ut"><b>${esc(u.t)}</b><small>${esc(u.sub)}</small><span class="seg" role="img" aria-label="Xong ${dn.filter(Boolean).length} trên 5 phần">${dn.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</span></span>${all?`<span class="stp">${ic("ok")}</span>`:ic("down")}</summary><div class="path">${TRAIL}${[1,2,3,4,5].map(j=>{const x=`${c}-${j}`,l=u.l[j-1],ok=S.done[x];return`<button class="nd${ok?" done":""}${x===id?" next":""}" data-go="bai-${x}"><span class="orb">${em(ART.icon(c,j))}${ok?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>${l?esc(l.t):"Thử thách 60 giây"}</b><small>${x===id?"Bài tiếp theo của bạn":l?esc(l.can[0].toUpperCase()+l.can.slice(1)):"Nói một mạch về cả chặng"}</small></span></button>`}).join("")}<button class="nd tk${S.c[c]?" done":""}" data-go="noi-${c}"><span class="orb">${ART.bust(i)}${S.c[c]?`<u>${ic("ok")}</u>`:""}</span><span class="tx"><b>Nói chuyện với ${esc(CALLS[i].w.split(",")[0])}</b><small>${S.c[c]?`Đã nói ${S.c[c]} lần`:"Có hội thoại mẫu để học trước"}</small></span></button></div><button class="vb" data-go="the-${c}">${em("1f4c7")}<span><b>Thẻ từ vựng</b><small>${CARDS[i].length} từ của chủ đề này, đã nhớ ${deckOf(c).ok}</small></span></button><button class="vb" data-go="video-${c}">${em("1f3ac")}<span><b>Video luyện thêm</b><small>4 video YouTube cùng chủ đề</small></span></button></details>`}).join("")}</details>`}).join("")}</div></div></div>`);
   /* mở một chặng thì đóng chặng khác, giữ đúng chỗ đang xem */
   $$(".unit>summary").forEach(x=>x.onclick=e=>{e.preventDefault();const u=x.parentNode,was=u.open,y=x.getBoundingClientRect().top;$$(".unit").forEach(z=>z.open=false);u.open=!was;route.open=+u.id.slice(1);scrollBy(0,x.getBoundingClientRect().top-y)})}
 function review(){
@@ -360,6 +362,9 @@ function review(){
   <button class="wide q" data-go="viec"><i>${em("1f4bc")}</i><span>Tình huống theo nghề<small>${JOBS.map(g=>g.t.toLowerCase()).join("; ").replace(/^./,x=>x.toUpperCase())}</small></span></button>
   <button class="wide q" data-go="so"><i>${em("1f4d4")}</i><span>Sổ của tôi<small>${MY.filter((_,i)=>mySay(i)).length}/${MY.length} câu về bạn, ${Object.keys(S.srs).filter(k=>k[0]==="w"&&kept(k)).length} từ đã lưu</small></span></button>
   <button class="wide q" data-go="nghe"><i>${em("1f3a7")}</i><span>Nghe và nhại theo<small>Tự chạy, hợp lúc đi bộ hay nấu ăn</small></span></button>
+  </section>
+  <section class="grp"><h2>Thêm từ để nói</h2>
+  <button class="wide q" data-go="the"><i>${em("1f4c7")}</i><span>Thẻ từ vựng<small>${known()}/${CARDS.flat().length} từ đã nhớ, chia theo ${CARDS.length} chủ đề</small></span></button>
   </section>
   <section class="grp"><h2>Nói rõ hơn</h2>
   <button class="wide q" data-go="giong"><i>${em("1f5e3")}</i><span>Đánh giá phát âm<small>${S.pr.h.length?`Lần gần nhất ${S.pr.h.at(-1)[1]}%. Xem âm cần sửa`:"Đọc 9 câu, biết âm nào cần sửa trước"}</small></span></button>
@@ -510,12 +515,51 @@ const GAPS=[1,3,7,14,30,60];
 function drill(mine){
   tint(7);const old=won(),said0=S.said,q=mix(mine===true?MY.map((_,i)=>"m:"+i).filter(k=>mySay(+k.slice(2))):mine==="new"?newly():due()).slice(0,mine===true?6:12);if(!q.length){go(mine===true?"so":"on");return}let good=0;
   session(q.map(k=>(m,f,next)=>{
-    const p=phrase(k),t=k[1]===":"?k[0]:"",x=k.slice(2),[a,b,c]=k.split("-"),id=`${a}-${b}`,hear=()=>t==="w"?word(x):t==="m"?speak(p[0]):play(id,"p"+c);if(!t)pack(id).catch(()=>{});
-    m.innerHTML=`${t==="m"?`<div class="with">${ART.bust(0)}<button class="ln on" lang="en" data-p="my|q${x}">${esc(MY[x].q)}<small lang="vi">${esc(MY[x].v)}</small></button></div>`:`<p class="dim">${t?"Từ bạn đã lưu":esc(get(id).l.t)}</p>`}<div class="big"><p>${t==="m"?"Trả lời bằng câu của bạn":t?"Từ này tiếng Anh là gì?":"Câu này tiếng Anh nói sao?"}</p><b>${esc(p[1])}</b>${t==="m"?`<p class="cue" lang="en">${gap(p[0])}</p>`:""}</div><div class="g" id="an"></div><div></div>`;
-    const reveal=()=>{$("#an").innerHTML=`<h2 lang="en">${esc(p[0])}</h2><div class="row"><button id="hr">${ic("play")}Nghe</button></div>`;$("#hr").onclick=hear;f.innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="n0" style="flex:1">Chưa nhớ</button><button id="n1" class="go" style="flex:1">Nhớ rồi</button></div>`;
+    const p=phrase(k),t=k[1]===":"?k[0]:"",x=k.slice(2),[a,b,c]=k.split("-"),id=`${a}-${b}`,fc=t==="f"&&fcard(x),hear=()=>fc?play("f"+fc[0],"w"+fc[1]):t==="w"?word(x):t==="m"?speak(p[0]):play(id,"p"+c);if(!t||fc)pack(fc?"f"+fc[0]:id).catch(()=>{});
+    m.innerHTML=`${t==="m"?`<div class="with">${ART.bust(0)}<button class="ln on" lang="en" data-p="my|q${x}">${esc(MY[x].q)}<small lang="vi">${esc(MY[x].v)}</small></button></div>`:`<p class="dim">${fc?"Từ vựng: "+esc(DATA[fc[0]-1].t):t?"Từ bạn đã lưu":esc(get(id).l.t)}</p>`}<div class="big"><p>${t==="m"?"Trả lời bằng câu của bạn":t?"Từ này tiếng Anh là gì?":"Câu này tiếng Anh nói sao?"}</p><b>${esc(p[1])}</b>${t==="m"?`<p class="cue" lang="en">${gap(p[0])}</p>`:""}</div><div class="g" id="an"></div><div></div>`;
+    const reveal=()=>{$("#an").innerHTML=`<h2 lang="en">${esc(p[0])}</h2>${fc?`<p lang="en">${esc(CARDS[fc[0]-1][fc[1]][3])}</p>`:""}<div class="row"><button id="hr">${ic("play")}Nghe</button></div>`;$("#hr").onclick=hear;f.innerHTML=`<div class="row" style="flex-wrap:nowrap"><button id="n0" style="flex:1">Chưa nhớ</button><button id="n1" class="go" style="flex:1">Nhớ rồi</button></div>`;
       const set=y=>{const s=S.srs[k]||[0],x=y?Math.min(5,Math.max(0,s[0])+1):0;if(mine!=="new")S.srs[k]=[x,add(day(),y?GAPS[x]:1),Date.now()];if(y){good++;S.rv++}save();next()};$("#n0").onclick=()=>set(false);$("#n1").onclick=()=>set(true)};
     mic(m.lastChild,p[0],()=>{if(!$("#n1"))reveal()},true);btn(f,"Xem đáp án",()=>{cut();reveal();hear()});if(t==="m")play("my","q"+x)}),
     {back:mine===true?"so":"on",end(){mark("r");finish(old,q.length+(S.said-said0),{t:"Ôn xong",can:`Nhớ ${good} trên ${q.length} câu và từ`,n:S.said-said0,a:7})}})}
+
+/* ---------- Thẻ từ vựng (cards.js) ---------- */
+/* khóa ôn "f:<chủ đề>-<thứ tự>"; bậc 0 là đang học, từ 1 trở lên là đã nhớ. Từ đã xem tự vào phần Ôn khi tới hạn */
+const fk=(a,i)=>`f:${a}-${i}`,ROUND=10;
+const deckOf=a=>{const v=CARDS[a-1].map((_,i)=>S.srs[fk(a,i)]?.[0]??-1);return{v,n:v.length,ok:v.filter(x=>x>0).length,on:v.filter(x=>x===0).length,no:v.filter(x=>x<0).length}};
+/* lượt này học gì: tối đa 5 từ đang học, thêm từ mới cho đủ 10; nhớ hết rồi thì ôn từ sắp tới hạn nhất */
+const deal=a=>{const D=deckOf(a),I=D.v.map((_,i)=>i),L=mix(I.filter(i=>D.v[i]===0)),N=I.filter(i=>D.v[i]<0);
+  if(L.length+N.length){const k=Math.max(5,ROUND-N.length);return[...L.slice(0,k),...N].slice(0,ROUND)}
+  const d=i=>S.srs[fk(a,i)][1];return I.sort((x,y)=>d(x)<d(y)?-1:d(x)>d(y)?1:0).slice(0,ROUND)};
+const cbar=D=>`<span class="cb" aria-hidden="true"><i style="width:${D.ok/D.n*100}%"></i><i class="b" style="width:${D.on/D.n*100}%"></i></span>`;
+const known=()=>CARDS.reduce((n,_,i)=>n+deckOf(i+1).ok,0);
+function decks(){
+  tint(1);tab("on",`<div class="wrap stack"><div class="g"><button class="txt" data-go="on" style="justify-self:start">Quay lại Luyện tập</button><h1>Thẻ từ vựng</h1><p class="dim">${CARDS.length} chủ đề, mỗi chủ đề ${CARDS[0].length} từ có giọng đọc và câu ví dụ. Bạn đã nhớ ${known()}/${CARDS.flat().length} từ.</p></div><div class="dks">${DATA.map((u,i)=>{const D=deckOf(i+1);return`<button data-go="the-${i+1}"><span class="pic" style="background-image:url(${ART.paint(i+1)})">${em(ART.icon(i+1,1))}</span><b>${esc(u.t)}</b><small>${D.ok}/${D.n} từ đã nhớ</small>${cbar(D)}</button>`}).join("")}</div></div>`)}
+function deck(a){
+  tint(a);pack("f"+a).catch(()=>{});const D=deckOf(a),n=deal(a).length,on=route.from==="on",T=x=>x>0?["y","Đã nhớ"]:x===0?["l","Đang học"]:["","Chưa học"];
+  tab(on?"on":"hoc",`<div class="wrap stack"><div class="g"><button class="txt" data-go="${on?"the":"hoc"}" style="justify-self:start">Quay lại</button><h1>Từ vựng: ${esc(DATA[a-1].t)}</h1>${cbar(D)}<p class="dim">${D.ok} từ đã nhớ, ${D.on} từ đang học, ${D.no} từ chưa học</p></div>
+  <section class="g"><h3 id="fdt">Mặt trước của thẻ</h3><div class="two2 row fd" role="group" aria-labelledby="fdt"><button data-fd="0"><span>Tiếng Anh<small>Dễ hơn, để làm quen</small></span></button><button data-fd="1"><span>Tiếng Việt<small>Khó hơn, để nói được</small></span></button></div><button class="go" data-go="hocthe-${a}">${D.ok===D.n?`Ôn lại ${n} từ`:D.no===D.n?`Học ${n} từ đầu tiên`:`Học tiếp ${n} từ`}</button></section>
+  <section class="g"><h2>Cả bộ ${D.n} từ</h2><p class="dim">Bấm vào một từ để nghe.</p>${CARDS[a-1].map((c,i)=>{const s=T(D.v[i]);return`<button class="cw" data-p="f${a}|w${i}">${em(c[5])}<span>${esc(c[0])}<small>${esc(c[2])}</small></span><u class="${s[0]}">${s[1]}</u></button>`}).join("")}</section>
+  ${a<CARDS.length?`<button data-go="the-${a+1}">Chủ đề tiếp theo: ${esc(DATA[a].t)}</button>`:""}</div>`);
+  const seg=()=>$$("[data-fd]").forEach(b=>{const y=+b.dataset.fd===(S.set.fd||0);b.classList.toggle("sel",y);b.setAttribute("aria-pressed",y)});seg();$$("[data-fd]").forEach(b=>b.onclick=()=>{S.set.fd=+b.dataset.fd;save();seg()})}
+function flash(a){
+  const F="f"+a,old=won(),said0=S.said,Q=deal(a),vi=!!S.set.fd,seen=new Set(),miss=new Set(),steps=[];let at=0;tint(a);pack(F).catch(()=>{});
+  const one=i=>(m,f,next)=>{
+    at++;const c=CARDS[a-1][i],k=fk(a,i),again=seen.has(i);seen.add(i);
+    const en=`<b class="w" lang="en">${esc(c[0])}</b><span class="ipa">/${esc(c[1])}/</span>`,mean=`${em(c[5])}<b>${esc(c[2])}</b>`;
+    m.innerHTML=`<p class="tag">${again?"Gặp lại từ chưa nhớ":`Từ ${seen.size}/${Q.length}`}</p><div class="fc"><button class="fs">${vi?mean:en}<small>${vi?"Nói to từ tiếng Anh, rồi chạm để lật":"Nghĩa là gì nhỉ? Chạm để lật"}</small></button><div class="fs bk" inert>${em(c[5])}${en}<span class="mn">${esc(c[2])}</span><div class="ex"><p lang="en">${esc(c[3])}</p><small>${esc(c[4])}</small></div><div class="row"><button data-p="${F}|w${i}">${ic("play")}Nghe từ</button><button data-p="${F}|e${i}">${ic("play")}Nghe câu</button></div></div></div><div id="sy"></div>`;
+    const flip=()=>{
+      const[x,y]=$$(".fs",m);if(x.inert)return;x.inert=true;y.inert=false;$(".fc",m).classList.add("on");play(F,(vi?"w":"e")+i);
+      const sy=$("#sy",m);sy.innerHTML=`<button class="txt">${ic("mic")}Nói thử câu ví dụ</button>`;$("button",sy).onclick=()=>{hush();mic(sy,c[3],()=>{});sy.scrollIntoView({block:"nearest"})};
+      f.innerHTML=`<div class="row two2"><button id="n0">Chưa nhớ</button><button id="n1" class="go">Nhớ rồi</button></div>`;
+      /* chưa nhớ thì gặp lại sau ba thẻ và mai hỏi lại; nhớ ngay lần đầu mới được lên bậc */
+      $("#n0").onclick=()=>{S.srs[k]=[0,add(day(),1),Date.now()];miss.add(i);steps.splice(at+3,0,one(i));save();next()};
+      $("#n1").onclick=()=>{const s=S.srs[k];if(!miss.has(i)&&(!s||s[0]<1||s[1]<=day())){const x=Math.min(5,Math.max(0,s?s[0]:0)+1);S.srs[k]=[x,add(day(),GAPS[x]),Date.now()];if(s)S.rv++;save()}next()}};
+    $(".fs",m).onclick=flip;btn(f,"Lật thẻ",flip);if(!vi)play(F,"w"+i)};
+  steps.push(...Q.map(one));
+  session(steps,{back:"the-"+a,end(){
+    const D=deckOf(a),M=[...miss].map(i=>CARDS[a-1][i]);
+    finish(old,Q.length+(S.said-said0),{t:`Từ vựng: ${esc(DATA[a-1].t)}`,can:`Nhớ ngay ${Q.length-M.length} trên ${Q.length} từ`,n:S.said-said0,a,
+      extra:`<div class="note g">${cbar(D)}<p>${D.ok}/${D.n} từ của chủ đề này đã nhớ.${M.length?` Mai app hỏi lại: <b lang="en">${M.map(c=>esc(c[0])).join(", ")}</b>.`:" Vài ngày nữa app sẽ hỏi lại để bạn nhớ lâu."}</p>${D.no?`<button data-go="hocthe-${a}">Học tiếp ${Math.min(ROUND,D.no+D.on)} từ</button>`:""}</div>`})}})}
 
 /* ---------- Sổ của tôi: câu tự soạn và từ đã lưu ---------- */
 function book(){
@@ -896,8 +940,9 @@ function route(){
   if(h==="giong-test"){voiceTest();return}if(h==="giong-tu"){weakDrill();return}
   const sd=/^giong-(\d)$/.exec(h);if(sd&&SOUNDS[sd[1]-1]){soundDrill(sd[1]-1);return}
   const v=/^video-(\d+)$/.exec(h);if(v&&VIDEO[v[1]-1]){videos(+v[1]);scrollTo(0,0);return}
+  const cd=/^(the|hocthe)-(\d+)$/.exec(h);if(cd&&CARDS[cd[2]-1]){(cd[1]==="the"?deck:flash)(+cd[2]);scrollTo(0,0);return}
   const b=/^so-(\d+)$/.exec(h);if(b&&MY[b[1]]){compose(+b[1]);return}
-  ({loi:fixDrill,mucnoi:level,gopy:notes,giong:sounds,nhip:rhythm,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),"on-moi":()=>drill("new"),cuu:rescue,toi:mine}[h]||home)();
+  ({the:decks,loi:fixDrill,mucnoi:level,gopy:notes,giong:sounds,nhip:rhythm,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),"on-moi":()=>drill("new"),cuu:rescue,toi:mine}[h]||home)();
   if(h==="hoc"&&route.at){scrollTo(0,route.at)}else scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest(".nd,.vb");if(b){route.at=scrollY;route.open=+b.closest(".unit").id.slice(1)}},true);
 addEventListener("hashchange",route);addEventListener("online",()=>me&&sync());
