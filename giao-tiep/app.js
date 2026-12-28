@@ -254,22 +254,29 @@ const ALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalo
 const WEBVIEW=!ALONE&&(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|musical_ly|Bytedance|TikTok|; wv\)/i.test(UA)||(IOS&&!/Safari\//.test(UA)));
 const HERE=location.href.split("#")[0];
 const GI='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.900 20-20c0-1.300-.1-2.600-.4-3.500z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.500 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.200-2.200 4.200-4.100 5.600l6.200 5.200C37 39.2 44 34 44 24c0-1.300-.1-2.600-.4-3.500z"/></svg>';
+const GO="Vào học bằng Gmail";
 function gate(err=""){
   const old=ls.g("gt:s:khach")?.days?.length;
   tint(1);app.className="";app.innerHTML=`<div class="gate hi"><div><div class="stage"><div class="art" style="background-image:url(img/tranh-bien.webp)"></div><span class="script" lang="en" aria-hidden="true">Let’s talk!</span><div class="talk"><p>Hi! What do you do?</p><p class="me">Ờ… ừm…</p></div></div><h1>Nói được ngay</h1><p>16 chặng tiếng Anh dùng ngay ngoài đời: gọi món, hỏi đường, thuê phòng, phỏng vấn, thuyết trình. Mỗi ngày một bài khoảng 10 phút.</p>
   ${WEBVIEW?`<div class="warn"><b>Bạn đang mở trong Zalo, Facebook hoặc ứng dụng khác.</b> Google chặn đăng nhập ở đây, nên bạn cần mở trang bằng ${IOS?"Safari":"Chrome"}.<a class="out" href="${IOS?"x-safari-"+HERE:`intent://${location.host+location.pathname}#Intent;scheme=https;package=com.android.chrome;end`}">Mở bằng ${IOS?"Safari":"Chrome"}</a><p>Nếu bấm không được, hãy bấm dấu ba chấm rồi chọn mở bằng trình duyệt, hoặc chép link rồi dán vào ${IOS?"Safari":"Chrome"}.</p><button id="cp">Chép link</button></div>`:""}
-  ${old?`<div class="warn keep"><b>Phần bạn đã học trên máy này vẫn còn.</b> Đăng nhập Gmail là được chuyển vào lộ trình của bạn.</div>`:""}<button class="gbtn" id="in">${GI}Vào học bằng Gmail</button><div class="err" id="er" role="alert">${esc(err)}</div><small>Lộ trình được lưu theo Gmail, đổi máy vẫn học tiếp được. App không đọc thư của bạn. Giáo viên xem được tiến độ học.</small></div></div>`;
+  ${old?`<div class="warn keep"><b>Phần bạn đã học trên máy này vẫn còn.</b> Đăng nhập Gmail là được chuyển vào lộ trình của bạn.</div>`:""}<button class="gbtn" id="in">${GI}<span>${GO}</span></button><div class="err" id="er" role="alert">${esc(err)}</div><small>Lộ trình được lưu theo Gmail, đổi máy vẫn học tiếp được. App không đọc thư của bạn. Giáo viên xem được tiến độ học.</small></div></div>`;
   $("#in").onclick=login;
   if(WEBVIEW)$("#cp").onclick=e=>navigator.clipboard.writeText(HERE).then(()=>e.target.textContent="Đã chép link",()=>e.target.textContent=HERE);
-  CLOUD.load().catch(()=>{})}
-const why=e=>({"auth/popup-closed-by-user":"Bạn đã đóng cửa sổ đăng nhập. Bấm lại để vào học.","auth/cancelled-popup-request":"Bấm lại để đăng nhập.","auth/popup-blocked":`Trình duyệt chặn cửa sổ đăng nhập. Bấm lại, hoặc mở link bằng ${IOS?"Safari":"Chrome"}.`,"auth/unauthorized-domain":"Trang này chưa được cấp phép đăng nhập Google. Bạn báo giáo viên giúp nhé."})[e.code]||(/load|network/.test(e.code||"")?"Mạng đang chập chờn. Thử lại sau ít phút nhé.":`Chưa đăng nhập được (${e.code||"không rõ lỗi"}). Thử mở bằng ${IOS?"Safari":"Chrome"}.`);
+  /* Safari chỉ cho mở cửa sổ ngay khi bấm, nên tải xong Firebase rồi mới cho bấm; mạng chậm quá 8 giây thì vẫn mở nút */
+  const b=$("#in"),sp=$("span",b);b.disabled=true;sp.textContent="Đang chuẩn bị…";
+  Promise.race([CLOUD.load(),new Promise(r=>setTimeout(r,8000))]).catch(()=>{}).then(()=>{b.disabled=false;sp.textContent=GO})}
+const why=e=>({"auth/popup-closed-by-user":`Chưa nhận được kết quả từ Google. Bấm lại, chọn Gmail rồi chờ trang tự quay về, đừng tự đóng cửa sổ.${IOS?" Nếu vẫn không được, mở link bằng Safari, tắt chế độ Riêng tư rồi thử lại.":""}`,"auth/cancelled-popup-request":"Bấm lại để đăng nhập.","auth/popup-blocked":`Trình duyệt chặn cửa sổ đăng nhập. Bấm lại, hoặc mở link bằng ${IOS?"Safari":"Chrome"}.`,"auth/unauthorized-domain":"Trang này chưa được cấp phép đăng nhập Google. Bạn báo giáo viên giúp nhé."})[e.code]||(/load|network/.test(e.code||"")?"Mạng đang chập chờn. Thử lại sau ít phút nhé.":`Chưa đăng nhập được (${e.code||"không rõ lỗi"}). Thử mở bằng ${IOS?"Safari":"Chrome"}.`);
+/* vào học với tài khoản u. Kết quả có thể tới từ cửa sổ đăng nhập hoặc từ CLOUD.watch, chỉ nhận lần đầu */
+async function enter(u){
+  if(me&&state!=="out")return;const g=ls.g("gt:s:khach");me=u;state="";ls.s("gt:me",u);S=join(ls.g(key()));
+  /* chuyển phần học thử cũ vào Gmail; t=1 để cài đặt sẵn có của tài khoản luôn được ưu tiên */
+  if(g){S=join(S,{...g,t:1});ls.s(key(),S);ls.d("gt:s:khach");await moveVoice().catch(()=>{})}
+  ls.d("gt:khach");app.innerHTML=`<div class="gate"><p>Đang lấy lộ trình của bạn…</p></div>`;await Promise.race([sync(),new Promise(r=>setTimeout(r,7000))]);ls.s(key(),S);boot()}
+let late;
 async function login(){
-  const b=$("#in");if(b)b.disabled=true;
-  try{const u=await CLOUD.signIn(),g=ls.g("gt:s:khach");me=u;state="";ls.s("gt:me",u);S=join(ls.g(key()));
-    /* chuyển phần học thử cũ vào Gmail; t=1 để cài đặt sẵn có của tài khoản luôn được ưu tiên */
-    if(g){S=join(S,{...g,t:1});ls.s(key(),S);ls.d("gt:s:khach");await moveVoice().catch(()=>{})}
-    ls.d("gt:khach");app.innerHTML=`<div class="gate"><p>Đang lấy lộ trình của bạn…</p></div>`;await Promise.race([sync(),new Promise(r=>setTimeout(r,7000))]);ls.s(key(),S);boot()}
-  catch(e){if(b){b.disabled=false;$("#er").textContent=why(e)}else toast(why(e))}}
+  const b=$("#in"),er=$("#er");if(b)b.disabled=true;if(er)er.textContent="";
+  try{const p=CLOUD.signIn();late??=CLOUD.watch(u=>{if($("#in"))enter(u)}).catch(()=>{late=null});await enter(await p)}
+  catch(e){if(me&&state!=="out")return;if(b){b.disabled=false;$("#er").textContent=why(e)}else toast(why(e))}}
 
 /* ---------- Bắt đầu: lý do học và điểm xuất phát ---------- */
 const WHY=["Đi làm, phỏng vấn","Đi du lịch","Kết bạn, trò chuyện","Du học, định cư","Tự tin hơn khi nói"];

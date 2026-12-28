@@ -1,7 +1,8 @@
 /* Đăng nhập Google và lưu tiến độ lên Firebase. Không có mạng hoặc chưa đăng nhập thì app vẫn chạy và lưu trên máy. */
 const CLOUD=(()=>{
   const CFG={apiKey:"AIzaSyACo9wh9u1VZdBKh3cNVfdO7L3qZ_aOIsI",authDomain:"my-english-workspace-cf8d7.firebaseapp.com",projectId:"my-english-workspace-cf8d7",storageBucket:"my-english-workspace-cf8d7.firebasestorage.app",messagingSenderId:"989721870907",appId:"1:989721870907:web:e25d3c69a8e682d399d21e"};
-  const G="https://www.gstatic.com/firebasejs/10.12.2/";
+  /* từ 13.5.1 mới hết lỗi trên iPhone: đăng nhập xong vẫn báo auth/popup-closed-by-user. Đừng hạ xuống bản cũ */
+  const G="https://www.gstatic.com/firebasejs/13.5.1/";
   let fb=null;
   async function load(){
     if(fb)return fb;
@@ -17,6 +18,8 @@ const CLOUD=(()=>{
     load,
     async user(){const f=await load();await f.auth.authStateReady();return who(f.auth.currentUser)},
     async signIn(){const f=await load(),p=new f.U.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});return who((await f.U.signInWithPopup(f.auth,p)).user)},
+    /* gọi fn khi Firebase báo đã có người đăng nhập, kể cả khi cửa sổ đăng nhập trả kết quả muộn. Trả về hàm ngừng theo dõi */
+    async watch(fn){const f=await load();return f.U.onAuthStateChanged(f.auth,u=>u&&fn(who(u)))},
     async signOut(){const f=await load();await f.U.signOut(f.auth)},
     async pull(me){const f=await load(),x=await f.F.getDoc(f.F.doc(f.db,"gt_progress",me.mail));return x.exists()?JSON.parse(x.data().j):null},
     async push(me,S,sum){const f=await load();await f.F.setDoc(f.F.doc(f.db,"gt_progress",me.mail),{email:me.mail,name:me.name,j:JSON.stringify(S),...sum,updatedAt:f.F.serverTimestamp()})},
