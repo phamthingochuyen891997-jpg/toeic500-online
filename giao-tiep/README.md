@@ -23,6 +23,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `my.js`: 12 câu hỏi của Sổ của tôi (`audio/my.json`) và câu hỏi khác cho lần nói lại (`audio/v1.json` đến `v16.json`)
 - `dict.js`: nghĩa từng từ khi bấm vào chữ (giọng đọc từ lẻ: `audio/w0.json` đến `w47.json`). Thêm bài có từ mới thì thêm nghĩa ở đây.
 - `cards.js`: thẻ từ vựng, 16 chủ đề, mỗi chủ đề 20 từ (giọng đọc: `audio/f1.json` đến `f16.json`, `w` là từ, `e` là câu ví dụ). Tiến độ nằm trong lịch ôn chung `srs`, khóa `f:<chủ đề>-<thứ tự>`, nên chỉ thêm từ vào cuối bộ, đừng đổi thứ tự.
+- `people.js`: thẻ vai theo cặp, bài hỏi lại, tình huống bất ngờ (giọng đọc: `audio/p1.json` đến `p16.json`) và câu nghe nhiều giọng (`audio/n1.json` đến `n16.json`: `n` sạch, `nn` có tiếng quán, `u` giọng Mỹ)
 - `videos.js`, `quiz.js`: 64 video YouTube và bài tập kèm theo (câu mẫu: `audio/b1.json` đến `b16.json`)
 - `jobs.js`: gói tình huống theo nghề (giọng đọc: `audio/c111.json` đến `c133.json`)
 - `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
@@ -39,11 +40,11 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `cards.js`, `quiz.js`, `jobs.js`, `sounds.js`, `videos.js`, `clips.js`, `stress.js`, `pitch.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `cards.js`, `people.js`, `quiz.js`, `jobs.js`, `sounds.js`, `videos.js`, `clips.js`, `stress.js`, `pitch.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
-Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Phông Be Vietnam Pro, Source Serif 4 và Caveat (SIL OFL). Tranh `img/tranh-*.webp` tự vẽ bằng mã, không lấy từ tác phẩm nào. Bộ nghe: [NVIDIA Conformer-CTC Small](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) (CC BY 4.0), bản ONNX int8 của [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), chạy bằng [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT; đã hạ mức bộ nhớ tối đa để hợp với iPhone). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Ảnh chào và bìa chia sẻ (`img/chao.webp`, `img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên. Nội dung bài học biên soạn riêng cho app.
+Giọng đọc tạo bằng [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Giọng Anh, Úc, Ấn Độ, Scotland, Ireland, Nam Phi, New Zealand tạo bằng [Piper en_GB-vctk-medium](https://huggingface.co/rhasspy/piper-voices), huấn luyện từ bộ [VCTK](https://datashare.ed.ac.uk/handle/10283/3443) của Đại học Edinburgh (CC BY 4.0); tiếng quán ghép từ chính các giọng này. Phông Be Vietnam Pro, Source Serif 4 và Caveat (SIL OFL). Tranh `img/tranh-*.webp` tự vẽ bằng mã, không lấy từ tác phẩm nào. Bộ nghe: [NVIDIA Conformer-CTC Small](https://huggingface.co/nvidia/stt_en_conformer_ctc_small) (CC BY 4.0), bản ONNX int8 của [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), chạy bằng [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT; đã hạ mức bộ nhớ tối đa để hợp với iPhone). Hình 3D trong `img/` từ [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (MIT). Ảnh chào và bìa chia sẻ (`img/chao.webp`, `img/bia.jpg`): tạo bằng Canva, bản gốc nằm trong tài khoản Canva của giáo viên. Nội dung bài học biên soạn riêng cho app.
 
 © Ms. Ngọc Huyền
 
