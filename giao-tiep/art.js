@@ -45,4 +45,4 @@ const VOICE="mmmmmmmmmmmmmmfmffffffffffffmmmmfmffmmmmmmmmmmmmmmmmffffmmmmffff";
 const partner=(a,b)=>{const g=VOICE[(a-1)*4+b-1];if(!g||GEN[a-1]===g)return a-1;const o=[...GEN].map((x,i)=>x===g?i:-1).filter(i=>i>=0);return o[(a*3+b)%o.length]};
 /* 5 gương mặt cho mức tự tin */
 const mood=i=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><g fill="${INK}"><circle cx="13.500" cy="16.500" r="2.400"/><circle cx="26.500" cy="16.500" r="2.400"/></g>${i===4?`<path d="M11 23H29Q28 32 20 32T11 23Z" fill="#7a1f2b"/>`:`<path d="M12.500 ${[29,27,26,24.5][i]}Q20 ${[22,24.5,26,31][i]} 27.500 ${[29,27,26,24.5][i]}" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/>`}</svg>`;
-return{DEFS,bust,scene,paint,partner,mood,em,icon,STAMP}})();
+return{DEFS,GEN,bust,scene,paint,partner,mood,em,icon,STAMP}})();

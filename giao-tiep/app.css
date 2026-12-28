@@ -304,3 +304,10 @@ nav{background:light-dark(#fbf8f2,#16233c);border-top:1.5px solid var(--rim);box
 @media(prefers-reduced-motion:no-preference){.ses .main>*{animation:up .32s ease-out both}.ses .main>:nth-child(2){animation-delay:.05s}.ses .main>:nth-child(n+3){animation-delay:.1s}@keyframes up{from{opacity:0;translate:0 12px}}
 .opts .ok{animation:pop .38s ease-out}@keyframes pop{45%{scale:1.04}}.opts .no{animation:nope .34s}@keyframes nope{25%{translate:-6px}60%{translate:5px}}
 .ses .big.peek>.bust{animation:hop .6s .25s ease-out both}@keyframes hop{from{translate:0 34px;opacity:0}60%{translate:0 -8px}}.hub button,.dks button,.wide.q{transition:scale .15s}.hub button:active,.dks button:active,.wide.q:active{scale:.97}}
+
+/* v26: hội thoại có hình người nói ở từng lượt */
+.tr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start}.tr.mine{grid-template-columns:minmax(0,1fr) 54px}.tr.mine .av{order:2}.tb{display:grid;gap:5px;min-width:0}.tr .nm{font-size:14px;color:var(--dim);padding:0 4px}.tr.mine .nm{text-align:right}
+.av{margin-top:6px}.av .bust{display:block;width:54px;height:54px;border-radius:50%;background:light-dark(#f7dfa3,#5a4a22);border:3px solid var(--card);box-shadow:var(--up)}.tr.mine .av .bust{background:light-dark(#bcd6ee,#27507c)}.tr.spk .bust{border-color:var(--lt)}
+.tr .ln{width:100%;font-size:18px;border-radius:6px 20px 20px 20px;padding:12px 15px}.tr .ln.me{border-radius:20px 6px 20px 20px;background:light-dark(#dbe9f6,#1d3a5f)}.tr .ln small{font-size:15px;line-height:1.45}.tr .ln.on{border-color:var(--lt);box-shadow:0 0 0 2px var(--lt),var(--up)}
+.talkrows{gap:0}.luot{display:grid;gap:14px;padding:0 0 20px;margin-bottom:20px;border-bottom:1.5px dashed var(--rule)}
+.wl{border-radius:16px;background:var(--soft);padding:9px 14px 10px;font-size:15px;line-height:1.35}.wl p{margin:0 0 3px;font-size:13px;color:var(--dim)}.wl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:4px 0}.wl span{color:var(--dim)}
