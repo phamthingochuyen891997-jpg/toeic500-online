@@ -28,6 +28,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `clips.js`: mốc giờ các đoạn để nhại theo trong video. Video chưa có mốc thì người học tự chọn câu.
 - `stress.js`, `pitch.js`: bài trọng âm, ngữ điệu và phần đo cao độ giọng, đếm âm tiết cho mức nói theo tháng, đều tính trong máy (giọng đọc: `audio/st.json`, `audio/nd.json`)
 - `fix.js`: luật sửa lỗi hay gặp và lời nhận xét sau khi nói. Thêm luật mới thì thử lại trên toàn bộ câu mẫu, không được báo nhầm câu nào.
+- Câu đã sửa được giữ trong tiến độ (`er`, tối đa 40 câu) để luyện lại ở `#loi`; `quan-ly.html` gộp cả lớp thành mục Lớp cần gì
 - `asr.js`, `asr/`: bộ nghe chạy trong máy cho iPhone (tải một lần 61 MB khi người học bấm), giọng nói không rời khỏi máy
 - `art.js`: hình nhân vật và bối cảnh
 - `img/`: hình 3D, tên tệp là mã Unicode

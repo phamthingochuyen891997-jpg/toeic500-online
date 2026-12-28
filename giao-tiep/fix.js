@@ -80,7 +80,8 @@ function comment(txt,x,cmp){
   if(f)return{k:"sua",t:`${near.r>.3||hit||yn?"Hiểu được ý bạn rồi.":"Câu rõ rồi."} Sửa ${f.why.length>1?"hai chỗ":"một chỗ"} nhỏ là chuẩn.`,why:f.why,s:f.s};
   /* gần giống một câu mẫu nhưng rơi mất từ nhỏ */
   const extra=(tight.match(/\S+/g)||[]).length-near.w.filter(w=>w.ok).length,lost=near.r>=.6&&near.r<1&&extra<2?near.w.filter(w=>!w.ok&&!w.got&&!w.free&&/^(?:a|an|the|is|are|am|to|for|of|at|on|in|im|its|id|could|can|would|do|does|you|i|it|with)$/.test(w.w)):[];
-  if(lost.length)return{k:"sua",t:"Gần trọn câu rồi, chỉ thiếu từ nhỏ.",why:[[lost.map(w=>w.t.replace(/[.,!?]+$/,"")).join(", "),"Máy chưa nghe thấy từ này. Nếu bạn có nói thì lần tới bật rõ hơn."]],s:x.S[z],z,lost:true};
+  /* thiếu cả ý (ví dụ bỏ “No, I don't”) là cách nói ngắn, không phải rơi từ */
+  if(lost.length&&lost.length===near.w.filter(w=>!w.ok&&!w.free).length)return{k:"sua",t:"Gần trọn câu rồi, chỉ thiếu từ nhỏ.",why:[[lost.map(w=>w.t.replace(/[.,!?]+$/,"")).join(", "),"Máy chưa nghe thấy từ này. Nếu bạn có nói thì lần tới bật rõ hơn."]],s:x.S[z],z,lost:true};
   if(near.r>=.95)return{k:"tot",...near.r===1?{as:x.S[z]}:{},t:"Khớp câu mẫu, nói rõ. Lần tới thử đổi một chi tiết thành chuyện của bạn.",s:x.S[1-z],z:1-z};
   if(p)return{k:"sua",t:`Rõ ý rồi.${good} Nói mềm hơn một chút sẽ hay hơn.`,why:p.why,s:p.s};
   if(!hit&&!yn&&near.r<.4)return{k:"lac",t:`App chưa thấy từ nào gắn với ý “${x.hint}”. Có thể câu lạc ý, hoặc máy nghe nhầm.`,s:x.S[z],z};

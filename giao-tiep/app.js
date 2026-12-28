@@ -17,7 +17,7 @@ const get=id=>{const[a,b]=id.split("-").map(Number);return{u:DATA[a-1],a,b,l:DAT
 const tint=a=>root.style.setProperty("--c",UC[(a||1)-1]);
 
 /* ---------- Tiến độ ---------- */
-const fresh=()=>({v:1,done:{},days:[],srs:{},m:{},said:0,rv:0,c:{},fx:0,q:{},wk:{},start:1,why:"",nick:"",set:{},my:{},vq:{},pr:{h:[],g:{}},pw:{},nh:{},td:{},mn:[],fb:{},t:0});
+const fresh=()=>({v:1,done:{},days:[],srs:{},m:{},said:0,rv:0,c:{},fx:0,q:{},wk:{},start:1,why:"",nick:"",set:{},my:{},vq:{},pr:{h:[],g:{}},pw:{},nh:{},td:{},mn:[],fb:{},er:{},t:0});
 let me=ls.g("gt:me"),S=null;
 const key=()=>"gt:s:"+(me?me.mail:"khach");
 const max=(a,b)=>Math.max(a||0,b||0);
@@ -35,7 +35,7 @@ function join(a,b){
   for(const f of["nh","td"]){o[f]={...b[f]};for(const k in a[f])o[f][k]=max(a[f][k],(b[f]||{})[k])}
   /* phát âm: lịch sử điểm gộp theo thời điểm, nhóm âm và từ hay sai lấy bản mới hơn (số cuối là thời điểm) */
   const newer=(x={},y={})=>{const z={...y};for(const k in x)z[k]=z[k]&&z[k].at(-1)>x[k].at(-1)?z[k]:x[k];return z};
-  o.pr={h:[...new Map([...(a.pr?.h||[]),...(b.pr?.h||[])].map(x=>[x.at(-1),x])).values()].sort((x,y)=>x.at(-1)-y.at(-1)).slice(-30),g:newer(a.pr?.g,b.pr?.g)};o.pw=newer(a.pw,b.pw);
+  o.pr={h:[...new Map([...(a.pr?.h||[]),...(b.pr?.h||[])].map(x=>[x.at(-1),x])).values()].sort((x,y)=>x.at(-1)-y.at(-1)).slice(-30),g:newer(a.pr?.g,b.pr?.g)};o.pw=newer(a.pw,b.pw);o.er=newer(a.er,b.er);
   /* mức nói theo tháng: [ngày, giây có nói, từ mỗi phút, lần ngừng, từ liền mạch, mức, chặng, thời điểm]. Lời góp ý của cô: {lúc gửi: [tên bài, lời góp ý, lúc góp ý, đã xem]} */
   o.mn=[...new Map([...(a.mn||[]),...(b.mn||[])].map(x=>[x.at(-1),x])).values()].sort((x,y)=>x.at(-1)-y.at(-1)).slice(-60);
   o.fb={...b.fb};for(const k in a.fb){const y=o.fb[k];o.fb[k]=y&&(y[2]>a.fb[k][2]||y[2]===a.fb[k][2]&&y[3])?y:a.fb[k]}for(const k of Object.keys(o.fb).sort((x,y)=>y-x).slice(20))delete o.fb[k];
@@ -184,6 +184,10 @@ function weak(s){
   for(const x of s.w){if(x.free||!x.w)continue;const k=x.t.toLowerCase().replace(/’/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,""),o=S.pw[k];if(!k)continue;
     if(x.ok){slip.delete(k);if(o?.[0])S.pw[k]=[o[0]-1,o[1],Date.now()]}else{slip.add(k);S.pw[k]=[Math.min(5,(o?.[0]||0)+1),x.got||"",Date.now()]}}
   const K=Object.keys(S.pw);if(K.length>120)K.sort((a,b)=>S.pw[a][2]-S.pw[b][2]).slice(0,K.length-120).forEach(k=>delete S.pw[k]);save()}
+/* câu đã được sửa: {câu đúng: [câu đã nói, giải thích, số lần nói lại đúng, thời điểm]}. Đúng hai lần thì coi như thuộc; người học bỏ câu thì ghi 9 */
+const errList=()=>Object.entries(S.er).filter(x=>x[1][2]<2).sort((a,b)=>b[1][3]-a[1][3]);
+function errAdd(said,r){if(r.k!=="sua"||r.lost||!r.why?.length)return;const o=S.er[r.s];if(o?.[2]===9)return;S.er[r.s]=[said.slice(0,160),r.why.map(x=>x[1]).join(" ").slice(0,220),0,Date.now()];
+  const K=Object.keys(S.er);if(K.length>40)K.sort((x,y)=>S.er[x][3]-S.er[y][3]).slice(0,K.length-40).forEach(k=>delete S.er[k]);save()}
 const weakList=()=>Object.entries(S.pw).filter(x=>x[1][0]>0).sort((a,b)=>b[1][0]-a[1][0]||b[1][2]-a[1][2]);
 let live=null;const cut=()=>{const l=live;live=null;l?.()};
 async function record(onStop){
@@ -352,6 +356,7 @@ function review(){
   <div class="card" style="--c:${UC[tk-1]}"><div class="stage">${ART.scene(tk)}<p class="say" lang="en">Hey, let's talk!</p></div><div class="hero"><p>Trò chuyện thật, khoảng 2 phút</p><h2>${esc(CALLS[tk-1].w)}</h2><p>${esc(CALLS[tk-1].s)}</p><button class="go" data-go="noi-${tk}">Bắt đầu nói</button></div></div>
   <div class="two"><button data-go="phanxa" style="--c:#5b46c9"><i>${em("26a1")}</i>Phản xạ 6 giây<small>Nghe một câu, đáp lại thật nhanh</small></button><button ${d.length?'data-go="onbai"':nn?'data-go="on-moi"':"disabled"} style="--c:#08756b"><i>${em("1f9e0")}</i>${d.length?`Ôn ${Math.min(12,d.length)} câu và từ`:nn?`Ôn ${nn} câu vừa học`:"Ôn câu cũ"}<small>${d.length?"Nhìn tiếng Việt, bật ra tiếng Anh":nn?"Nhớ lại ngay cho chắc":near?`Lượt tới: ${near.split("-").reverse().slice(0,2).join("/")}`:"Học xong một bài là có câu để ôn"}</small></button></div>
   <section class="grp"><h2>Nói nhiều hơn</h2>
+  ${errList().length?`<button class="wide q" data-go="loi"><i>${em("1f4dd")}</i><span>Luyện lại câu đã sửa<small>${errList().length} câu bạn từng nói chưa chuẩn</small></span></button>`:""}
   <button class="wide q" data-go="viec"><i>${em("1f4bc")}</i><span>Tình huống theo nghề<small>${JOBS.map(g=>g.t.toLowerCase()).join("; ").replace(/^./,x=>x.toUpperCase())}</small></span></button>
   <button class="wide q" data-go="so"><i>${em("1f4d4")}</i><span>Sổ của tôi<small>${MY.filter((_,i)=>mySay(i)).length}/${MY.length} câu về bạn, ${Object.keys(S.srs).filter(k=>k[0]==="w"&&kept(k)).length} từ đã lưu</small></span></button>
   <button class="wide q" data-go="nghe"><i>${em("1f3a7")}</i><span>Nghe và nhại theo<small>Tự chạy, hợp lúc đi bộ hay nấu ăn</small></span></button>
@@ -574,7 +579,7 @@ function talk(a){
     const next=()=>{if(over)return;over=true;cut();hush();i++;i<C.l.length?turn():bye()};
     const idle=()=>{b.classList.remove("live");b.innerHTML=ic("mic")},on=(t,keep)=>{b.classList.add("live");b.innerHTML=ic("stop");msg.textContent=t;if(!keep)out.textContent=""};
     /* nói xong thì dừng lại nhận xét: máy nghe được gì, chỗ cần sửa, câu nên nói lại */
-    const got=bl=>{S.said++;save();const r=L.fb=L.txt?comment(L.txt,{q,hint,S:[sa,sb],wd:WD[i]},score):null;L.n=(L.n||0)+1;
+    const got=bl=>{S.said++;save();const r=L.fb=L.txt?comment(L.txt,{q,hint,S:[sa,sb],wd:WD[i]},score):null;if(r)errAdd(tidy(L.txt),r);L.n=(L.n||0)+1;
       const own=L.url?`<audio controls src="${L.url}"></audio>`:"",v=r&&r.z!=null?VI[i][r.z]:"",k=r&&(r.k==="tot"?"Cách nói khác để học thêm":"Nên nói lại");
       page.classList.add("rv");$(".fb",m)?.remove();$(".mic",m).insertAdjacentHTML("beforebegin",`<section class="fb ${r?r.k:""}" aria-live="polite">${r?`<div class="ln me" lang="en">${esc(r.as||tidy(L.txt))}<small lang="vi">Máy nghe bạn nói</small></div>${own}<div class="vd"><h3>${{tot:"Tốt lắm!",sua:"Gần chuẩn rồi",ngan:"Thêm chút nữa nhé",lac:"Xem lại ý này"}[r.k]}</h3><p>${esc(r.t)}</p>${r.why?`<ul>${r.why.map(([w,x])=>`<li>${w?`<b lang="en">${esc(w)}</b>: `:""}${esc(x)}</li>`).join("")}</ul>`:""}</div><h3>${k}</h3>${r.z!=null?model([r.s,v],f,"ab"[r.z]+i):`<button class="mdl" data-say="${esc(r.s)}">${ic("play")}<span><b lang="en">${esc(r.s)}</b><small>Câu của bạn sau khi sửa</small></span></button>`}<p class="dim">Máy nghe có thể nhầm. Câu trên khác điều bạn nói thì bấm Nói lại, nói chậm và rõ hơn.</p>`:`<h3>Nghe lại rồi so với mẫu</h3>${own}<div class="smp">${model([sa,VI[i][0]],f,"a"+i)}${model([sb,VI[i][1]],f,"b"+i)}</div>${ASR.on()?'<p class="dim">Lần này máy chưa nghe ra chữ. Bấm Nói lại, nói gần máy hơn nhé.</p>':'<div class="er2"></div>'}`}</section>`);
       if(!r&&needEars())ears($(".er2",m),async()=>{const t=bl&&await written(bl);if(t&&here()&&!over&&L.url){L.txt=t;S.said--;got(bl)}});
@@ -864,6 +869,15 @@ function weakDrill(){
   const L=weakList().slice(0,8).map(x=>x[0]),old=won(),said0=S.said;let good=0;tint(6);if(!L.length){go("giong");return}
   session(L.map((w,i)=>(m,f,next)=>{const d=look(w);let done=false;sayStep(m,f,next,{head:`<p class="tag">Từ ${i+1}/${L.length}${S.pw[w]?.[1]?`, lần trước máy nghe thành “${esc(S.pw[w][1])}”`:""}</p>`,text:w,vi:d?d[1]:"",cb:s=>{if(s.r>=.7&&!done){done=true;good++;if(s.self){S.pw[w]=[Math.max(0,S.pw[w][0]-1),S.pw[w][1],Date.now()];save()}}}});word(w)}),
     {back:"giong",end(){mark("t");finish(old,L.length+(S.said-said0),{redo:"giong-tu",t:"Luyện từ hay bị nghe nhầm",can:`${good} trên ${L.length} từ đã rõ`,n:S.said-said0,a:6,extra:'<button data-go="giong">Bảng phát âm của tôi</button>'})}})}
+/* luyện lại câu đã sửa: nhìn câu cũ và lý do, tự nói câu đúng, rồi mới xem đáp án */
+function fixDrill(){
+  const L=errList().slice(0,6),old=won(),said0=S.said;let good=0;tint(1);if(!L.length){go("on");return}
+  session(L.map(([s,[was,why]],i)=>(m,f,next)=>{let open=false,did1=false;
+    m.innerHTML=`<p class="tag">Câu ${i+1}/${L.length}</p><h2>Nói lại câu này cho chuẩn</h2><div class="ln" lang="en">${esc(was)}<small lang="vi">Lần trước bạn nói</small></div><div class="note"><p>${esc(why)}</p></div><div id="an"></div><button class="txt" id="bo">Máy nghe nhầm, bỏ câu này</button><div></div>`;
+    const show=()=>{if(open)return;open=true;$("#an").innerHTML=`<button class="mdl" data-say="${esc(s)}">${ic("play")}<span><b lang="en">${esc(s)}</b><small>Câu chuẩn, bấm để nghe</small></span></button>`;btn(f,"Tiếp tục",next)};
+    $("#bo").onclick=()=>{S.er[s]=[was,why,9,Date.now()];save();next()};
+    mic(m.lastChild,s,show,true,x=>{if(did1)return;if(x&&x.r>=.85&&!open){did1=true;good++;S.er[s]=[was,why,(S.er[s]?.[2]||0)+1,Date.now()];save();show()}else if(!x)show()});btn(f,"Xem câu chuẩn",show)}),
+    {back:"on",end(){mark("t");finish(old,L.length*2+(S.said-said0),{redo:errList().length?"loi":"on",t:"Luyện lại câu đã sửa",can:`${good} trên ${L.length} câu tự nói lại đúng`,n:S.said-said0,a:1})}})}
 function videos(a){
   const top=`<button class="txt" data-go="${a?route.from||"hoc":"on"}" style="justify-self:start">Quay lại</button>`;
   tab(a&&route.from!=="on"?"hoc":"on",a?`<div class="wrap stack"><div class="g">${top}<h1>Video luyện thêm</h1><p class="dim">Chặng ${a}: ${esc(DATA[a-1].t)}. Mỗi bài trong chặng có một video cùng chủ đề.</p></div><div class="note"><h3>Cách xem để nói được</h3><ol><li>Xem hết một lần, chỉ cần hiểu ý chính.</li><li>Xem lại, dừng sau mỗi câu và nói theo.</li><li>Chọn một câu bạn thích, đổi thành câu về bạn rồi nói to ba lần.</li></ol></div><div class="vids">${[0,1,2,3].map(j=>vcard(a,j)).join("")}</div>${a<VIDEO.length?`<button data-go="video-${a+1}">Video chặng ${a+1}: ${esc(DATA[a].t)}</button>`:""}<p class="dim">Video thuộc về các kênh trên YouTube. Nếu video nào không mở được, bạn báo giáo viên để đổi video khác nhé.</p></div>`
@@ -883,7 +897,7 @@ function route(){
   const sd=/^giong-(\d)$/.exec(h);if(sd&&SOUNDS[sd[1]-1]){soundDrill(sd[1]-1);return}
   const v=/^video-(\d+)$/.exec(h);if(v&&VIDEO[v[1]-1]){videos(+v[1]);scrollTo(0,0);return}
   const b=/^so-(\d+)$/.exec(h);if(b&&MY[b[1]]){compose(+b[1]);return}
-  ({mucnoi:level,gopy:notes,giong:sounds,nhip:rhythm,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),"on-moi":()=>drill("new"),cuu:rescue,toi:mine}[h]||home)();
+  ({loi:fixDrill,mucnoi:level,gopy:notes,giong:sounds,nhip:rhythm,viec:jobs,on:review,phanxa:reflex,nghe:radio,onbai:drill,so:book,video:()=>videos(0),"so-luyen":()=>drill(true),"on-moi":()=>drill("new"),cuu:rescue,toi:mine}[h]||home)();
   if(h==="hoc"&&route.at){scrollTo(0,route.at)}else scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest(".nd,.vb");if(b){route.at=scrollY;route.open=+b.closest(".unit").id.slice(1)}},true);
 addEventListener("hashchange",route);addEventListener("online",()=>me&&sync());
