@@ -311,3 +311,6 @@ nav{background:light-dark(#fbf8f2,#16233c);border-top:1.5px solid var(--rim);box
 .tr .ln{width:100%;font-size:18px;border-radius:6px 20px 20px 20px;padding:12px 15px}.tr .ln.me{border-radius:20px 6px 20px 20px;background:light-dark(#dbe9f6,#1d3a5f)}.tr .ln small{font-size:15px;line-height:1.45}.tr .ln.on{border-color:var(--lt);box-shadow:0 0 0 2px var(--lt),var(--up)}
 .talkrows{gap:0}.luot{display:grid;gap:14px;padding:0 0 20px;margin-bottom:20px;border-bottom:1.5px dashed var(--rule)}
 .wl{border-radius:16px;background:var(--soft);padding:9px 14px 10px;font-size:15px;line-height:1.35}.wl p{margin:0 0 3px;font-size:13px;color:var(--dim)}.wl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:4px 0}.wl span{color:var(--dim)}
+
+/* bản 28: gợi ý dựng từ câu của người học */
+.fb .mdl.own{background:var(--okb)}.mo2{display:grid;gap:4px}.mo2 p{margin:0}.fb .acc{border-bottom:0}.fb .txt{justify-self:start}

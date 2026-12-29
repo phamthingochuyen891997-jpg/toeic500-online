@@ -16,6 +16,7 @@ const GRAM=(()=>{
   R("i(?:'m| am) not (understand|know|want|have|like|think|remember|agree)\\b",(_,v)=>"I don't "+v,"Phủ định của động từ thường dùng “don't”."),
   R("i (?:not|no) (understand|know|want|have|like|think|need|remember|eat|drink|agree)\\b",(_,v)=>"I don't "+v,"Phủ định của động từ thường dùng “don't”."),
   R("(?<!\\bam )i (allergic|busy|tired|hungry|thirsty|sorry|interested|worried|ready|late|sick|happy|excited|nervous|free|from|here|sure|afraid|looking|staying|working|calling|going|waiting|traveling)\\b",(_,w)=>"I'm "+w,"Thiếu “am”: tiếng Việt bỏ được, tiếng Anh thì phải có."),
+  [/^((?:hi|hello)?,? ?)my name (?!is\b|was\b)(?=[a-z])/i,(_,h)=>h+"my name is ","Thiếu “is”: tiếng Việt bỏ được, tiếng Anh thì phải có."],
   R("i has\\b","I have","“I” đi với “have”."),R("(we|they|you) (has)\\b",(_,a)=>a+" have","“We, they, you” đi với “have”."),
   R("(he|she|it) (?:don't|do not)\\b",(_,a)=>a+" doesn't","“He, she, it” đi với “doesn't”."),
   R("(we|they|you) was\\b",(_,a)=>a+" were","“We, they, you” đi với “were”."),
@@ -68,22 +69,41 @@ function fixes(t){
 /* câu đúng ngữ pháp nhưng nghe cộc: cách nói lịch sự hơn */
 const SOFT=[[/^(?:yes,? |ok,? |okay,? |hi,? |hello,? )?i want (?=an? |some |the |two |three |one |to (?:order|book|buy|change|return|pay|cancel|rent|check|see|have|try)\b)/i,"I'd like ","“I want” nghe hơi cộc khi nhờ hoặc gọi món. “I'd like” lịch sự hơn."],[/^(?:please )?give me /i,"Could I have ","“Give me” nghe như ra lệnh. “Could I have” lịch sự hơn."],[/^(?:please )?(?=(?:help|tell|show|repeat|check|call|send|bring|speak)\b)/i,"Could you ","Câu bắt đầu bằng động từ nghe như ra lệnh. Thêm “Could you” cho lịch sự."]];
 function soften(t){const s=tidy(t);if(/\?$/.test(s))return null;for(const[re,to,ex]of SOFT)if(re.test(s))return{s:tidy(s.replace(re,to))+(to.startsWith("Could")?"?":""),why:[["",ex]]};return null}
-/* nhận xét một câu trả lời. x: {q câu hỏi, hint ý cần nói, S:[mẫu 1, mẫu 2], wd:"từ=nghĩa|…"}; cmp(mẫu,câu) là hàm score trong app.js.
-   Trả về {k:"tot"|"ngan"|"sua"|"lac", t: lời nhận xét, why: [[phần sai, giải thích]], s: câu nên nói, z: số thứ tự câu mẫu nếu s là câu mẫu} */
+/* một ý để nói dài thêm, chọn theo chính câu người học vừa nói: [câu hỏi gợi ý, phần nối tiếp]. Không hợp thì trả về null */
+const WHY=/\b(?:because|cause|since|so that)\b/i,MORE=[
+  [/\b(?:you should|you can try|i recommend|i suggest)\b/i,"Vì sao bạn gợi ý vậy?","because it's …",WHY],
+  [/\b(?:i|we) (?:\w+ )?(?:went|visited|watched|met|ate|cooked|played|stayed)\b|\b(?:yesterday|last (?:night|week|weekend|month|year))\b/i,"Lúc đó bạn thấy sao?","It was …",/\bit was\b/i],
+  [/\b(?:i'm|i am|i come) from\b|\bi (?:live|grew up|was born) in\b/i,"Nơi đó thế nào?","It's a … place.",/\bit's\b|\bit is\b/i],
+  [/\bi (?:\w+ )?(?:work|study)\b|\bi'm (?:a|an) (?:\w+ )?(?:student|teacher|nurse|doctor|engineer|accountant|designer|developer|driver|manager)\b/i,"Bạn thích điều gì ở đó?","I like it because …",/\b(?:like|love|enjoy)\b/i],
+  [/\bi (?:really |also |just )?(?:like|love|enjoy|prefer|hate|don't like)\b|\bi (?:feel|can't|cannot)\b|\bi'm (?:so |very |really |a bit )?(?:tired|happy|sad|worried|nervous|excited|busy)\b/i,"Vì sao vậy?","because …",WHY],
+  [/\bi (?:usually|often|always|sometimes)\b/i,"Bạn làm việc đó với ai?","with …",/\bwith\b|\balone\b/i]];
+function more(s){
+  if(/\?$|^(?:what|where|when|who|which|why|how|can|could|do|does|did|is|are|would|will|may)\b/i.test(s))return null;
+  const m=MORE.find(([re,,,no])=>re.test(s)&&!no.test(s));if(!m)return null;
+  const b=s.replace(/[.!, ]+$/,"");return[m[1],/^[A-Z]/.test(m[2])?`${b}. ${m[2]}`:`${b} ${m[2]}`]}
+/* thêm từ nhỏ còn thiếu vào chính câu người học, giữ nguyên tên, số và mọi từ họ đã nói. c: kết quả của score trong app.js */
+function patch(txt,c){
+  const H=txt.trim().split(/\s+/),out=[];if(H.length!==c.n)return null;let j=0;
+  for(const w of c.w){if(w.ok){out.push(...H.slice(j,w.at+1));j=w.at+1}else if(!w.free){const t=w.t.replace(/[.,!?]+$/,"");out.push(/^I\b/.test(t)?t:t.toLowerCase())}}
+  return tidy([...out,...H.slice(j)].join(" "))}
+/* nhận xét một câu trả lời. Câu gợi ý luôn là câu của chính người học (đã sửa lỗi nếu có), không bao giờ thay bằng câu mẫu; trả lời khác mẫu không phải là sai.
+   x: {hint ý gợi ý, v nghĩa câu hỏi, S:[mẫu 1, mẫu 2], wd:"từ=nghĩa|…", q câu hỏi}; cmp(mẫu,câu) là hàm score trong app.js. Câu mẫu chỉ dùng để dò từ rơi.
+   Trả về {k:"tot"|"ngan"|"sua"|"rieng", t: lời nhận xét, why: [[phần sai, giải thích]], s: câu của người học, soft: chỉ là lịch sự hơn, lost: máy chưa nghe thấy, m: ý nói thêm} */
 const LITTLE=new Set("a an the is am are was were be been do does did have has had to of in on at for from with and or but so my your me us that this it its i im you he she we they there not no yes please can could would will just very really okay ok well oh um uh hi hello what how when where who why some any if then than as by about up out id ill ive dont doesnt didnt thats theres like go get want need think know good".split(" "));
 function comment(txt,x,cmp){
   const W=txt.toLowerCase().replace(/[’']/g,"").match(/[a-z0-9]+/g)||[],stem=w=>w.length>4?w.replace(/(?:ing|ed|es|s)$/,""):w.length>3?w.replace(/s$/,""):w,said=new Set(W.map(stem));
-  const tight=txt.replace(/\b(it|he|she|that|there|what|where) is\b/gi,"$1's").replace(/\bi am\b/gi,"I'm").replace(/\bi (?:would)\b/gi,"I'd").replace(/\bi will\b/gi,"I'll"),C=x.S.map(s=>{const a=cmp(s,txt),b=cmp(s,tight);return b.r>a.r?b:a}),z=C[1].r>C[0].r?1:0,near=C[z],use=x.wd.split("|").map(p=>p.split("=")[0]).filter(e=>{const k=(e.toLowerCase().replace(/[’']/g,"").match(/[a-z0-9]+/g)||[]).filter(w=>!LITTLE.has(w)).map(stem);return k.length&&k.every(w=>said.has(w))});
+  const tight=txt.replace(/\b(it|he|she|that|there|what|where) is\b/gi,"$1's").replace(/\bi am\b/gi,"I'm").replace(/\bi (?:would)\b/gi,"I'd").replace(/\bi will\b/gi,"I'll"),cmpT=x.S.map(s=>cmp(s,tight)),C=x.S.map((s,i)=>{const a=cmp(s,txt);return cmpT[i].r>a.r?cmpT[i]:a}),z=C[1].r>C[0].r?1:0,near=C[z],heard=near===cmpT[z]?tight:txt,use=x.wd.split("|").map(p=>p.split("=")[0]).filter(e=>{const k=(e.toLowerCase().replace(/[’']/g,"").match(/[a-z0-9]+/g)||[]).filter(w=>!LITTLE.has(w)).map(stem);return k.length&&k.every(w=>said.has(w))});
   const key=new Set([x.q,...x.S,x.wd.replace(/=[^|]*/g," ")].join(" ").toLowerCase().replace(/[’']/g,"").match(/[a-z0-9]+/g).filter(w=>!LITTLE.has(w)).map(stem)),hit=[...said].some(w=>key.has(w)),yn=/^(?:yes|yeah|yep|no|sure|of course|okay|ok|not|im sorry|sorry|thank|thanks)\b/.test(W.join(" "));
   const f=fixes(txt),p=soften(f?f.s:txt),good=use.length?` Bạn dùng được: ${use.slice(0,3).map(e=>`“${e}”`).join(", ")}.`:"";
   if(f&&p&&f.why.length<2){f.why.push(["",p.why[0][1]]);f.s=p.s}
-  if(f)return{k:"sua",t:`${near.r>.3||hit||yn?"Hiểu được ý bạn rồi.":"Câu rõ rồi."} Sửa ${f.why.length>1?"hai chỗ":"một chỗ"} nhỏ là chuẩn.`,why:f.why,s:f.s};
+  if(f)return{k:"sua",t:`${near.r>.3||hit||yn?"Hiểu được ý bạn rồi.":"Câu rõ rồi."} Giữ nguyên ý, chỉ sửa ${f.why.length>1?"hai chỗ":"một chỗ"} nhỏ.`,why:f.why,s:f.s,m:more(f.s)};
+  const s=tidy(txt),m=more(s);
   /* gần giống một câu mẫu nhưng rơi mất từ nhỏ */
   const extra=(tight.match(/\S+/g)||[]).length-near.w.filter(w=>w.ok).length,lost=near.r>=.6&&near.r<1&&extra<2?near.w.filter(w=>!w.ok&&!w.got&&!w.free&&/^(?:a|an|the|is|are|am|to|for|of|at|on|in|im|its|id|could|can|would|do|does|you|i|it|with)$/.test(w.w)):[];
   /* thiếu cả ý (ví dụ bỏ “No, I don't”) là cách nói ngắn, không phải rơi từ */
-  if(lost.length&&lost.length===near.w.filter(w=>!w.ok&&!w.free).length)return{k:"sua",t:"Gần trọn câu rồi, chỉ thiếu từ nhỏ.",why:[[lost.map(w=>w.t.replace(/[.,!?]+$/,"")).join(", "),"Máy chưa nghe thấy từ này. Nếu bạn có nói thì lần tới bật rõ hơn."]],s:x.S[z],z,lost:true};
-  if(near.r>=.95)return{k:"tot",...near.r===1?{as:x.S[z]}:{},t:"Khớp câu mẫu, nói rõ. Lần tới thử đổi một chi tiết thành chuyện của bạn.",s:x.S[1-z],z:1-z};
-  if(p)return{k:"sua",t:`Rõ ý rồi.${good} Nói mềm hơn một chút sẽ hay hơn.`,why:p.why,s:p.s};
-  if(!hit&&!yn&&near.r<.4)return{k:"lac",t:`App chưa thấy từ nào gắn với ý “${x.hint}”. Có thể câu lạc ý, hoặc máy nghe nhầm.`,s:x.S[z],z};
-  if(W.length<4)return{k:"ngan",t:`Trả lời được rồi nhưng còn ngắn.${good} Thêm một chi tiết để câu tự nhiên hơn.`,s:x.S[z],z};
-  return{k:"tot",t:`Đúng ý, câu đủ rõ.${good}`,s:x.S[near.r>=.6?1-z:z],z:near.r>=.6?1-z:z}}
+  if(lost.length&&lost.length===near.w.filter(w=>!w.ok&&!w.free).length){const n=patch(heard,near);if(n)return{k:"sua",t:"Rõ ý rồi, có thể chỉ thiếu từ nhỏ.",why:[[lost.map(w=>w.t.replace(/[.,!?]+$/,"")).join(", "),"Máy chưa nghe thấy từ này. Nếu bạn có nói thì lần tới bật rõ hơn."]],s:n,lost:true,m:more(n)}}
+  if(p)return{k:"sua",soft:true,t:`Câu đúng rồi.${good} Muốn lịch sự hơn thì đổi một chút.`,why:p.why,s:p.s};
+  if(near.w.every(w=>w.ok)&&extra<1)return{k:"tot",t:"Nói rõ, đủ câu. Lần tới thử thay bằng chuyện thật của bạn.",s:x.S[z]};
+  if(!hit&&!yn&&near.r<.4)return{k:"rieng",t:/\b(?:i|you|we|he|she|it|they|my|your|there|is|are|was|be|can|should|let's|please|thanks|thank|no|not|because|to|the|a|an)\b|'(?:m|s|re|d|ll|t)\b/i.test(txt)?"Khác câu mẫu vẫn được, cứ giữ ý của bạn. App chưa thấy lỗi nào trong câu này.":`App chưa hiểu câu này, có thể do máy nghe nhầm. Câu hỏi là “${x.v}”. Nếu đúng là điều bạn muốn nói thì cứ nói tiếp.`,s,m};
+  if(W.length<4&&!/\b(?:please|thanks|thank you)\b/i.test(txt))return{k:"ngan",t:`Trả lời được rồi.${good} Thêm một ý của riêng bạn, ví dụ vì sao, khi nào hoặc với ai, để câu chuyện dài hơn.`,s,m};
+  return{k:"tot",t:`Câu của bạn ổn, giữ nguyên được.${good}`,s,m}}
