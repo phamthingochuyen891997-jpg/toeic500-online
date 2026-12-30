@@ -50,6 +50,7 @@ body.gv .send{display:none}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.player{position:static}h1{font-size:22px}}
 .rsb{padding:6px 12px;font-size:.85em}.rsb.warn{background:#C0392B;color:#fff;border-color:#C0392B}
 #nbov{position:fixed;inset:0;z-index:9999;background:rgba(30,36,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}.nbx{background:#fff;border-radius:20px;padding:18px 20px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}.nbi{border:1.5px solid #E6E2CC;border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.55}.nbme{color:#B3261E;text-decoration:line-through}
+.qnote{display:block;width:100%;margin-top:8px;border:1.5px dashed #D3DBB4;border-radius:12px;background:#FFFEF7;padding:7px 10px;font:500 .92em/1.45 Arial,sans-serif;color:#2E3320;resize:vertical;min-height:2.4em}.qnote:focus{outline:none;border-style:solid;border-color:#5F7A3A;background:#fff}
 </style></head><body>
 <div class="wrap">
 <header><div><div class="k">TOEIC Online 500+ · Ms. Ngọc Huyền</div><h1>Part 4 · <em>Nghe & điền từ khoá</em></h1><div class="hint">YBM 2026 · Actual Test 2 · 3 bài nói · câu 71–79 · khởi động</div></div>
@@ -85,7 +86,7 @@ function render(){const T=D[ti],q=T.q,st=step[q]||1,chk=CH[q],kc=KC[q],a=A[q]||{
   ${st===1&&!chk?`<div class="ctl"><button class="btn" id="cd">⏱ 15 giây đọc trước câu hỏi</button><span class="cd" id="cdn"></span></div>`:""}
   ${T.img?`<img class="g" src="${T.img}" alt="Graphic">`:""}</div>`;
  let body="";
- if(st===1){body=T.qs.map((Q,j)=>{const ai=L.indexOf(T.ans[j]);return `<div class="q"><h4>${q+j}. ${esc(Q.t)}</h4>${Q.o.map((o,k)=>{let c="opt";if(chk){if(k===ai)c+=" ok";else if(k===a[j])c+=" no"}else if(a[j]===k)c+=" sel";return `<button class="${c}" data-o="${j}:${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`}).join("")}${chk?`<div class="ex">✅ <b>${T.ans[j]}</b> — ${esc(T.ex[j]||"")}</div>`:""}</div>`}).join("")+
+ if(st===1){body=T.qs.map((Q,j)=>{const ai=L.indexOf(T.ans[j]);return `<div class="q"><h4>${q+j}. ${esc(Q.t)}</h4>${Q.o.map((o,k)=>{let c="opt";if(chk){if(k===ai)c+=" ok";else if(k===a[j])c+=" no"}else if(a[j]===k)c+=" sel";return `<button class="${c}" data-o="${j}:${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`}).join("")}${chk?`<div class="ex">✅ <b>${T.ans[j]}</b> — ${esc(T.ex[j]||"")}</div>`:""}<textarea class="qnote" data-qn="${q+j}" rows="1" placeholder="📝 Ghi chú câu ${q+j}: từ mới, chỗ nghe hụt, mẹo…">${esc(ls.g("qn"+(q+j),""))}</textarea></div>`}).join("")+
   `<div class="ctl">${chk?`<button class="btn pri" data-step="2">Tiếp: ② Điền từ khoá ›</button>`:`<button class="btn pri big" id="chk">✔ Chấm câu hỏi</button>`}</div>`}
  if(st===2){let n=-1;const ks=keysOf(T);body=`<p class="hint" style="margin-top:0">Nghe lại bài nói và điền <b>từ / cụm từ còn thiếu</b>. Bấm ⏪ 5 giây để nghe lại đoạn vừa qua.</p><div class="ts">`+T.segs.map(s=>{if(typeof s==="string")return esc(s);n++;const k=s.k,v=kw[n]||"",w=Math.max(4,k.length+1);let cls="";if(kc)cls=good(v,k)?"ok":"no";const ph=HINT[q]?k[0]+"…":"";return `<input data-k="${n}" value="${esc(v)}" class="${cls}" style="width:${w*.62+1.2}em" placeholder="${esc(ph)}" ${kc?"readonly":""} autocomplete="off" autocapitalize="off" spellcheck="false">${kc&&cls==="no"?`<span class="fix">${esc(k)}</span>`:""}`}).join("")+`</div>
   <div class="ctl">${kc?`<b style="color:var(--pk)">Đúng ${ks.filter((k,j)=>good(kw[j],k)).length}/${ks.length} từ</b><button class="btn" id="kre">↺ Làm lại phần này</button><button class="btn pri" data-step="3">Tiếp: ③ Lời thoại ›</button>`:`<button class="btn" id="hint">💡 ${HINT[q]?"Ẩn":"Gợi ý"} chữ cái đầu</button><button class="btn pri big" id="kchk">✔ Chấm từ khoá</button>`}</div>`}
@@ -128,6 +129,7 @@ function showNB(){const W=wrongs();const o=document.createElement("div");o.id="n
  document.body.appendChild(o)}
 document.addEventListener("click",e=>{if(e.target.closest("#nb")){showNB();return}if(e.target.id==="nbov"||e.target.closest("#nbx")){const o=document.getElementById("nbov");if(o)o.remove();return}
  const c=e.target.closest("#nbc");if(c){const nm=(document.getElementById("nm")||{}).value||"";const t=`Sổ câu sai · Part 4 YBM 2026 (71–79)${nm?" · "+nm:""}\n`+wrongs().map(w=>w.k==="q"?`Câu ${w.n}: chọn ${w.me.split(".")[0]} → đúng ${w.ok.split(".")[0]}`:`Từ khoá: "${w.me}" → ${w.ok}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{c.textContent="✅ Đã copy"}).catch(()=>{})}});
+document.addEventListener("input",e=>{const t=e.target.closest&&e.target.closest("[data-qn]");if(t){ls.s("qn"+t.dataset.qn,t.value);t.style.height="auto";t.style.height=Math.min(t.scrollHeight,200)+"px"}});
 const RSK=["step","A","CH","KW","KC"];
 function resetTalk(q){[step,A,CH,KW,KC].forEach(o=>{delete o[q]});delete HINT[q];RSK.forEach((k,i)=>ls.s(k,[step,A,CH,KW,KC][i]));au.pause();au.currentTime=0;render();window.scrollTo(0,0)}
 let rsArm=null;
