@@ -20,7 +20,7 @@ const GRAM=(()=>{
   R("i has\\b","I have","“I” đi với “have”."),R("(we|they|you) (has)\\b",(_,a)=>a+" have","“We, they, you” đi với “have”."),
   R("(he|she|it) (?:don't|do not)\\b",(_,a)=>a+" doesn't","“He, she, it” đi với “doesn't”."),
   R("(we|they|you) was\\b",(_,a)=>a+" were","“We, they, you” đi với “were”."),
-  [new RegExp(`(?<!\\b(?:does|did|do|can|could|will|would|should|might|may|must|let|make|makes|help|see|hear|if|that|and|or|suggest|recommend|doesn't|didn't|can't|won't|to|cancel|does|watch|when|where|why|how|what)\\s)\\b(he|she|it) (${V})\\b(?! (?:you|we|i|they)\\b)`,"i"),(_,a,v)=>`${a} ${es(v)}`,"Với “he, she, it”, động từ hiện tại thêm s hoặc es."],
+  [new RegExp(`(?<!\\b(?:does|did|do|can|could|will|would|should|might|may|must|let|make|makes|help|see|hear|if|that|and|or|suggest|recommend|doesn't|didn't|can't|won't|to|cancel|does|watch|when|where|why|how|what)\\s)\\b(?!it like (?:this|that)\\b)(he|she|it) (${V})\\b(?! (?:you|we|i|they)\\b)`,"i"),(_,a,v)=>`${a} ${es(v)}`,"Với “he, she, it”, động từ hiện tại thêm s hoặc es."],
   R(`(can|could|will|would|should|must|might) to (${V})\\b`,(_,a,v)=>`${a} ${v}`,"Sau “can, will, should” dùng thẳng động từ, không có “to”."),
   R(`(can|could|will|would|should|must|didn't|did not|doesn't|does not|don't|can't|won't|to) (${keys(BASE)})\\b(?<!to (?:did|left|found|made|said|thought|works|needs|wants|likes|lives|has|had|worked|liked|wanted|called|ordered))(?<!(?:would|could|will|should|can|must) (?:had|left|found|made))`,(_,a,v)=>`${a} ${BASE[v.toLowerCase()]}`,"Sau từ này, động từ để nguyên dạng gốc."),
   R(`(yesterday|last (?:night|week|month|year)),? (i|we|they|he|she) (${keys(PAST)})\\b`,(_,t,a,v)=>`${t} ${a} ${PAST[v.toLowerCase()]}`,"Chuyện đã qua thì động từ chia quá khứ."),

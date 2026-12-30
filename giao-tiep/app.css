@@ -323,3 +323,6 @@ nav{background:light-dark(#fbf8f2,#16233c);border-top:1.5px solid var(--rim);box
 
 /* bản 30: nói sâu hơn */
 .opts.lv2 button{display:grid;gap:3px}.opts.lv2 b{font-size:19px;line-height:1.35}.opts.lv2 .ok small{color:inherit}
+
+/* truyện nhiều tập, chuyện nói nhầm */
+.nar{font-family:var(--serif);font-size:19px;line-height:1.5;padding-left:14px;border-left:3px solid var(--lt)}.ket h2{margin:0}.ppl>div{display:grid;justify-items:center;text-align:center;align-content:start;gap:2px}.ppl>div .bust{width:88px;height:88px}.ppl>div small{color:var(--dim);line-height:1.25}.wide i.ab{flex:none;width:44px}

@@ -26,6 +26,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `people.js`: thẻ vai theo cặp, bài hỏi lại, tình huống bất ngờ (giọng đọc: `audio/p1.json` đến `p16.json`) và câu nghe nhiều giọng (`audio/n1.json` đến `n16.json`: `n` sạch, `nn` có tiếng quán, `u` giọng Mỹ)
 - `videos.js`, `quiz.js`: 64 video YouTube và bài tập kèm theo (câu mẫu: `audio/b1.json` đến `b16.json`)
 - `deep.js`: nói sâu hơn. Hội thoại thứ hai của từng bài, hai mức câu cho cùng một ý, tình huống ở Việt Nam (giọng đọc: `audio/d<chủ đề>-<bài>.json`, `audio/c201.json` đến `c216.json`). Màn hình: `#sau`, `#sau-1`, `#sau-1-1`, `#viec-201`
+- `story.js`: truyện nhiều tập Cánh cửa xanh (`STORY`, giọng đọc `audio/s1.json` đến `s4.json`) và chuyện hài vì nói nhầm (`MIXUP`, `audio/mix.json`). Màn hình: `#truyen`, `#truyen-1`, `#noinham`, `#noinham-1`. Tập sau mở khi học xong một bài; các kết đã gặp lưu ở `S.st`
 - `jobs.js`: gói tình huống theo nghề (giọng đọc: `audio/c111.json` đến `c133.json`)
 - `sounds.js`: 9 nhóm âm để đánh giá phát âm (giọng đọc: `audio/pr.json`). Điểm là tỉ lệ từ mà máy nhận giọng nói nghe ra, không phải điểm từng âm vị.
 - `clips.js`: mốc giờ các đoạn để nhại theo trong video. Video chưa có mốc thì người học tự chọn câu.
@@ -42,7 +43,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
 
-Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `cards.js`, `people.js`, `quiz.js`, `jobs.js`, `deep.js`, `sounds.js`, `videos.js`, `clips.js`, `stress.js`, `pitch.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
+Khi sửa `app.js`, `app.css`, `cloud.js`, `calls.js`, `samples.js`, `my.js`, `dict.js`, `cards.js`, `people.js`, `quiz.js`, `jobs.js`, `deep.js`, `story.js`, `sounds.js`, `videos.js`, `clips.js`, `stress.js`, `pitch.js`, `art.js` hoặc `data.js`, đổi số sau `?v=` và `VER` trong `index.html` để máy học viên tải bản mới.
 
 ## Nguồn
 
