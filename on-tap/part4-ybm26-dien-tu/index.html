@@ -48,6 +48,7 @@ textarea.cp{width:100%;height:110px;border:1px solid #EEDCE4;border-radius:10px;
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;display:none;z-index:9}
 body.gv .send{display:none}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.player{position:static}h1{font-size:22px}}
+.rsb{padding:6px 12px;font-size:.85em}.rsb.warn{background:#C0392B;color:#fff;border-color:#C0392B}
 </style></head><body>
 <div class="wrap">
 <header><div><div class="k">TOEIC Online 500+ · Ms. Ngọc Huyền</div><h1>Part 4 · <em>Nghe & điền từ khoá</em></h1><div class="hint">YBM 2026 · Actual Test 2 · 3 bài nói · câu 71–79 · khởi động</div></div>
@@ -71,7 +72,7 @@ function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[
 const good=(u,k)=>{u=norm(u);k=norm(k);if(!u)return false;if(u===k||u.replace(/-/g," ")===k.replace(/-/g," "))return true;return k.length>=6&&lev(u,k)<=1};
 const keysOf=T=>T.segs.filter(s=>typeof s==="object").map(s=>s.k);
 function stats(){let qa=0,qn=0,ka=0,kn=0;D.forEach(T=>{const q=T.q;if(CH[q]){T.ans.split("").forEach((a,j)=>{qn++;if(L[(A[q]||{})[j]]===a)qa++})}if(KC[q]){const ks=keysOf(T);ks.forEach((k,j)=>{kn++;if(good((KW[q]||{})[j],k))ka++})}});return{qa,qn,ka,kn}}
-function paintSum(){const s=stats();$("#sum").innerHTML=`<span>🎯 Câu hỏi <b>${s.qa}/${s.qn}</b></span><span>✍️ Từ khoá <b>${s.ka}/${s.kn}</b></span>`;
+function paintSum(){const s=stats();$("#sum").innerHTML=`<span>🎯 Câu hỏi <b>${s.qa}/${s.qn}</b></span><span>✍️ Từ khoá <b>${s.ka}/${s.kn}</b></span><button class="btn rsb" id="rs1">↺ Làm lại bài này</button><button class="btn rsb" id="rsa">↺ Làm lại cả 3 bài</button>`;
  $("#talks").innerHTML=D.map((T,i)=>{const q=T.q,d=CH[q]&&KC[q];let sc="";if(CH[q])sc=T.ans.split("").filter((a,j)=>L[(A[q]||{})[j]]===a).length+"/3";return `<button data-t="${i}" class="${i===ti?"on":""} ${d?"dn":""}">${q}–${q+2}<small>${sc||"&nbsp;"}${KC[q]?" · ✍️":""}</small></button>`}).join("")}
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 function render(){const T=D[ti],q=T.q,st=step[q]||1,chk=CH[q],kc=KC[q],a=A[q]||{},kw=KW[q]||{};
@@ -116,6 +117,13 @@ document.addEventListener("click",e=>{const T=D[ti],q=T&&T.q;
 document.addEventListener("input",e=>{const i=e.target.closest("[data-k]");if(i){const q=D[ti].q;KW[q]=KW[q]||{};KW[q][+i.dataset.k]=i.value;ls.s("KW",KW)}});
 document.addEventListener("keydown",e=>{const i=e.target.closest("[data-k]");if(i&&e.key==="Enter"){e.preventDefault();const n=document.querySelector(`[data-k="${+i.dataset.k+1}"]`);if(n)n.focus()}
  if(e.target.matches("input,textarea"))return;if(e.key===" "){e.preventDefault();au.paused?au.play():au.pause()}if(e.key==="ArrowLeft"){au.currentTime=Math.max(0,au.currentTime-5)}});
+
+const RSK=["step","A","CH","KW","KC"];
+function resetTalk(q){[step,A,CH,KW,KC].forEach(o=>{delete o[q]});delete HINT[q];RSK.forEach((k,i)=>ls.s(k,[step,A,CH,KW,KC][i]));au.pause();au.currentTime=0;render();window.scrollTo(0,0)}
+let rsArm=null;
+document.addEventListener("click",e=>{const b=e.target.closest("#rs1,#rsa");if(!b)return;
+ if(rsArm!==b.id){rsArm=b.id;b.dataset.lbl=b.textContent;b.textContent="Bấm lần nữa để xoá";b.classList.add("warn");setTimeout(()=>{if(rsArm===b.id){rsArm=null;b.textContent=b.dataset.lbl;b.classList.remove("warn")}},3000);return}
+ rsArm=null;if(b.id==="rs1")resetTalk(D[ti].q);else{D.forEach(T=>{[step,A,CH,KW,KC].forEach(o=>{delete o[T.q]});delete HINT[T.q]});RSK.forEach((k,i)=>ls.s(k,[step,A,CH,KW,KC][i]));ti=0;ls.s("ti",0);au.pause();au.currentTime=0;render();window.scrollTo(0,0)}});
 $("#nm").value=ls.g("nm","");
 fetch("data.json?v=2").then(r=>r.json()).then(d=>{D=d;if(ti>=D.length)ti=0;render()});
 </script></body></html>
