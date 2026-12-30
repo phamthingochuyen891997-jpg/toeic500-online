@@ -49,6 +49,7 @@ textarea.cp{width:100%;height:110px;border:1px solid #E2E3CC;border-radius:10px;
 body.gv .send{display:none}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.player{position:static}h1{font-size:22px}}
 .rsb{padding:6px 12px;font-size:.85em}.rsb.warn{background:#C0392B;color:#fff;border-color:#C0392B}
+#nbov{position:fixed;inset:0;z-index:9999;background:rgba(30,36,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}.nbx{background:#fff;border-radius:20px;padding:18px 20px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}.nbi{border:1.5px solid #E6E2CC;border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.55}.nbme{color:#B3261E;text-decoration:line-through}
 </style></head><body>
 <div class="wrap">
 <header><div><div class="k">TOEIC Online 500+ · Ms. Ngọc Huyền</div><h1>Part 4 · <em>Nghe & điền từ khoá</em></h1><div class="hint">YBM 2026 · Actual Test 2 · 3 bài nói · câu 71–79 · khởi động</div></div>
@@ -72,7 +73,7 @@ function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[
 const good=(u,k)=>{u=norm(u);k=norm(k);if(!u)return false;if(u===k||u.replace(/-/g," ")===k.replace(/-/g," "))return true;return k.length>=6&&lev(u,k)<=1};
 const keysOf=T=>T.segs.filter(s=>typeof s==="object").map(s=>s.k);
 function stats(){let qa=0,qn=0,ka=0,kn=0;D.forEach(T=>{const q=T.q;if(CH[q]){T.ans.split("").forEach((a,j)=>{qn++;if(L[(A[q]||{})[j]]===a)qa++})}if(KC[q]){const ks=keysOf(T);ks.forEach((k,j)=>{kn++;if(good((KW[q]||{})[j],k))ka++})}});return{qa,qn,ka,kn}}
-function paintSum(){const s=stats();$("#sum").innerHTML=`<span>🎯 Câu hỏi <b>${s.qa}/${s.qn}</b></span><span>✍️ Từ khoá <b>${s.ka}/${s.kn}</b></span><button class="btn rsb" id="rs1">↺ Làm lại bài này</button><button class="btn rsb" id="rsa">↺ Làm lại cả 3 bài</button>`;
+function paintSum(){const s=stats();$("#sum").innerHTML=`<span>🎯 Câu hỏi <b>${s.qa}/${s.qn}</b></span><span>✍️ Từ khoá <b>${s.ka}/${s.kn}</b></span><button class="btn rsb" id="nb">📒 Sổ câu sai (${wrongs().length})</button><button class="btn rsb" id="rs1">↺ Làm lại bài này</button><button class="btn rsb" id="rsa">↺ Làm lại cả 3 bài</button>`;
  $("#talks").innerHTML=D.map((T,i)=>{const q=T.q,d=CH[q]&&KC[q];let sc="";if(CH[q])sc=T.ans.split("").filter((a,j)=>L[(A[q]||{})[j]]===a).length+"/3";return `<button data-t="${i}" class="${i===ti?"on":""} ${d?"dn":""}">${q}–${q+2}<small>${sc||"&nbsp;"}${KC[q]?" · ✍️":""}</small></button>`}).join("")}
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 function render(){const T=D[ti],q=T.q,st=step[q]||1,chk=CH[q],kc=KC[q],a=A[q]||{},kw=KW[q]||{};
@@ -118,6 +119,15 @@ document.addEventListener("input",e=>{const i=e.target.closest("[data-k]");if(i)
 document.addEventListener("keydown",e=>{const i=e.target.closest("[data-k]");if(i&&e.key==="Enter"){e.preventDefault();const n=document.querySelector(`[data-k="${+i.dataset.k+1}"]`);if(n)n.focus()}
  if(e.target.matches("input,textarea"))return;if(e.key===" "){e.preventDefault();au.paused?au.play():au.pause()}if(e.key==="ArrowLeft"){au.currentTime=Math.max(0,au.currentTime-5)}});
 
+
+function wrongs(){const W=[];D.forEach(T=>{const q=T.q;if(CH[q])T.ans.split("").forEach((a,j)=>{const c=(A[q]||{})[j];if(L[c]!==a)W.push({k:"q",n:q+j,t:T.qs[j].t,me:c!==undefined?L[c]+". "+T.qs[j].o[c]:"(bỏ trống)",ok:a+". "+T.qs[j].o[L.indexOf(a)],ev:(T.quotes||[])[j]||""})});
+ if(KC[q]){const ks=keysOf(T);ks.forEach((k,j)=>{const v=(KW[q]||{})[j]||"";if(!good(v,k))W.push({k:"w",n:q,t:"Từ khoá bài "+q+"–"+(q+2),me:v||"(bỏ trống)",ok:k,ev:""})})}});return W}
+function showNB(){const W=wrongs();const o=document.createElement("div");o.id="nbov";
+ o.innerHTML=`<div class="nbx"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">📒 Sổ câu sai của em</h3><button class="btn" id="nbx">✕ Đóng</button></div>
+ ${W.length?`<p class="sm">Ôn lại từng câu: đọc câu bằng chứng, nghe lại đoạn đó, rồi làm lại bài. Sổ tự lưu trên máy.</p>${W.map(w=>`<div class="nbi"><b>${w.k==="q"?"Câu "+w.n:"✍️ "+esc(w.t)}</b>${w.k==="q"?` · ${esc(w.t)}`:""}<div>❌ Em chọn: <span class="nbme">${esc(w.me)}</span></div><div>✅ Đúng: <b>${esc(w.ok)}</b></div>${w.ev?`<div class="sm">🔎 Bằng chứng: <i>“${esc(w.ev)}”</i></div>`:""}</div>`).join("")}<button class="btn pri" id="nbc">📋 Copy gửi cô qua Zalo</button>`:`<p>🎉 Chưa có câu sai nào. Làm bài và bấm chấm, câu sai sẽ tự vào sổ.</p>`}</div>`;
+ document.body.appendChild(o)}
+document.addEventListener("click",e=>{if(e.target.closest("#nb")){showNB();return}if(e.target.id==="nbov"||e.target.closest("#nbx")){const o=document.getElementById("nbov");if(o)o.remove();return}
+ const c=e.target.closest("#nbc");if(c){const nm=(document.getElementById("nm")||{}).value||"";const t=`Sổ câu sai · Part 4 YBM 2026 (71–79)${nm?" · "+nm:""}\n`+wrongs().map(w=>w.k==="q"?`Câu ${w.n}: chọn ${w.me.split(".")[0]} → đúng ${w.ok.split(".")[0]}`:`Từ khoá: "${w.me}" → ${w.ok}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{c.textContent="✅ Đã copy"}).catch(()=>{})}});
 const RSK=["step","A","CH","KW","KC"];
 function resetTalk(q){[step,A,CH,KW,KC].forEach(o=>{delete o[q]});delete HINT[q];RSK.forEach((k,i)=>ls.s(k,[step,A,CH,KW,KC][i]));au.pause();au.currentTime=0;render();window.scrollTo(0,0)}
 let rsArm=null;
