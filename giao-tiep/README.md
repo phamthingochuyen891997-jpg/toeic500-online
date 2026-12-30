@@ -36,6 +36,7 @@ Học viên phải đăng nhập bằng Gmail bất kỳ mới vào học, khôn
 - `img/`: hình 3D, tên tệp là mã Unicode
 - `audio/`: giọng đọc, mỗi bài một tệp; `t.json` là bài kiểm tra đầu vào
 - `nhac/`: tệp lịch nhắc học cho iPhone và máy Mac, mỗi giờ một tệp
+- `#ngaydau`: cùng một câu hỏi ở ngày đầu, ngày 7, ngày 30 (câu hỏi: `audio/tn.json`). Bản ghi nằm trong máy, số đo nằm trong tiến độ (`tn`). `#giay`: xong 4 chặng bất kỳ được một giấy chứng nhận, ghi trong `ct`, tên trên giấy ở `nm`
 - `quan-ly.html`: giáo viên theo dõi học viên
 - `firestore.rules.txt`: Rules cần dán vào Firebase
 - `sw.js`: mở app khi không có mạng
