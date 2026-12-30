@@ -320,3 +320,6 @@ nav{background:light-dark(#fbf8f2,#16233c);border-top:1.5px solid var(--rim);box
 .tnv{display:grid;gap:14px}.tnv audio,.acc .note audio{width:100%;height:44px}.tnv .note h3,.tnv .note p{margin:0}.tni{display:grid;gap:8px}.tni div{display:grid;gap:1px;padding:10px 14px;border-radius:16px;background:var(--soft)}.tni small{color:var(--dim)}label.abtn{cursor:pointer}label.abtn:focus-within{outline:3px solid var(--lt);outline-offset:2px}
 .cert img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--up)}.wide.lock .em{filter:grayscale(1);opacity:.55}.wide.lock>span{flex:1}.wide.lock .mt{margin-top:6px}
 @media(min-width:700px){.tnv{grid-template-columns:1fr 1fr}}
+
+/* bản 30: nói sâu hơn */
+.opts.lv2 button{display:grid;gap:3px}.opts.lv2 b{font-size:19px;line-height:1.35}.opts.lv2 .ok small{color:inherit}
