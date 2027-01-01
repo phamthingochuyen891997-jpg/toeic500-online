@@ -55,23 +55,28 @@ const K="ueh_thi_"+(hub&&hub.id||"khach");
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},drop=()=>{try{localStorage.removeItem(K)}catch(e){}};
 const old=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
 const PN={L:"Listening",R:"Reading – Writing",S:"Speaking"};
-const norm=s=>String(s||"").trim().toLowerCase().replace(/[.,;:!?]+$/,""),right=(q,x)=>q.g?norm(x)===norm(q.g):!!x&&(x===q.a||x===q.c);
+const norm=s=>String(s||"").trim().toLowerCase().replace(/[.,;:!?]+$/,"").replace(/^colour$/,"color"),right=(q,x)=>q.g?norm(x)===norm(q.g):!!x&&(x===q.a||x===q.c);
 const allQ=(p)=>t[p].secs.flatMap(s=>s.qs.map(q=>({s,q})));
 function ask(h,body,btns){$("#dlg").innerHTML=`<div class="dl" role="dialog" aria-modal="true"><div><h2>${h}</h2><div>${body}</div><div class="ac">${btns.map((b,i)=>`<button class="btn ${b[2]||""}" data-d="${i}">${b[0]}</button>`).join("")}</div></div></div>`;$$("[data-d]").forEach(b=>b.onclick=()=>{$("#dlg").innerHTML="";btns[b.dataset.d][1]&&btns[b.dataset.d][1]()});const f=$("[data-d]");f&&f.focus()}
 const shut=()=>$("#dlg").innerHTML="";
 function stopAll(){clearInterval(tick);tick=null;if(au){au.onended=null;au.pause();au=null}try{speechSynthesis.cancel()}catch(e){}if(rec&&rec.state!=="inactive"){try{rec.stop()}catch(e){}}}
 function leave(){stopAll();if(stream){stream.getTracks().forEach(x=>x.stop());stream=null}if(PAR&&PAR.uehExit)PAR.uehExit();else lobby()}
 /* ---------- sảnh ---------- */
-function lobby(){stopAll();const o=old(),best=k=>hub&&hub.prog[k]!=null?`Cao nhất ${hub.prog[k]}/10`:"Chưa làm",t1=T.find(x=>x.id==="T1");
+function lobby(){stopAll();const o=old(),sc=k=>hub&&hub.prog[k]!=null?hub.prog[k]:null,st=x=>{const L=sc("U-"+x.id+"L"),R=sc("U-"+x.id+"R");return L==null&&R==null?"Chưa làm":"Cao nhất: "+[L!=null?`Listening ${L}/10`:"",R!=null?`trắc nghiệm Reading – Writing ${R}/10`:""].filter(Boolean).join(", ")};
  $("#m").innerHTML=`<div class="pg"><div class="hd">${PAR?'<button class="bk" id="out" aria-label="Thoát">‹</button>':""}<b>Phòng thi B1 UEH</b></div>
  ${o&&o.stage==="room"&&T.some(x=>x.id===o.id)?`<div class="bx"><div class="rw"><div><b>Em có bài thi đang dở</b><div class="mut">${esc(T.find(x=>x.id===o.id).title)} · ${PN[o.parts[o.pi]]}</div></div><button class="btn" id="res">Vào thi tiếp</button></div></div>`:""}
- <h1>${esc(t1.title)}</h1><p class="mut">${esc(t1.sub)}</p>
- <div class="bx"><table><tr><th>Phần thi</th><th>Nội dung</th><th class="r">Thời gian</th><th class="r">Điểm</th></tr><tr><td><b>1. Listening</b></td><td>20 câu</td><td class="r">10 phút</td><td class="r">20</td></tr><tr><td><b>2. Reading – Writing</b></td><td>40 câu và 1 bài viết</td><td class="r">70 phút</td><td class="r">100</td></tr><tr><td><b>3. Speaking</b></td><td>3 phần, thu âm</td><td class="r">10 phút</td><td class="r">10</td></tr></table>
- <div class="ac"><button class="btn" data-go="T1" data-p="LRS">Thi cả 3 phần (90 phút)</button></div><div class="ac"><button class="btn lt" data-go="T1" data-p="L">Chỉ thi Listening</button><button class="btn lt" data-go="T1" data-p="R">Chỉ thi Reading – Writing</button><button class="btn lt" data-go="T1" data-p="S">Chỉ thi Speaking</button></div></div>
+ <h1>10 đề mô phỏng</h1><p class="mut">Đề tự soạn theo cấu trúc thi đầu ra UEH 2026, không phải đề của UEH. Mỗi đề 90 phút, đủ Listening, Reading – Writing và Speaking.</p>
+ <div class="bx">${T.filter(x=>x.id[0]==="T").map(x=>`<div class="rw" style="padding:8px 0"><div><b>Đề số ${x.id.slice(1)}</b><div class="mut">${st(x)}</div></div><button class="btn lt" data-t="${x.id}" aria-label="Chọn đề số ${x.id.slice(1)}">Chọn đề</button></div>`).join("")}</div>
  <h2>Đề Reading trong sách UEH</h2><p class="mut">Mỗi đề 40 câu, 40 phút: hoàn thành câu, tìm lỗi sai, đọc hiểu, điền từ.</p>
- <div class="bx">${locked?`<p>${hub&&hub.teacher?"Năm đề này đang khoá. Cô mở khoá một lần ở trang quản lý là học viên vào được.":hub?"Cô chưa mở năm đề này.":"Năm đề này chỉ mở cho học viên đã đăng nhập. Em vào từ trang B1 của em."}</p>`:T.filter(x=>x.id!=="T1").map(x=>`<div class="rw" style="padding:8px 0"><div><b>Practice ${x.id[1]}</b><div class="mut">${best("U-"+x.id)}</div></div><button class="btn lt" data-go="${x.id}" data-p="R">Vào thi</button></div>`).join("")}</div></div>`;
- const b=$("#out");if(b)b.onclick=leave;const r=$("#res");if(r)r.onclick=()=>{S=o;t=T.find(x=>x.id===S.id);REC=[];S.wait?begin():enter()};
- $$("[data-go]").forEach(b=>b.onclick=()=>{const go=()=>check(b.dataset.go,b.dataset.p.split(""));o&&o.stage==="room"?ask("Bắt đầu đề mới?","Bài đang dở sẽ bị xoá.",[["Giữ bài cũ",null,"lt"],["Bắt đầu đề mới",go]]):go()});scrollTo(0,0)}
+ <div class="bx">${locked?`<p>${hub&&hub.teacher?"Năm đề này đang khoá. Cô mở khoá một lần ở trang quản lý là học viên vào được.":hub?"Cô chưa mở năm đề này.":"Năm đề này chỉ mở cho học viên đã đăng nhập. Em vào từ trang B1 của em."}</p>`:T.filter(x=>x.id[0]==="B").map(x=>`<div class="rw" style="padding:8px 0"><div><b>Practice ${x.id[1]}</b><div class="mut">${sc("U-"+x.id)!=null?`Cao nhất ${sc("U-"+x.id)}/10`:"Chưa làm"}</div></div><button class="btn lt" data-go="${x.id}" data-p="R">Vào thi</button></div>`).join("")}</div></div>`;
+ const b=$("#out");if(b)b.onclick=leave;const r=$("#res");if(r)r.onclick=async()=>{if(!await need(o.id))return;S=o;t=T.find(x=>x.id===S.id);REC=[];S.wait?begin():enter()};
+ $$("[data-t]").forEach(b=>b.onclick=()=>pick(b.dataset.t));bindGo();scrollTo(0,0)}
+function bindGo(){$$("[data-go]").forEach(b=>b.onclick=()=>{const o=old(),go=async()=>{if(await need(b.dataset.go))check(b.dataset.go,b.dataset.p.split(""))};o&&o.stage==="room"?ask("Bắt đầu đề mới?","Bài đang dở sẽ bị xoá.",[["Giữ bài cũ",null,"lt"],["Bắt đầu đề mới",go]]):go()})}
+function pick(id){const x=T.find(z=>z.id===id);
+ $("#m").innerHTML=`<div class="pg"><div class="hd"><button class="bk" id="b" aria-label="Về danh sách đề">‹</button><b>Phòng thi B1 UEH</b></div><h1>${esc(x.title)}</h1><p class="mut">Thi cả đề hoặc chọn một phần để luyện riêng.</p>
+ <div class="bx"><table><tr><th>Phần thi</th><th>Nội dung</th><th class="r">Thời gian</th><th class="r">Điểm</th></tr><tr><td><b>1. Listening</b></td><td>20 câu</td><td class="r">10 phút</td><td class="r">20</td></tr><tr><td><b>2. Reading – Writing</b></td><td>40 câu và 1 bài viết</td><td class="r">70 phút</td><td class="r">100</td></tr><tr><td><b>3. Speaking</b></td><td>3 phần, thu âm</td><td class="r">10 phút</td><td class="r">10</td></tr></table>
+ <div class="ac"><button class="btn" data-go="${id}" data-p="LRS">Thi cả 3 phần (90 phút)</button></div><div class="ac"><button class="btn lt" data-go="${id}" data-p="L">Chỉ thi Listening</button><button class="btn lt" data-go="${id}" data-p="R">Chỉ thi Reading – Writing</button><button class="btn lt" data-go="${id}" data-p="S">Chỉ thi Speaking</button></div></div></div>`;$("#b").onclick=lobby;bindGo();scrollTo(0,0)}
+async function need(id){const i=T.findIndex(x=>x.id===id);if(!T[i].stub)return true;try{const r=await fetch(`thi${id.slice(1)}.json?v=2`);if(!r.ok)throw 0;T[i]=await r.json();return true}catch(e){ask("Chưa tải được đề","Em kiểm tra mạng rồi thử lại.",[["Đóng",null]]);return false}}
 /* ---------- kiểm tra thiết bị ---------- */
 function check(id,parts){t=T.find(x=>x.id===id);const L=parts.includes("L"),M=parts.includes("S");
  $("#m").innerHTML=`<div class="pg"><div class="hd"><button class="bk" id="b" aria-label="Quay lại">‹</button><b>${esc(t.title)}</b></div><h1>Trước khi vào thi</h1>
@@ -142,7 +147,7 @@ async function speak(){const ok=await mic(),L=STP(),run=i=>{clearInterval(tick);
  run(S.st||0)}
 /* ---------- kết quả ---------- */
 function score(){const o={};if(S.parts.includes("L"))o.L=allQ("L").filter(x=>right(x.q,S.a["L"+x.q.n])).length;if(S.parts.includes("R")){o.sec=t.R.secs.map(s=>({n:s.t+": "+s.name,ok:s.qs.filter(q=>right(q,S.a["R"+q.n])).length,tot:s.qs.length,p:s.pts}));o.R=o.sec.reduce((a,s)=>a+s.ok*s.p,0);o.Rm=o.sec.reduce((a,s)=>a+s.tot*s.p,0)}return o}
-function finish(){stopAll();S.stage="done";const o=score(),r1=x=>Math.round(x*10)/10;if(hub)try{if(o.L!=null)hub.save("U-T1L",o.L/2,"Phòng thi UEH · Listening");if(o.R!=null)hub.save("U-"+(S.id==="T1"?"T1R":S.id),r1(o.R/o.Rm*10),"Phòng thi UEH · "+t.title);if(wc(S.es)>=20&&hub.wr)hub.wr({id:"U-T1W",t:Date.now(),title:"Phòng thi UEH · Composition",kind:"para",t1:S.es,w1:wc(S.es)})}catch(e){}
+function finish(){stopAll();S.stage="done";const o=score(),r1=x=>Math.round(x*10)/10;if(hub)try{if(o.L!=null)hub.save("U-"+S.id+"L",o.L/2,"Phòng thi UEH · "+t.title+" · Listening");if(o.R!=null)hub.save("U-"+(S.id[0]==="T"?S.id+"R":S.id),r1(o.R/o.Rm*10),"Phòng thi UEH · "+t.title);if(wc(S.es)>=20&&hub.wr)hub.wr({id:"U-"+S.id+"W",t:Date.now(),title:"Phòng thi UEH · "+t.title+" · Composition",kind:"para",t1:S.es,w1:wc(S.es)})}catch(e){}
  drop();if(stream&&!S.parts.includes("S")){stream.getTracks().forEach(x=>x.stop());stream=null}result()}
 const sel=(k,m,l)=>`<select class="s" data-k="${k}" aria-label="${l}"><option value="">–</option>${Array.from({length:m*2+1},(_,i)=>i/2).filter(x=>m>=10?x%1===0:1).map(x=>`<option>${x}</option>`).join("")}</select>`;
 const WR=[["Trả lời đúng đề",10],["Bố cục và liên kết",10],["Từ vựng",10],["Ngữ pháp",10]],SR=[["Nội dung, có lý do và ví dụ",3],["Từ vựng và ngữ pháp",3],["Trôi chảy, mạch lạc",2],["Phát âm",2]];
@@ -164,7 +169,7 @@ function result(){const o=score(),p=S.parts,es=t.R&&t.R.es&&p.includes("R"),sp=p
  $$("[data-k]").forEach(x=>x.onchange=sum);sum();scrollTo(0,0)}
 addEventListener("beforeunload",e=>{if(S&&S.stage==="room"&&tick||REC.length){e.preventDefault();e.returnValue=""}});
 /* ---------- tải đề ---------- */
-(async()=>{try{T=[await (await fetch("thi1.json?v=1")).json()]}catch(e){$("#m").innerHTML='<div class="pg">Chưa tải được đề. Em kiểm tra mạng rồi mở lại trang.</div>';return}
+(async()=>{T=Array.from({length:10},(_,i)=>({id:"T"+(i+1),title:"Đề mô phỏng số "+(i+1),stub:1}));
  try{const code=hub&&hub.code?await hub.code():null;if(code){const key=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode("b1n:"+code)),"AES-GCM",false,["decrypt"]),u=new Uint8Array(await (await fetch("sach.bin?v=1")).arrayBuffer());T.push(...JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},key,u.slice(12)))));locked=false}}catch(e){console.warn("sach",e)}
  lobby()})();
 </script></body></html>
