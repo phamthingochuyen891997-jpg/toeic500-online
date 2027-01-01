@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Reading UEH 2026 · Làm bài và chữa bài · Ms. Ngọc Huyền</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#4B3BCB;--ink:#1E2240;--mut:#62678A;--ok:#157A45;--no:#C22A3C;--ln:#E0E3EF}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #8C7BFF;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.4rem;line-height:1.25;margin:0 0 6px}h2{font-size:1.08rem;margin:26px 0 8px}p{margin:0 0 10px}.mut{color:var(--mut);font-size:.9rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#F5F6FB;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;min-height:60px}
+.pr b{display:block}.pr .sc{font-weight:800;color:var(--ok);white-space:nowrap}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 0;z-index:2}
+.bar b{flex:1;line-height:1.25}.bk{border:1px solid var(--ln);background:#fff;border-radius:12px;width:44px;height:44px;font-size:1.2rem}
+.q{padding:12px 0;border-bottom:1px solid var(--ln)}.ln{display:flex;align-items:center;gap:8px}.n{width:34px;font-weight:800;color:var(--v)}
+.o{width:52px;height:46px;border:1.5px solid #C9CDE0;border-radius:12px;background:#fff;font-weight:800}
+.o.sel{background:var(--v);border-color:var(--v);color:#fff}.o.ok{background:var(--ok);border-color:var(--ok);color:#fff}.o.no{background:var(--no);border-color:var(--no);color:#fff}.o:disabled{cursor:default;opacity:1}
+.mk{font-weight:800;font-size:.9rem}.ex{margin:10px 0 0;background:#F5F6FB;border-radius:12px;padding:10px 14px}.ex b.k{color:var(--ok)}.nt{margin-top:6px;color:#7A4A00}
+.btn{border:0;border-radius:14px;background:var(--v);color:#fff;font-weight:800;padding:13px 20px;min-height:48px}.btn.lt{background:#ECEAFE;color:var(--v)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.res{background:#ECEAFE;border-radius:16px;padding:14px 16px;margin:14px 0}.res strong{font-size:1.6rem;color:var(--v)}
+@media print{.bar,.act{display:none}}
+</style></head><body><main id="m">Đang tải…</main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PT={S:["Part 1 · Hoàn thành câu và tìm lỗi sai","20 câu mỗi bài, gợi ý 20 phút"],R:["Part 2 · Đọc hiểu đoạn văn","10 câu mỗi bài, gợi ý 20 phút"],C:["Part 3 · Điền từ vào đoạn văn","10 câu mỗi bài, gợi ý 12 phút"]},SN={S:"Part 1",R:"Part 2",C:"Part 3"};
+let D=[],hub=null;try{if(parent!==window&&parent.uehHub)hub=parent.uehHub()}catch(e){}
+const KEY="ueh_rd"+(hub&&hub.id?"_"+hub.id:"");let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const right=(q,x)=>!!x&&(x===q.a||x===q.c);
+const best=id=>{const a=ST[id]&&ST[id].best,b=hub&&hub.prog["U-"+id];return a==null?(b==null?null:b):b==null?a:Math.max(a,b)};
+function home(){$("#m").innerHTML=`<h1>Reading UEH 2026: làm bài và chữa bài</h1><p>Mở sách “Tài liệu ôn tập môn Tiếng Anh – UEH 2026” đúng trang ghi ở mỗi bài, chọn A, B, C, D trên đây rồi bấm Chấm bài để xem giải thích từng câu.</p><p class="mut">Sách không in đáp án. Đáp án ở đây được giải riêng để học, không phải đáp án chính thức của UEH.</p>`+
+ Object.keys(PT).map(t=>`<h2>${PT[t][0]}</h2><p class="mut">${PT[t][1]}</p><div class="list">${D.filter(x=>x.t===t).map(x=>{const b=best(x.id),n=ST[x.id]&&!ST[x.id].chk?Object.keys(ST[x.id].a||{}).length:0;return `<button class="pr" data-id="${x.id}"><span><b>Practice ${x.k}</b><span class="mut">Sách trang ${x.p}</span></span><span class="${b!=null?"sc":"mut"}">${b!=null?b+"/10":n?`${n}/${x.q.length} câu`:"Chưa làm"}</span></button>`}).join("")}</div>`).join("");
+ document.querySelectorAll(".pr").forEach(b=>b.onclick=()=>open_(b.dataset.id));scrollTo(0,0)}
+function open_(id,keep){const x=D.find(d=>d.id===id),s=ST[id]=ST[id]||{};s.a=s.a||{};const c=s.chk,N=x.q.length,ok=x.q.filter((q,i)=>right(q,s.a[i])).length;
+ $("#m").innerHTML=`<div class="bar"><button class="bk" id="bk" aria-label="Về danh sách">‹</button><b>${SN[x.t]} · Practice ${x.k}<br><span class="mut">Sách trang ${x.p}</span></b><span class="mk" id="ct">${Object.keys(s.a).length}/${N}</span></div>`+
+ (c?`<div class="res"><strong>${ok}/${N} câu đúng</strong><div>${ok===N?"Đúng hết, em làm tốt lắm.":"Câu cần xem lại: "+x.q.map((q,i)=>right(q,s.a[i])?0:i+1).filter(Boolean).join(", ")}</div></div>`:"")+
+ x.q.map((q,i)=>{const p=s.a[i];return `<div class="q"><div class="ln"><span class="n">${i+1}</span>${"ABCD".split("").map(L=>`<button class="o ${c?(L===q.a||(L===p&&right(q,p))?"ok":L===p?"no":""):(L===p?"sel":"")}" data-i="${i}" data-l="${L}" aria-label="Câu ${i+1} chọn ${L}" aria-pressed="${L===p}" ${c?"disabled":""}>${L}</button>`).join("")}${c?`<span class="mk" style="color:var(--${right(q,p)?"ok":"no"})">${right(q,p)?"Đúng":p?"Sai":"Bỏ trống"}</span>`:""}</div>${c?`<div class="ex"><b class="k">${q.a}. ${esc(q.w)}</b><div><b>${esc(q.g)}.</b> ${esc(q.x)}</div>${q.n?`<div class="nt"><b>Lưu ý:</b> ${esc(q.n)}</div>`:""}</div>`:""}</div>`}).join("")+
+ `<div class="act">${c?`<button class="btn" id="re">Làm lại</button><button class="btn lt" id="cp">Chép kết quả gửi Zalo</button><button class="btn lt" id="hm">Chọn bài khác</button>`:`<button class="btn" id="ck">Chấm bài</button><span class="mut" id="ms" role="status"></span>`}</div>`;
+ $("#bk").onclick=home;
+ if(c){$("#hm").onclick=home;$("#re").onclick=()=>{s.a={};s.chk=false;save();open_(id)};
+  $("#cp").onclick=async e=>{const t=`Reading UEH 2026 · ${SN[x.t]} · Practice ${x.k}: ${ok}/${N} câu đúng. `+x.q.map((q,i)=>(i+1)+(s.a[i]||"-")).join(" ");try{await navigator.clipboard.writeText(t);e.target.textContent="Đã chép"}catch(_){prompt("Chép dòng này:",t)}}}
+ else{document.querySelectorAll(".o").forEach(b=>b.onclick=()=>{s.a[b.dataset.i]=b.dataset.l;save();b.parentElement.querySelectorAll(".o").forEach(z=>{z.classList.toggle("sel",z===b);z.setAttribute("aria-pressed",z===b)});$("#ct").textContent=Object.keys(s.a).length+"/"+N});
+  let warn=false;$("#ck").onclick=()=>{const left=x.q.map((q,i)=>s.a[i]?0:i+1).filter(Boolean);if(left.length&&!warn){warn=true;$("#ms").textContent=`Còn trống câu ${left.join(", ")}. Bấm lần nữa để chấm luôn.`;return}
+   s.chk=true;const sc=Math.round(x.q.filter((q,i)=>right(q,s.a[i])).length/N*100)/10;s.best=Math.max(s.best||0,sc);save();try{hub&&hub.save("U-"+id,sc,`Reading UEH · ${SN[x.t]} · Practice ${x.k}`)}catch(e){}open_(id)}}
+ if(!keep)scrollTo(0,0)}
+fetch("reading.json?v=1").then(r=>r.json()).then(d=>{D=d;home()}).catch(()=>{$("#m").textContent="Chưa tải được bài. Em kiểm tra mạng rồi mở lại trang."});
+</script></body></html>
